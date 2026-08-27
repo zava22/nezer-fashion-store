@@ -1,0 +1,1045 @@
+/* ========================================
+   NEZÉR — Header
+   ======================================== */
+
+/* ========================================
+   Root Header
+   ======================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: var(--z-header);
+
+  width: 100%;
+  height: var(--header-height);
+
+  color: var(--color-white);
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    backdrop-filter var(--transition-base),
+    transform var(--transition-base);
+
+  isolation: isolate;
+}
+
+/* ========================================
+   Header Scroll State
+   ======================================== */
+
+.site-header--scrolled {
+  color: var(--color-dark);
+
+  background: rgba(243, 239, 231, 0.94);
+
+  border-bottom-color:
+    rgba(30, 25, 21, 0.08);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 4px 24px rgba(30, 25, 21, 0.025);
+}
+
+/* ========================================
+   Header Menu Open State
+   ======================================== */
+
+.site-header--menu-open {
+  color: var(--color-white);
+
+  background: transparent;
+
+  border-bottom-color: transparent;
+
+  box-shadow: none;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ========================================
+   Header Inner
+   ======================================== */
+
+.site-header__inner {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1fr)
+    auto
+    minmax(180px, 1fr);
+
+  align-items: center;
+
+  gap: var(--space-8);
+}
+
+/* ========================================
+   Header Accent
+   ======================================== */
+
+.site-header__accent {
+  position: absolute;
+
+  right: 0;
+  bottom: -1px;
+  left: 0;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background: transparent;
+
+  transform: scaleX(0);
+
+  transform-origin: center;
+
+  transition:
+    background-color var(--transition-base),
+    transform 700ms var(--transition-smooth);
+}
+
+.site-header--scrolled .site-header__accent {
+  background:
+    rgba(30, 25, 21, 0.035);
+
+  transform: scaleX(1);
+}
+
+/* ========================================
+   Logo
+   ======================================== */
+
+.site-logo {
+  position: relative;
+
+  justify-self: start;
+
+  display: inline-flex;
+  align-items: center;
+
+  color: inherit;
+
+  line-height: 1;
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    letter-spacing var(--transition-base);
+}
+
+.site-logo::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -7px;
+
+  width: 100%;
+  height: 1px;
+
+  background: currentColor;
+
+  opacity: 0;
+
+  transform: scaleX(0);
+
+  transform-origin: right;
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-base)
+      var(--transition-smooth);
+}
+
+.site-logo:hover::before {
+  opacity: 0.45;
+
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+.site-logo:hover {
+  opacity: 0.78;
+
+  letter-spacing: 0.24em;
+}
+
+.site-logo:active {
+  transform: scale(0.98);
+}
+
+.site-logo__text {
+  display: block;
+
+  font-family: var(--font-body);
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.22em;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   Desktop Navigation
+   ======================================== */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(18px, 2.2vw, 36px);
+
+  min-width: 0;
+}
+
+/* ========================================
+   Navigation Link
+   ======================================== */
+
+.desktop-navigation__link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  height: var(--header-height);
+
+  color: inherit;
+
+  font-family: var(--font-body);
+
+  font-size: 0.68rem;
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  opacity: 0.78;
+
+  transition:
+    opacity var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-base)
+      var(--transition-smooth);
+}
+
+/* ========================================
+   Navigation Underline
+   ======================================== */
+
+.desktop-navigation__link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: 19px;
+
+  height: 1px;
+
+  background: currentColor;
+
+  opacity: 0.75;
+
+  transform: scaleX(0);
+
+  transform-origin: right;
+
+  transition:
+    transform var(--transition-base)
+      var(--transition-smooth),
+    opacity var(--transition-fast);
+}
+
+.desktop-navigation__link:hover {
+  opacity: 1;
+
+  transform: translateY(-1px);
+}
+
+.desktop-navigation__link:hover::after,
+.desktop-navigation__link--active::after {
+  opacity: 1;
+
+  transform: scaleX(1);
+
+  transform-origin: left;
+}
+
+.desktop-navigation__link--active {
+  opacity: 1;
+}
+
+/* ========================================
+   Navigation Text
+   ======================================== */
+
+.desktop-navigation__text {
+  display: inline-block;
+
+  transform: translateY(0);
+
+  transition:
+    transform var(--transition-base)
+      var(--transition-smooth);
+}
+
+.desktop-navigation__link:hover
+  .desktop-navigation__text {
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   Header Actions
+   ======================================== */
+
+.header-actions {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+/* ========================================
+   Generic Header Action
+   ======================================== */
+
+.header-action {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 auto;
+
+  border: 1px solid transparent;
+
+  border-radius: var(--radius-full);
+
+  color: inherit;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+/* ========================================
+   Action Hover
+   ======================================== */
+
+.header-action:hover {
+  background:
+    rgba(255, 255, 255, 0.11);
+}
+
+.site-header--scrolled
+  .header-action:hover {
+  background:
+    rgba(30, 25, 21, 0.055);
+}
+
+/* ========================================
+   Action Focus
+   ======================================== */
+
+.header-action:focus-visible {
+  outline: 1px solid currentColor;
+
+  outline-offset: 4px;
+}
+
+/* ========================================
+   Action Active
+   ======================================== */
+
+.header-action:active {
+  transform: scale(0.93);
+}
+
+/* ========================================
+   Search Action
+   ======================================== */
+
+.header-action--search {
+  overflow: hidden;
+}
+
+.header-action--search svg {
+  transition:
+    transform var(--transition-base)
+      var(--transition-smooth);
+}
+
+.header-action--search:hover svg {
+  transform: scale(1.06);
+}
+
+/* ========================================
+   Favorites Action
+   ======================================== */
+
+.header-action--favorites svg {
+  transition:
+    transform 500ms var(--transition-smooth),
+    fill var(--transition-fast);
+}
+
+.header-action--favorites:hover svg {
+  transform:
+    scale(1.06)
+    rotate(-5deg);
+}
+
+/* ========================================
+   Bag Action
+   ======================================== */
+
+.header-action--bag {
+  overflow: visible;
+}
+
+.header-action--bag svg {
+  transition:
+    transform var(--transition-base)
+      var(--transition-smooth);
+}
+
+.header-action--bag:hover svg {
+  transform: translateY(-1px);
+}
+
+.header-action--bag-active {
+  background:
+    rgba(255, 255, 255, 0.11);
+}
+
+.site-header--scrolled
+  .header-action--bag-active {
+  background:
+    rgba(30, 25, 21, 0.055);
+}
+
+/* ========================================
+   Cart Counter
+   ======================================== */
+
+.header-cart-count {
+  position: absolute;
+
+  top: 3px;
+  right: 1px;
+
+  min-width: 15px;
+  height: 15px;
+
+  display: grid;
+  place-items: center;
+
+  padding-inline: 3px;
+
+  border: 1px solid currentColor;
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-white);
+  color: var(--color-dark);
+
+  font-family: var(--font-mono);
+
+  font-size: 0.47rem;
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: -0.02em;
+
+  pointer-events: none;
+
+  animation:
+    headerBadgeIn 350ms var(--transition-smooth);
+}
+
+@keyframes headerBadgeIn {
+  from {
+    opacity: 0;
+
+    transform:
+      scale(0.55)
+      translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      scale(1)
+      translateY(0);
+  }
+}
+
+.site-header--scrolled
+  .header-cart-count {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* ========================================
+   Account
+   ======================================== */
+
+.header-action--account {
+  margin-left: 2px;
+}
+
+.header-action--account svg {
+  transition:
+    transform 450ms var(--transition-smooth);
+}
+
+.header-action--account:hover svg {
+  transform:
+    translateY(-1px)
+    scale(1.04);
+}
+
+/* ========================================
+   Mobile Menu Toggle
+   ======================================== */
+
+.header-menu-toggle {
+  display: none;
+
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 auto;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+
+  border-radius: var(--radius-full);
+
+  color: inherit;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.header-menu-toggle:hover {
+  background:
+    rgba(255, 255, 255, 0.11);
+}
+
+.site-header--scrolled
+  .header-menu-toggle:hover {
+  background:
+    rgba(30, 25, 21, 0.055);
+}
+
+.header-menu-toggle:active {
+  transform: scale(0.93);
+}
+
+.header-menu-toggle:focus-visible {
+  outline: 1px solid currentColor;
+
+  outline-offset: 4px;
+}
+
+.header-menu-toggle__icon {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  transition:
+    transform 450ms var(--transition-smooth);
+}
+
+.header-menu-toggle--active
+  .header-menu-toggle__icon {
+  transform: rotate(0deg);
+}
+
+/* ========================================
+   Mobile Menu Overlay Coordination
+   ======================================== */
+
+.site-header--menu-open
+  .header-menu-toggle {
+  border-color:
+    rgba(250, 249, 246, 0.18);
+
+  background:
+    rgba(250, 249, 246, 0.04);
+
+  color: var(--color-white);
+}
+
+/* ========================================
+   Header State While Search Is Open
+   ======================================== */
+
+.site-header--menu-open
+  .site-logo {
+  color: var(--color-white);
+}
+
+.site-header--menu-open
+  .header-action:hover {
+  background:
+    rgba(250, 249, 246, 0.08);
+}
+
+/* ========================================
+   Header State While Menu Is Open
+   ======================================== */
+
+.site-header--menu-open
+  .header-cart-count {
+  background: var(--color-white);
+  color: var(--color-dark);
+}
+
+/* ========================================
+   Header Hover Indicator
+   ======================================== */
+
+.site-header__inner::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: -1px;
+  left: 0;
+
+  height: 1px;
+
+  background: transparent;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .site-header__inner {
+    grid-template-columns:
+      minmax(160px, 1fr)
+      auto
+      minmax(160px, 1fr);
+
+    gap: var(--space-5);
+  }
+
+  .desktop-navigation {
+    gap: 22px;
+  }
+
+  .desktop-navigation__link {
+    font-size: 0.64rem;
+  }
+
+  .header-action {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-logo__text {
+    font-size: 0.95rem;
+  }
+}
+
+/* ========================================
+   Smaller Desktop / Tablet
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .site-header {
+    height: var(--header-height);
+  }
+
+  .site-header__inner {
+    grid-template-columns:
+      minmax(140px, 1fr)
+      auto
+      minmax(140px, 1fr);
+
+    gap: var(--space-4);
+  }
+
+  .desktop-navigation {
+    gap: 16px;
+  }
+
+  .desktop-navigation__link {
+    font-size: 0.6rem;
+  }
+
+  .desktop-navigation__link::after {
+    bottom: 18px;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .header-action {
+    width: 34px;
+    height: 34px;
+  }
+
+  .header-menu-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .header-cart-count {
+    top: 2px;
+    right: 0;
+  }
+}
+
+/* ========================================
+   Tablet Navigation Compression
+   ======================================== */
+
+@media (max-width: 900px) {
+  .desktop-navigation {
+    gap: 13px;
+  }
+
+  .desktop-navigation__link {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+
+  .site-logo__text {
+    font-size: 0.88rem;
+    letter-spacing: 0.19em;
+  }
+
+  .header-action--account {
+    display: none;
+  }
+
+  .header-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 768px) {
+  .site-header {
+    height: var(--header-height);
+
+    color: var(--color-dark);
+
+    background:
+      rgba(243, 239, 231, 0.96);
+
+    border-bottom-color:
+      rgba(30, 25, 21, 0.08);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .site-header--scrolled {
+    background:
+      rgba(243, 239, 231, 0.97);
+
+    border-bottom-color:
+      rgba(30, 25, 21, 0.1);
+  }
+
+  .site-header--menu-open {
+    color: var(--color-white);
+
+    background: transparent;
+
+    border-bottom-color: transparent;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-3);
+  }
+
+  .site-logo {
+    min-width: 0;
+  }
+
+  .site-logo__text {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+
+  .site-logo:hover {
+    letter-spacing: 0.21em;
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+
+    gap: 0;
+  }
+
+  .header-action {
+    width: 35px;
+    height: 35px;
+  }
+
+  .header-action--account {
+    display: none;
+  }
+
+  .header-menu-toggle {
+    display: inline-flex;
+
+    width: 35px;
+    height: 35px;
+
+    margin-left: 1px;
+  }
+
+  .header-cart-count {
+    top: 1px;
+    right: -1px;
+
+    min-width: 14px;
+    height: 14px;
+
+    font-size: 0.44rem;
+  }
+
+  .site-header__accent {
+    display: none;
+  }
+}
+
+/* ========================================
+   Mobile Header Action Refinement
+   ======================================== */
+
+@media (max-width: 768px) {
+  .site-header--menu-open
+    .header-action--search,
+  .site-header--menu-open
+    .header-action--favorites,
+  .site-header--menu-open
+    .header-action--bag {
+    color: var(--color-white);
+  }
+
+  .site-header--menu-open
+    .header-action--bag-active {
+    background:
+      rgba(250, 249, 246, 0.06);
+  }
+
+  .site-header--menu-open
+    .header-menu-toggle:hover {
+    background:
+      rgba(250, 249, 246, 0.08);
+  }
+}
+
+/* ========================================
+   Small Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+  .site-header__inner {
+    gap: 5px;
+  }
+
+  .site-logo__text {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
+
+  .header-actions {
+    gap: 0;
+  }
+
+  .header-action,
+  .header-menu-toggle {
+    width: 33px;
+    height: 33px;
+  }
+
+  .header-action--search svg,
+  .header-action--favorites svg,
+  .header-action--bag svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .header-menu-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header-cart-count {
+    top: 0;
+    right: -1px;
+  }
+}
+
+/* ========================================
+   Very Small Mobile
+   ======================================== */
+
+@media (max-width: 360px) {
+  .site-logo__text {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+  }
+
+  .header-action,
+  .header-menu-toggle {
+    width: 31px;
+    height: 31px;
+  }
+
+  .header-actions {
+    gap: 0;
+  }
+}
+
+/* ========================================
+   Touch Devices
+   ======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  .site-logo:hover {
+    opacity: 1;
+    letter-spacing: 0.22em;
+  }
+
+  .site-logo:hover::before {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .desktop-navigation__link:hover {
+    opacity: 0.78;
+    transform: none;
+  }
+
+  .desktop-navigation__link:hover::after {
+    transform: scaleX(0);
+  }
+
+  .header-action:hover {
+    background: transparent;
+  }
+
+  .site-header--scrolled
+    .header-action:hover {
+    background: transparent;
+  }
+
+  .header-action:active {
+    transform: scale(0.94);
+  }
+
+  .header-menu-toggle:hover {
+    background: transparent;
+  }
+
+  .site-header--scrolled
+    .header-menu-toggle:hover {
+    background: transparent;
+  }
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header__accent,
+  .site-logo,
+  .site-logo::before,
+  .desktop-navigation__link,
+  .desktop-navigation__link::after,
+  .desktop-navigation__text,
+  .header-action,
+  .header-action svg,
+  .header-menu-toggle,
+  .header-menu-toggle__icon {
+    transition: none;
+  }
+
+  .header-cart-count {
+    animation: none;
+  }
+}

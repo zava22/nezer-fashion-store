@@ -1,0 +1,321 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+
+import Header from "../../components/Header/Header";
+import Footer from "../../components/Footer/Footer";
+
+import { useCart } from "../../hooks/useCart";
+
+import "./Cart.css";
+
+function Cart() {
+  const {
+    cartItems,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+    clearCart,
+    subtotal,
+    totalQuantity,
+  } = useCart();
+
+  const formatPrice = (price, currency = "$") => {
+    return `${currency}${Number(price).toLocaleString()}`;
+  };
+
+  const shipping = 0;
+  const total = subtotal + shipping;
+
+  return (
+    <div className="cart-page">
+      <Header />
+
+      <main>
+        <section className="cart-hero">
+          <div className="container-wide">
+            <div className="cart-hero__top">
+              <span className="label">Your selection</span>
+
+              {cartItems.length > 0 && (
+                <button
+                  type="button"
+                  className="cart-hero__clear"
+                  onClick={clearCart}
+                >
+                  Clear bag
+                </button>
+              )}
+            </div>
+
+            <div className="cart-hero__content">
+              <h1 className="display-lg">
+                Shopping
+                <br />
+                bag.
+              </h1>
+
+              <div className="cart-hero__summary">
+                <span>
+                  {totalQuantity}{" "}
+                  {totalQuantity === 1 ? "piece" : "pieces"}
+                </span>
+
+                <ShoppingBag
+                  size={18}
+                  strokeWidth={1.25}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {cartItems.length === 0 ? (
+          <section className="cart-empty">
+            <div className="container">
+              <div className="cart-empty__icon">
+                <ShoppingBag
+                  size={28}
+                  strokeWidth={1.15}
+                />
+              </div>
+
+              <span className="label">Nothing selected</span>
+
+              <h2 className="heading-md">
+                Your bag is empty.
+              </h2>
+
+              <p className="body-sm">
+                Explore the collection and add pieces that belong
+                in your wardrobe.
+              </p>
+
+              <Link
+                to="/shop"
+                className="cart-empty__link"
+              >
+                <span>Explore collection</span>
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.25}
+                />
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <section className="cart-content">
+            <div className="container-wide">
+              <div className="cart-layout">
+                <div className="cart-items-section">
+                  <div className="cart-items-section__header">
+                    <span className="label">
+                      Selected pieces
+                    </span>
+
+                    <span className="cart-items-section__count">
+                      {totalQuantity} items
+                    </span>
+                  </div>
+
+                  <div className="cart-items">
+                    {cartItems.map((item) => (
+                      <article className="cart-page-item" key={item.id}>
+                        <Link
+                          to={`/product/${item.slug}`}
+                          className="cart-page-item__image-wrapper"
+                        >
+                          {item.image ? (
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="cart-page-item__image"
+                            />
+                          ) : (
+                            <div className="cart-page-item__placeholder">
+                              NEZÉR
+                            </div>
+                          )}
+                        </Link>
+
+                        <div className="cart-page-item__content">
+                          <div className="cart-page-item__top">
+                            <div>
+                              <span className="cart-page-item__category">
+                                {item.category || "NEZÉR"}
+                              </span>
+
+                              <Link
+                                to={`/product/${item.slug}`}
+                                className="cart-page-item__name"
+                              >
+                                {item.name}
+                              </Link>
+                            </div>
+
+                            <button
+                              type="button"
+                              className="cart-page-item__remove"
+                              onClick={() =>
+                                removeFromCart(item.id)
+                              }
+                              aria-label={`Remove ${item.name} from bag`}
+                            >
+                              <Trash2
+                                size={16}
+                                strokeWidth={1.25}
+                              />
+                            </button>
+                          </div>
+
+                          <div className="cart-page-item__options">
+                            {item.size && (
+                              <span>
+                                Size / {item.size}
+                              </span>
+                            )}
+
+                            {item.color && (
+                              <span>
+                                Color / {item.color}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="cart-page-item__bottom">
+                            <div className="cart-page-item__quantity">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  decreaseQuantity(item.id)
+                                }
+                                aria-label={`Decrease ${item.name} quantity`}
+                              >
+                                <Minus
+                                  size={14}
+                                  strokeWidth={1.4}
+                                />
+                              </button>
+
+                              <span>{item.quantity}</span>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  increaseQuantity(item.id)
+                                }
+                                aria-label={`Increase ${item.name} quantity`}
+                              >
+                                <Plus
+                                  size={14}
+                                  strokeWidth={1.4}
+                                />
+                              </button>
+                            </div>
+
+                            <span className="cart-page-item__price">
+                              {formatPrice(
+                                item.price * item.quantity,
+                                item.currency
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+
+                  <Link
+                    to="/shop"
+                    className="cart-content__continue"
+                  >
+                    <ArrowLeft
+                      size={15}
+                      strokeWidth={1.25}
+                    />
+                    Continue shopping
+                  </Link>
+                </div>
+
+                <aside className="cart-summary">
+                  <div className="cart-summary__header">
+                    <span className="label">Summary</span>
+
+                    <span className="cart-summary__number">
+                      #{String(totalQuantity).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="cart-summary__rows">
+                    <div className="cart-summary__row">
+                      <span>
+                        Subtotal
+                      </span>
+
+                      <strong>
+                        {formatPrice(subtotal)}
+                      </strong>
+                    </div>
+
+                    <div className="cart-summary__row">
+                      <span>
+                        Delivery
+                      </span>
+
+                      <strong>
+                        {shipping === 0
+                          ? "Complimentary"
+                          : formatPrice(shipping)}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div className="cart-summary__total">
+                    <span>Total</span>
+
+                    <strong>
+                      {formatPrice(total)}
+                    </strong>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="cart-summary__checkout"
+                  >
+                    <span>Continue to checkout</span>
+
+                    <ArrowRight
+                      size={17}
+                      strokeWidth={1.25}
+                    />
+                  </button>
+
+                  <p className="cart-summary__note">
+                    Checkout and payment will be connected to
+                    the NEZÉR backend and Telegram order system.
+                  </p>
+
+                  <div className="cart-summary__trust">
+                    <span>Secure checkout</span>
+                    <span>Easy returns</span>
+                    <span>Careful delivery</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default Cart;

@@ -1,0 +1,287 @@
+/* ========================================
+   NEZÉR — Product Slider
+   ======================================== */
+
+.product-slider {
+  position: relative;
+  width: 100%;
+}
+
+/* ========================================
+   Top
+   ======================================== */
+
+.product-slider__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-6);
+
+  margin-bottom: var(--space-5);
+}
+
+.product-slider__counter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--color-muted);
+
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+
+  letter-spacing: 0.04em;
+}
+
+.product-slider__current {
+  color: var(--color-dark);
+}
+
+.product-slider__slash {
+  color: var(--color-border-dark);
+
+  opacity: 0.8;
+}
+
+/* ========================================
+   Controls
+   ======================================== */
+
+.product-slider__controls {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.product-slider__control {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--color-border);
+
+  color: var(--color-dark);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.product-slider__control:hover {
+  border-color: var(--color-dark);
+
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.product-slider__control:active {
+  transform: scale(0.94);
+}
+
+.product-slider__control:focus-visible {
+  outline: 1px solid var(--color-dark);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Swiper
+   ======================================== */
+
+.product-slider__swiper {
+  width: 100%;
+
+  overflow: visible !important;
+}
+
+.product-slider__swiper .swiper-slide {
+  height: auto;
+}
+
+/* ========================================
+   Bottom
+   ======================================== */
+
+.product-slider__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-8);
+
+  margin-top: var(--space-8);
+}
+
+.product-slider__view-all {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid var(--color-border-dark);
+
+  color: var(--color-dark);
+
+  font-size: 0.68rem;
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  transition:
+    gap var(--transition-base)
+      var(--transition-smooth),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.product-slider__view-all:hover {
+  gap: 12px;
+
+  border-color: var(--color-dark);
+}
+
+.product-slider__view-all:active {
+  opacity: 0.65;
+}
+
+/* ========================================
+   Progress
+   ======================================== */
+
+.product-slider__progress {
+  position: relative;
+
+  flex: 1;
+
+  max-width: 420px;
+  height: 1px;
+
+  overflow: hidden;
+
+  background: var(--color-border);
+}
+
+.product-slider__progress-line {
+  display: block;
+
+  width: 0;
+  height: 100%;
+
+  background: var(--color-dark);
+
+  transition:
+    width 500ms var(--transition-smooth);
+}
+
+/* ========================================
+   Empty
+   ======================================== */
+
+.product-slider--empty {
+  min-height: 180px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--color-border);
+
+  color: var(--color-muted);
+}
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .product-slider__control {
+    width: 38px;
+    height: 38px;
+  }
+
+  .product-slider__bottom {
+    margin-top: var(--space-6);
+  }
+
+  .product-slider__progress {
+    max-width: 300px;
+  }
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 768px) {
+  .product-slider__top {
+    margin-bottom: var(--space-4);
+  }
+
+  .product-slider__controls {
+    gap: 4px;
+  }
+
+  .product-slider__control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .product-slider__bottom {
+    margin-top: var(--space-6);
+  }
+
+  .product-slider__progress {
+    max-width: 180px;
+  }
+}
+
+/* ========================================
+   Small Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+  .product-slider__view-all {
+    font-size: 0.62rem;
+  }
+
+  .product-slider__progress {
+    display: none;
+  }
+}
+
+/* ========================================
+   Touch
+   ======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  .product-slider__control:hover {
+    border-color: var(--color-border);
+
+    background: transparent;
+    color: var(--color-dark);
+  }
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-slider__control,
+  .product-slider__view-all,
+  .product-slider__progress-line {
+    transition: none;
+  }
+}

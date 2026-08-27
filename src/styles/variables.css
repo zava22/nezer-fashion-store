@@ -1,0 +1,138 @@
+:root {
+  /* ================================
+     NEZÉR — Color System
+     ================================ */
+
+  --color-bg: #f3efe7;
+  --color-surface: #e9e2d7;
+  --color-surface-light: #f8f6f1;
+
+  --color-dark: #1e1915;
+  --color-text: #28231e;
+  --color-text-soft: #5f574f;
+  --color-muted: #81786e;
+
+  --color-white: #faf9f6;
+  --color-black: #11100e;
+
+  --color-border: #d8d0c4;
+  --color-border-dark: #bdb3a7;
+
+  --color-accent: #8a7560;
+  --color-accent-dark: #6e5d4d;
+
+  /* ================================
+     Typography
+     ================================ */
+
+  --font-display:
+    "Cormorant Garamond",
+    "Times New Roman",
+    serif;
+
+  --font-body:
+    "Inter",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  --font-mono:
+    "IBM Plex Mono",
+    "Courier New",
+    monospace;
+
+  /* ================================
+     Font Sizes
+     ================================ */
+
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-2xl: 3rem;
+  --text-3xl: 4.5rem;
+  --text-4xl: 6.5rem;
+
+  /* ================================
+     Layout
+     ================================ */
+
+  --container-width: 1440px;
+  --content-width: 1200px;
+
+  --page-padding-desktop: 48px;
+  --page-padding-tablet: 32px;
+  --page-padding-mobile: 20px;
+
+  /* ================================
+     Spacing
+     ================================ */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  /* ================================
+     Borders / Radius
+     ================================ */
+
+  --border-width: 1px;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ================================
+     Shadows
+     ================================ */
+
+  --shadow-soft:
+    0 12px 40px rgba(30, 25, 21, 0.06);
+
+  --shadow-medium:
+    0 20px 60px rgba(30, 25, 21, 0.1);
+
+  /* ================================
+     Transitions
+     ================================ */
+
+  --transition-fast: 180ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+
+  --transition-smooth:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ================================
+     Z-Index
+     ================================ */
+
+  --z-base: 1;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+
+  /* ================================
+     Misc
+     ================================ */
+
+  --header-height: 84px;
+  --announcement-height: 34px;
+}

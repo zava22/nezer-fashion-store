@@ -1,0 +1,254 @@
+/* ========================================
+   NEZÉR — Responsive System
+   ======================================== */
+
+/*
+   Main breakpoints
+
+   Large desktop: 1440px+
+   Desktop:       1024px - 1439px
+   Tablet:         768px - 1023px
+   Mobile:         < 768px
+*/
+
+/* ========================================
+   Large Desktop
+   ======================================== */
+
+@media (min-width: 1440px) {
+  :root {
+    --page-padding-desktop: 64px;
+  }
+
+  .container {
+    max-width: var(--content-width);
+  }
+
+  .container-wide {
+    max-width: var(--container-width);
+  }
+}
+
+/* ========================================
+   Desktop
+   ======================================== */
+
+@media (max-width: 1200px) {
+  :root {
+    --page-padding-desktop: 40px;
+  }
+
+  .section {
+    padding-block: var(--space-20);
+  }
+}
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding-desktop: var(--page-padding-tablet);
+    --header-height: 76px;
+  }
+
+  .container,
+  .container-wide {
+    width: calc(100% - (var(--page-padding-tablet) * 2));
+  }
+
+  .section {
+    padding-block: var(--space-16);
+  }
+}
+
+/* ========================================
+   Tablet / Small Desktop
+   ======================================== */
+
+@media (max-width: 900px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .tablet-stack {
+    flex-direction: column;
+  }
+
+  .tablet-full {
+    width: 100%;
+  }
+
+  .tablet-center {
+    text-align: center;
+  }
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+    --announcement-height: 30px;
+  }
+
+  .container,
+  .container-wide {
+    width: calc(100% - (var(--page-padding-mobile) * 2));
+  }
+
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  /* ----------------------------------------
+     Layout
+     ---------------------------------------- */
+
+  .mobile-stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-full {
+    width: 100%;
+  }
+
+  .mobile-center {
+    text-align: center;
+  }
+
+  .mobile-left {
+    text-align: left;
+  }
+
+  /* ----------------------------------------
+     Grid
+     ---------------------------------------- */
+
+  .mobile-grid-1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mobile-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* ----------------------------------------
+     Spacing
+     ---------------------------------------- */
+
+  .mobile-gap-sm {
+    gap: var(--space-3);
+  }
+
+  .mobile-gap-md {
+    gap: var(--space-5);
+  }
+
+  .mobile-gap-lg {
+    gap: var(--space-8);
+  }
+
+  /* ----------------------------------------
+     Width
+     ---------------------------------------- */
+
+  .mobile-w-full {
+    width: 100%;
+  }
+
+  /* ----------------------------------------
+     Overflow
+     ---------------------------------------- */
+
+  .mobile-overflow-hidden {
+    overflow: hidden;
+  }
+
+  .mobile-scroll-x {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ========================================
+   Small Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding-mobile: 16px;
+  }
+
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .mobile-grid-2 {
+    gap: var(--space-3);
+  }
+}
+
+/* ========================================
+   Very Small Mobile
+   ======================================== */
+
+@media (max-width: 360px) {
+  :root {
+    --page-padding-mobile: 14px;
+  }
+}
+
+/* ========================================
+   Landscape Mobile
+   ======================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
+/* ========================================
+   Touch Devices
+   ======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  .hover-only {
+    display: none !important;
+  }
+
+  /*
+     Remove hover-only visual behavior
+     on touch devices.
+  */
+
+  a:hover,
+  button:hover {
+    color: inherit;
+  }
+}

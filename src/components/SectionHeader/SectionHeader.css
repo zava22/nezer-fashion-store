@@ -1,0 +1,159 @@
+/* ========================================
+   NEZÉR — Section Header
+   ======================================== */
+
+.section-header-component {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: var(--space-8);
+}
+
+/* ========================================
+   Content
+   ======================================== */
+
+.section-header-component__content {
+  max-width: 720px;
+}
+
+.section-header-component__eyebrow {
+  display: block;
+
+  margin-bottom: var(--space-4);
+
+  color: var(--color-muted);
+}
+
+.section-header-component__title {
+  margin: 0;
+
+  color: var(--color-dark);
+}
+
+.section-header-component__description {
+  max-width: 520px;
+
+  margin-top: var(--space-5);
+
+  color: var(--color-text-soft);
+}
+
+/* ========================================
+   Link
+   ======================================== */
+
+.section-header-component__link {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid var(--color-border-dark);
+
+  color: var(--color-dark);
+
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  transition:
+    gap var(--transition-base) var(--transition-smooth),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.section-header-component__link:hover {
+  gap: 12px;
+  border-color: var(--color-dark);
+}
+
+.section-header-component__link:active {
+  opacity: 0.65;
+}
+
+/* ========================================
+   Alignment
+   ======================================== */
+
+.section-header-component--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.section-header-component--center .section-header-component__content {
+  margin-inline: auto;
+}
+
+.section-header-component--center
+  .section-header-component__description {
+  margin-inline: auto;
+}
+
+/* ========================================
+   Theme — Dark
+   ======================================== */
+
+.section-header-component--dark
+  .section-header-component__eyebrow {
+  color: rgba(250, 249, 246, 0.45);
+}
+
+.section-header-component--dark
+  .section-header-component__title {
+  color: var(--color-white);
+}
+
+.section-header-component--dark
+  .section-header-component__description {
+  color: rgba(250, 249, 246, 0.62);
+}
+
+.section-header-component--dark
+  .section-header-component__link {
+  color: var(--color-white);
+  border-color: rgba(250, 249, 246, 0.35);
+}
+
+.section-header-component--dark
+  .section-header-component__link:hover {
+  border-color: var(--color-white);
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 768px) {
+  .section-header-component {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .section-header-component__description {
+    margin-top: var(--space-4);
+  }
+
+  .section-header-component__link {
+    align-self: flex-start;
+  }
+
+  .section-header-component--center {
+    align-items: center;
+  }
+
+  .section-header-component--center
+    .section-header-component__link {
+    align-self: center;
+  }
+}

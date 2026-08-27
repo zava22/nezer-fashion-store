@@ -1,0 +1,289 @@
+/* ========================================
+   NEZÉR — Typography System
+   ======================================== */
+
+/* ----------------------------------------
+   Display / Editorial
+   ---------------------------------------- */
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, var(--text-4xl));
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 6vw, var(--text-3xl));
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.5vw, var(--text-2xl));
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, var(--text-xl));
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+/* ----------------------------------------
+   Headings
+   ---------------------------------------- */
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.heading-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.heading-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+/* ----------------------------------------
+   Body
+   ---------------------------------------- */
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.body-xs {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ----------------------------------------
+   Navigation
+   ---------------------------------------- */
+
+.nav-text {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------
+   Labels
+   ---------------------------------------- */
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.label-wide {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------
+   Prices
+   ---------------------------------------- */
+
+.price {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.price-large {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* ----------------------------------------
+   Mono / Metadata
+   ---------------------------------------- */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.metadata {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------
+   Editorial Text
+   ---------------------------------------- */
+
+.editorial-text {
+  max-width: 650px;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.editorial-quote {
+  max-width: 900px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+/* ----------------------------------------
+   Color Utilities
+   ---------------------------------------- */
+
+.text-dark {
+  color: var(--color-dark);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.text-soft {
+  color: var(--color-text-soft);
+}
+
+.text-white {
+  color: var(--color-white);
+}
+
+/* ----------------------------------------
+   Weight Utilities
+   ---------------------------------------- */
+
+.weight-light {
+  font-weight: 300;
+}
+
+.weight-regular {
+  font-weight: 400;
+}
+
+.weight-medium {
+  font-weight: 500;
+}
+
+.weight-semibold {
+  font-weight: 600;
+}
+
+.weight-bold {
+  font-weight: 700;
+}
+
+/* ----------------------------------------
+   Responsive Typography
+   ---------------------------------------- */
+
+@media (max-width: 768px) {
+  .display-xl {
+    font-size: clamp(3rem, 15vw, 5rem);
+    line-height: 0.9;
+  }
+
+  .display-lg {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .display-md {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  .heading-xl {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .heading-lg {
+    font-size: clamp(2.15rem, 9vw, 3.2rem);
+  }
+
+  .editorial-text {
+    font-size: 1.75rem;
+  }
+
+  .editorial-quote {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .nav-text {
+    font-size: 0.68rem;
+  }
+}
