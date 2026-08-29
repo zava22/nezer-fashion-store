@@ -10,6 +10,10 @@ import About from "./pages/About/About";
 import Contact from "./pages/Contact/Contact";
 import Account from "./pages/Account/Account";
 
+// New Backend Integrated Components
+import AdminPanel from "./components/adminPanel/adminPanel";
+import Auth from "./auth/Auth";
+
 function NotFound() {
   return (
     <main
@@ -134,6 +138,11 @@ function App() {
         path="/account"
         element={<Account />}
       />
+
+      {/* Backend & Admin Routes */}
+      <Route path="/admin" element={<AdminPanel />} />
+      
+      <Route path="/auth" element={<Auth />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

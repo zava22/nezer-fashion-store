@@ -1,5 +1,9 @@
-import { useRef } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { Autoplay, EffectFade, Keyboard, A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -13,141 +17,284 @@ import "./HeroSlider.css";
 function HeroSlider() {
   const swiperRef = useRef(null);
 
-  const handlePrevious = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const totalSlides = slides.length;
+
+  const updateActiveSlide = (swiper) => {
+    if (!swiper) {
+      return;
+    }
+
+    setActiveIndex(
+      typeof swiper.realIndex === "number"
+        ? swiper.realIndex
+        : swiper.activeIndex
+    );
+  };
+
+  const goToPrevious = () => {
     swiperRef.current?.slidePrev();
   };
 
-  const handleNext = () => {
+  const goToNext = () => {
     swiperRef.current?.slideNext();
   };
 
-  const handleExplore = () => {
-    window.scrollTo({
-      top: window.innerHeight,
-      behavior: "smooth",
-    });
+  const goToSlide = (index) => {
+    swiperRef.current?.slideToLoop(index);
   };
 
+  useEffect(() => {
+    if (!swiperRef.current || totalSlides <= 1) {
+      return;
+    }
+
+    if (isPaused) {
+      swiperRef.current.autoplay?.pause();
+    } else {
+      swiperRef.current.autoplay?.resume();
+    }
+  }, [isPaused, totalSlides]);
+
+  if (!slides.length) {
+    return null;
+  }
+
+  const currentSlide = slides[activeIndex] || slides[0];
+
   return (
-    <section className="hero-slider" aria-label="NEZÉR featured collections">
+    <section
+      className="hero-slider"
+      aria-label="NEZÉR featured collections"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <Swiper
-        modules={[Autoplay, EffectFade, Keyboard, A11y]}
+        modules={[
+          Autoplay,
+          EffectFade,
+          Keyboard,
+          A11y,
+        ]}
         effect="fade"
         fadeEffect={{
           crossFade: true,
         }}
+        loop={totalSlides > 1}
         speed={1100}
-        autoplay={{
-          delay: 6500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
+        autoplay={
+          totalSlides > 1
+            ? {
+                delay: 5600,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: false,
+              }
+            : false
+        }
         keyboard={{
           enabled: true,
+          onlyInViewport: true,
         }}
-        loop={slides.length > 1}
+        a11y={{
+          enabled: true,
+        }}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
+          updateActiveSlide(swiper);
         }}
+        onSlideChange={updateActiveSlide}
+        onRealIndexChange={updateActiveSlide}
         className="hero-slider__swiper"
       >
-        {slides.map((slide) => (
-          <SwiperSlide key={slide.id}>
-            {({ isActive }) => (
-              <article
-                className={`hero-slide ${
-                  isActive ? "hero-slide--active" : ""
-                }`}
-              >
-                <picture className="hero-slide__picture">
-                  <source
-                    media="(max-width: 768px)"
-                    srcSet={slide.mobileImage || slide.image}
-                  />
+        {slides.map((slide, index) => {
+          const {
+            id,
+            image,
+            mobileImage,
+            eyebrow,
+            title,
+            subtitle,
+            buttonLabel,
+            buttonPath,
+            align = "left",
+            theme = "light",
+          } = slide;
 
-                  <img
-                    src={slide.image}
-                    alt={slide.title}
-                    className="hero-slide__image"
-                  />
+          return (
+            <SwiperSlide key={id || index}>
+              <article
+                className={`hero-slide hero-slide--${align} hero-slide--${theme}`}
+              >
+                <picture className="hero-slide__media">
+                  {mobileImage && (
+                    <source
+                      media="(max-width: 768px)"
+                      srcSet={mobileImage}
+                    />
+                  )}
+
+                  {image ? (
+                    <img
+                      src={image}
+                      alt={`${title} — NEZÉR`}
+                      className="hero-slide__image"
+                    />
+                  ) : (
+                    <div className="hero-slide__fallback">
+                      <span>NEZÉR</span>
+                    </div>
+                  )}
                 </picture>
 
                 <div className="hero-slide__overlay" />
 
                 <div className="hero-slide__content container-wide">
-                  <div className="hero-slide__copy">
+                  <div className="hero-slide__text">
                     <span className="hero-slide__eyebrow">
-                      {slide.eyebrow}
-                    </span>
-
-                    <span className="hero-slide__season">
-                      {slide.season}
+                      {eyebrow}
                     </span>
 
                     <h1 className="hero-slide__title">
-                      {slide.title}
-                      <br />
-                      <em>{slide.titleAccent}</em>
+                      {title}
                     </h1>
 
-                    <p className="hero-slide__description">
-                      {slide.description}
-                    </p>
+                    {subtitle && (
+                      <p className="hero-slide__subtitle">
+                        {subtitle}
+                      </p>
+                    )}
 
-                    <Link
-                      to={slide.buttonPath}
-                      className="hero-slide__cta"
-                    >
-                      <span>{slide.buttonLabel}</span>
-                      <ArrowRight size={16} strokeWidth={1.2} />
-                    </Link>
-                  </div>
-                </div>
+                    {buttonLabel && buttonPath && (
+                      <Link
+                        to={buttonPath}
+                        className="hero-slide__cta"
+                      >
+                        <span>{buttonLabel}</span>
 
-                <div className="hero-slide__footer container-wide">
-                  <div className="hero-slide__scroll">
-                    <button
-                      type="button"
-                      onClick={handleExplore}
-                      aria-label="Scroll to explore"
-                    >
-                      <span>Scroll to explore</span>
-                      <ArrowDown size={15} strokeWidth={1.2} />
-                    </button>
+                        <ArrowDownRight
+                          size={17}
+                          strokeWidth={1.25}
+                        />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
-            )}
-          </SwiperSlide>
-        ))}
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
 
-      <div className="hero-slider__controls">
-        <button
-          type="button"
-          className="hero-slider__control"
-          onClick={handlePrevious}
-          aria-label="Previous slide"
-        >
-          <ArrowLeft size={18} strokeWidth={1.2} />
-        </button>
+      {/* ========================================
+          Bottom Controls
+          ======================================== */}
 
-        <div className="hero-slider__pagination">
-          <span className="hero-slider__pagination-current">01</span>
-          <span className="hero-slider__pagination-line" />
-          <span className="hero-slider__pagination-total">
-            {String(slides.length).padStart(2, "0")}
+      <div className="hero-slider__controls container-wide">
+        <div className="hero-slider__status">
+          <span className="hero-slider__current">
+            {String(activeIndex + 1).padStart(
+              2,
+              "0"
+            )}
+          </span>
+
+          <span className="hero-slider__slash">
+            /
+          </span>
+
+          <span>
+            {String(totalSlides).padStart(
+              2,
+              "0"
+            )}
+          </span>
+
+          <span className="hero-slider__label">
+            {currentSlide?.eyebrow}
           </span>
         </div>
 
-        <button
-          type="button"
-          className="hero-slider__control"
-          onClick={handleNext}
-          aria-label="Next slide"
-        >
-          <ArrowRight size={18} strokeWidth={1.2} />
-        </button>
+        <div className="hero-slider__actions">
+          <button
+            type="button"
+            className="hero-slider__arrow"
+            onClick={goToPrevious}
+            aria-label="Previous featured slide"
+          >
+            <ArrowLeft
+              size={18}
+              strokeWidth={1.25}
+            />
+          </button>
+
+          <div className="hero-slider__pagination">
+            {slides.map((slide, index) => (
+              <button
+                type="button"
+                key={slide.id || index}
+                className={`hero-slider__dot ${
+                  activeIndex === index
+                    ? "hero-slider__dot--active"
+                    : ""
+                }`}
+                onClick={() =>
+                  goToSlide(index)
+                }
+                aria-label={`Go to slide ${
+                  index + 1
+                }`}
+                aria-current={
+                  activeIndex === index
+                    ? "true"
+                    : undefined
+                }
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="hero-slider__arrow"
+            onClick={goToNext}
+            aria-label="Next featured slide"
+          >
+            <ArrowRight
+              size={18}
+              strokeWidth={1.25}
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* ========================================
+          Progress
+          ======================================== */}
+
+      <div
+        className={`hero-slider__progress ${
+          isPaused
+            ? "hero-slider__progress--paused"
+            : ""
+        }`}
+        aria-hidden="true"
+      >
+        <span
+          style={{
+            width: `${
+              totalSlides
+                ? ((activeIndex + 1) /
+                    totalSlides) *
+                  100
+                : 0
+            }%`,
+          }}
+        />
       </div>
     </section>
   );

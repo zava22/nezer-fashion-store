@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -10,10 +11,13 @@ import ProductSlider from "../../components/ProductSlider/ProductSlider";
 import Footer from "../../components/Footer/Footer";
 
 import categories from "../../data/categories";
+
 import {
   getBestSellers,
   getNewArrivals,
 } from "../../data/products";
+
+import useReveal from "../../hooks/useReveal";
 
 import "./Home.css";
 
@@ -37,6 +41,34 @@ function Home() {
     (category) => category.slug === "accessories"
   );
 
+  /* ========================================
+     Reveal Refs
+     ======================================== */
+
+  const categoriesRef = useReveal({
+    threshold: 0.08,
+  });
+
+  const newArrivalsRef = useReveal({
+    threshold: 0.1,
+  });
+
+  const editorialRef = useReveal({
+    threshold: 0.08,
+  });
+
+  const bestSellersRef = useReveal({
+    threshold: 0.1,
+  });
+
+  const statementRef = useReveal({
+    threshold: 0.1,
+  });
+
+  const newsletterRef = useReveal({
+    threshold: 0.1,
+  });
+
   return (
     <div className="home-page">
       <Header />
@@ -52,65 +84,103 @@ function Home() {
             Feature Bar
             ======================================== */}
 
-        <FeatureBar />
+        <div className="home-feature-reveal">
+          <FeatureBar />
+        </div>
 
         {/* ========================================
             Shop By Category
             ======================================== */}
 
-        <section className="home-categories" id="collections">
+        <section
+          className="home-categories"
+          id="collections"
+          ref={categoriesRef}
+        >
           <div className="container-wide">
-            <SectionHeader
-              eyebrow="Explore"
-              title="Shop by category"
-              description="Considered pieces, refined silhouettes and timeless layers designed to move with you."
-              linkLabel="View all"
-              linkPath="/shop"
-            />
+            <div className="reveal reveal--up">
+              <SectionHeader
+                eyebrow="Explore"
+                title="Shop by category"
+                description="Considered pieces, refined silhouettes and timeless layers designed to move with you."
+                linkLabel="View all"
+                linkPath="/shop"
+              />
+            </div>
 
-            <div className="home-categories__grid">
+            <div className="home-categories__grid reveal-stagger">
               {womenCategory && (
-                <CategoryCard
-                  name={womenCategory.name}
-                  image={womenCategory.image}
-                  path={womenCategory.path}
-                  eyebrow={womenCategory.eyebrow}
-                  description={womenCategory.description}
-                  featured
-                />
+                <div>
+                  <CategoryCard
+                    name={womenCategory.name}
+                    image={womenCategory.image}
+                    path={womenCategory.path}
+                    eyebrow={womenCategory.eyebrow}
+                    description={
+                      womenCategory.description
+                    }
+                    featured
+                  />
+                </div>
               )}
 
               <div className="home-categories__side">
                 {menCategory && (
-                  <CategoryCard
-                    name={menCategory.name}
-                    image={menCategory.image}
-                    path={menCategory.path}
-                    eyebrow={menCategory.eyebrow}
-                    description={menCategory.description}
-                  />
+                  <div>
+                    <CategoryCard
+                      name={menCategory.name}
+                      image={menCategory.image}
+                      path={menCategory.path}
+                      eyebrow={menCategory.eyebrow}
+                      description={
+                        menCategory.description
+                      }
+                    />
+                  </div>
                 )}
 
                 {outerwearCategory && (
-                  <CategoryCard
-                    name={outerwearCategory.name}
-                    image={outerwearCategory.image}
-                    path={outerwearCategory.path}
-                    eyebrow={outerwearCategory.eyebrow}
-                    description={outerwearCategory.description}
-                  />
+                  <div>
+                    <CategoryCard
+                      name={
+                        outerwearCategory.name
+                      }
+                      image={
+                        outerwearCategory.image
+                      }
+                      path={
+                        outerwearCategory.path
+                      }
+                      eyebrow={
+                        outerwearCategory.eyebrow
+                      }
+                      description={
+                        outerwearCategory.description
+                      }
+                    />
+                  </div>
                 )}
               </div>
             </div>
 
             {accessoriesCategory && (
-              <div className="home-categories__wide">
+              <div className="home-categories__wide reveal reveal--up reveal-delay-2">
                 <CategoryCard
-                  name={accessoriesCategory.name}
-                  image={accessoriesCategory.image}
-                  path={accessoriesCategory.path}
-                  eyebrow={accessoriesCategory.eyebrow}
-                  description={accessoriesCategory.description}
+                  name={
+                    accessoriesCategory.name
+                  }
+                  image={
+                    accessoriesCategory.image
+                  }
+                  path={
+                    accessoriesCategory.path
+                  }
+                  eyebrow={
+                    accessoriesCategory.eyebrow
+                  }
+                  description={
+                    accessoriesCategory.description
+                  }
                   featured
                 />
               </div>
@@ -122,17 +192,26 @@ function Home() {
             New Arrivals
             ======================================== */}
 
-        <section className="home-products home-products--new">
+        <section
+          className="home-products home-products--new"
+          ref={newArrivalsRef}
+        >
           <div className="container-wide">
-            <SectionHeader
-              eyebrow="The latest"
-              title="New arrivals"
-              description="A considered selection of pieces from the latest NEZÉR collection."
-              linkLabel="Shop new arrivals"
-              linkPath="/shop"
-            />
+            <div className="reveal reveal--up">
+              <SectionHeader
+                eyebrow="The latest"
+                title="New arrivals"
+                description="A considered selection of pieces from the latest NEZÉR collection."
+                linkLabel="Shop new arrivals"
+                linkPath="/shop"
+              />
+            </div>
 
-            <ProductSlider products={newArrivals} />
+            <div className="reveal reveal--up reveal-delay-2">
+              <ProductSlider
+                products={newArrivals}
+              />
+            </div>
           </div>
         </section>
 
@@ -140,7 +219,10 @@ function Home() {
             Editorial Campaign
             ======================================== */}
 
-        <section className="home-editorial">
+        <section
+          className="home-editorial"
+          ref={editorialRef}
+        >
           <div className="home-editorial__media">
             <img
               src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90"
@@ -151,28 +233,33 @@ function Home() {
 
           <div className="home-editorial__content container-wide">
             <div className="home-editorial__copy">
-              <span className="home-editorial__eyebrow label">
+              <span className="home-editorial__eyebrow label reveal reveal--up">
                 Editorial / 01
               </span>
 
-              <h2 className="home-editorial__title">
+              <h2 className="home-editorial__title reveal reveal--up reveal-delay-1">
                 The language
                 <br />
                 of <em>form.</em>
               </h2>
 
-              <p className="home-editorial__description">
-                Between architecture and movement, an exploration of
-                silhouette, texture and the quiet details that define
-                contemporary dressing.
+              <p className="home-editorial__description reveal reveal--up reveal-delay-2">
+                Between architecture and movement, an
+                exploration of silhouette, texture and the
+                quiet details that define contemporary
+                dressing.
               </p>
 
               <Link
                 to="/about"
-                className="home-editorial__link"
+                className="home-editorial__link reveal reveal--up reveal-delay-3"
               >
                 <span>Read editorial</span>
-                <ArrowRight size={16} strokeWidth={1.25} />
+
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.25}
+                />
               </Link>
             </div>
           </div>
@@ -182,17 +269,26 @@ function Home() {
             Best Sellers
             ======================================== */}
 
-        <section className="home-products home-products--best">
+        <section
+          className="home-products home-products--best"
+          ref={bestSellersRef}
+        >
           <div className="container-wide">
-            <SectionHeader
-              eyebrow="The considered edit"
-              title="Best sellers"
-              description="The pieces that continue to define the NEZÉR wardrobe."
-              linkLabel="Shop best sellers"
-              linkPath="/shop"
-            />
+            <div className="reveal reveal--up">
+              <SectionHeader
+                eyebrow="The considered edit"
+                title="Best sellers"
+                description="The pieces that continue to define the NEZÉR wardrobe."
+                linkLabel="Shop best sellers"
+                linkPath="/shop"
+              />
+            </div>
 
-            <ProductSlider products={bestSellers} />
+            <div className="reveal reveal--up reveal-delay-2">
+              <ProductSlider
+                products={bestSellers}
+              />
+            </div>
           </div>
         </section>
 
@@ -200,14 +296,17 @@ function Home() {
             Brand Statement
             ======================================== */}
 
-        <section className="home-statement">
+        <section
+          className="home-statement"
+          ref={statementRef}
+        >
           <div className="container">
             <div className="home-statement__inner">
-              <span className="home-statement__eyebrow label">
+              <span className="home-statement__eyebrow label reveal reveal--up">
                 The NEZÉR perspective
               </span>
 
-              <blockquote className="home-statement__quote">
+              <blockquote className="home-statement__quote reveal reveal--up reveal-delay-1">
                 NEZÉR IS A STUDY OF
                 <br />
                 FORM, CULTURE,
@@ -215,12 +314,12 @@ function Home() {
                 <em>AND EVERYDAY ELEGANCE.</em>
               </blockquote>
 
-              <div className="home-statement__bottom">
+              <div className="home-statement__bottom reveal reveal--up reveal-delay-2">
                 <span className="home-statement__line" />
 
                 <p>
-                  Created around the idea that style doesn't need to
-                  be loud to be remembered.
+                  Created around the idea that style doesn't
+                  need to be loud to be remembered.
                 </p>
               </div>
             </div>
@@ -231,11 +330,16 @@ function Home() {
             Newsletter
             ======================================== */}
 
-        <section className="home-newsletter">
+        <section
+          className="home-newsletter"
+          ref={newsletterRef}
+        >
           <div className="container">
             <div className="home-newsletter__inner">
-              <div className="home-newsletter__heading">
-                <span className="label">Stay informed</span>
+              <div className="home-newsletter__heading reveal reveal--up">
+                <span className="label">
+                  Stay informed
+                </span>
 
                 <h2 className="heading-lg">
                   Join the NEZÉR
@@ -244,7 +348,7 @@ function Home() {
                 </h2>
               </div>
 
-              <div className="home-newsletter__form-wrapper">
+              <div className="home-newsletter__form-wrapper reveal reveal--up reveal-delay-2">
                 <p className="home-newsletter__description">
                   Collections, editorials and stories —
                   delivered occasionally.
@@ -252,7 +356,9 @@ function Home() {
 
                 <form
                   className="home-newsletter__form"
-                  onSubmit={(event) => event.preventDefault()}
+                  onSubmit={(event) =>
+                    event.preventDefault()
+                  }
                 >
                   <label
                     htmlFor="newsletter-email"
@@ -265,11 +371,13 @@ function Home() {
                     id="newsletter-email"
                     type="email"
                     placeholder="Your email address"
+                    autoComplete="email"
                     required
                   />
 
                   <button type="submit">
                     <span>Subscribe</span>
+
                     <ArrowRight
                       size={16}
                       strokeWidth={1.25}
@@ -278,7 +386,8 @@ function Home() {
                 </form>
 
                 <span className="home-newsletter__note">
-                  By subscribing, you agree to receive NEZÉR updates.
+                  By subscribing, you agree to receive NEZÉR
+                  updates.
                 </span>
               </div>
             </div>

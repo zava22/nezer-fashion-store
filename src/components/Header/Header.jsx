@@ -7,7 +7,11 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
 
 import { useCart } from "../../hooks/useCart";
 
@@ -40,7 +44,15 @@ const navigation = [
   },
 ];
 
+const overlayRoutes = [
+  "/",
+  "/category/",
+  "/about",
+];
+
 function Header() {
+  const location = useLocation();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -48,21 +60,47 @@ function Header() {
 
   const { totalQuantity } = useCart();
 
+  const isOverlayPage = overlayRoutes.some(
+    (route) => {
+      if (route.endsWith("/")) {
+        return location.pathname.startsWith(route);
+      }
+
+      return location.pathname === route;
+    }
+  );
+
+  const shouldUseLightAtTop =
+    isOverlayPage && !isScrolled;
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 32);
     };
 
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    window.addEventListener(
+      "scroll",
+      handleScroll,
+      {
+        passive: true,
+      }
+    );
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
     };
   }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setIsSearchOpen(false);
+    setIsCartOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -75,10 +113,16 @@ function Header() {
       setIsCartOpen(false);
     };
 
-    window.addEventListener("keydown", handleEscape);
+    window.addEventListener(
+      "keydown",
+      handleEscape
+    );
 
     return () => {
-      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener(
+        "keydown",
+        handleEscape
+      );
     };
   }, []);
 
@@ -88,14 +132,19 @@ function Header() {
       isSearchOpen ||
       isCartOpen;
 
-    document.body.style.overflow = shouldLockScroll
-      ? "hidden"
-      : "";
+    document.body.style.overflow =
+      shouldLockScroll
+        ? "hidden"
+        : "";
 
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isMenuOpen, isSearchOpen, isCartOpen]);
+  }, [
+    isMenuOpen,
+    isSearchOpen,
+    isCartOpen,
+  ]);
 
   const closeAllOverlays = () => {
     setIsMenuOpen(false);
@@ -146,12 +195,37 @@ function Header() {
     setIsCartOpen(false);
   };
 
+  const headerClassName = [
+    "site-header",
+    isScrolled
+      ? "site-header--scrolled"
+      : "",
+    isMenuOpen
+      ? "site-header--menu-open"
+      : "",
+    shouldUseLightAtTop
+      ? "site-header--hero"
+      : "site-header--light",
+    isSearchOpen
+      ? "site-header--search-open"
+      : "",
+    isCartOpen
+      ? "site-header--cart-open"
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <>
       <header
-        className={`site-header ${
-          isScrolled ? "site-header--scrolled" : ""
-        } ${isMenuOpen ? "site-header--menu-open" : ""}`}
+        className={headerClassName}
+        data-route={location.pathname}
+        data-overlay-page={
+          isOverlayPage
+            ? "true"
+            : "false"
+        }
       >
         <div className="site-header__inner container-wide">
           {/* ========================================
@@ -167,6 +241,11 @@ function Header() {
             <span className="site-logo__text">
               NEZÉR
             </span>
+
+            <span
+              className="site-logo__dot"
+              aria-hidden="true"
+            />
           </Link>
 
           {/* ========================================
@@ -182,12 +261,16 @@ function Header() {
                 key={`${item.label}-${item.path}`}
                 to={item.path}
                 className={({ isActive }) =>
-                  `desktop-navigation__link ${
+                  [
+                    "desktop-navigation__link",
                     isActive
                       ? "desktop-navigation__link--active"
-                      : ""
-                  }`
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
                 }
+                onClick={closeAllOverlays}
               >
                 <span className="desktop-navigation__text">
                   {item.label}
@@ -205,9 +288,15 @@ function Header() {
 
             <button
               type="button"
-              className="header-action header-action--search"
+              className={`header-action header-action--search ${
+                isSearchOpen
+                  ? "header-action--active"
+                  : ""
+              }`}
               aria-label="Open search"
-              aria-expanded={isSearchOpen}
+              aria-expanded={
+                isSearchOpen
+              }
               onClick={openSearch}
             >
               <Search
@@ -234,17 +323,23 @@ function Header() {
 
             <button
               type="button"
-              className={`header-action header-action--bag ${
+              className={[
+                "header-action",
+                "header-action--bag",
                 isCartOpen
-                  ? "header-action--bag-active"
-                  : ""
-              }`}
+                  ? "header-action--active"
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               aria-label={`Shopping bag, ${totalQuantity} ${
                 totalQuantity === 1
                   ? "item"
                   : "items"
               }`}
-              aria-expanded={isCartOpen}
+              aria-expanded={
+                isCartOpen
+              }
               onClick={openCart}
             >
               <ShoppingBag
@@ -275,21 +370,26 @@ function Header() {
               />
             </Link>
 
-            {/* Mobile Menu */}
+            {/* Mobile Toggle */}
 
             <button
               type="button"
-              className={`header-menu-toggle ${
+              className={[
+                "header-menu-toggle",
                 isMenuOpen
                   ? "header-menu-toggle--active"
-                  : ""
-              }`}
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               aria-label={
                 isMenuOpen
                   ? "Close navigation"
                   : "Open navigation"
               }
-              aria-expanded={isMenuOpen}
+              aria-expanded={
+                isMenuOpen
+              }
               onClick={toggleMenu}
             >
               <span className="header-menu-toggle__icon">
@@ -310,10 +410,22 @@ function Header() {
         </div>
 
         {/* ========================================
-            Header Bottom Accent
+            Bottom Accent
             ======================================== */}
 
-        <div className="site-header__accent" />
+        <div
+          className="site-header__accent"
+          aria-hidden="true"
+        />
+
+        {/* ========================================
+            Bottom Progress
+            ======================================== */}
+
+        <div
+          className="site-header__progress"
+          aria-hidden="true"
+        />
       </header>
 
       {/* ========================================

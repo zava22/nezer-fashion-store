@@ -1,0 +1,1236 @@
+/* ========================================
+   NEZÉR — Quick View
+   ======================================== */
+
+.quick-view__backdrop {
+  position: fixed;
+  inset: 0;
+
+  z-index: calc(
+    var(--z-modal) - 1
+  );
+
+  background:
+    rgba(17, 16, 14, 0.5);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 350ms ease,
+    visibility 350ms ease;
+}
+
+.quick-view__backdrop--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+
+.quick-view {
+  position: fixed;
+  inset: 0;
+
+  z-index: var(--z-modal);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  visibility: hidden;
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 350ms ease,
+    visibility 350ms ease;
+}
+
+.quick-view--open {
+  visibility: visible;
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+/* ========================================
+   Panel
+   ======================================== */
+
+.quick-view__panel {
+  position: relative;
+
+  width: min(
+    1180px,
+    100%
+  );
+
+  max-height:
+    min(
+      820px,
+      calc(100svh - 60px)
+    );
+
+  overflow: hidden;
+
+  background: var(--color-bg);
+
+  box-shadow:
+    0 30px 100px
+    rgba(17, 16, 14, 0.18);
+
+  transform:
+    translateY(25px)
+    scale(0.985);
+
+  transition:
+    transform 500ms
+      var(--transition-smooth);
+}
+
+.quick-view--open
+  .quick-view__panel {
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+/* ========================================
+   Close
+   ======================================== */
+
+.quick-view__close {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(30, 25, 21, 0.14);
+
+  border-radius:
+    var(--radius-full);
+
+  background:
+    rgba(243, 239, 231, 0.86);
+
+  color:
+    var(--color-dark);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 300ms
+      var(--transition-smooth);
+}
+
+.quick-view__close:hover {
+  background:
+    var(--color-dark);
+
+  color:
+    var(--color-white);
+
+  transform:
+    rotate(4deg);
+}
+
+.quick-view__close:active {
+  transform:
+    scale(0.92);
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+
+.quick-view__layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(360px, 0.95fr);
+
+  min-height: 620px;
+
+  max-height:
+    min(
+      820px,
+      calc(100svh - 60px)
+    );
+}
+
+/* ========================================
+   Gallery
+   ======================================== */
+
+.quick-view__gallery {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    var(--color-surface);
+}
+
+.quick-view__main-image {
+  position: relative;
+
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  background:
+    var(--color-surface);
+}
+
+.quick-view__main-image > img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  animation:
+    quickViewImageIn 500ms
+    var(--transition-smooth);
+}
+
+@keyframes quickViewImageIn {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.quick-view__placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--color-muted);
+
+  font-size: 0.62rem;
+
+  letter-spacing: 0.14em;
+}
+
+/* ========================================
+   Image Controls
+   ======================================== */
+
+.quick-view__image-controls {
+  position: absolute;
+
+  right: 18px;
+  bottom: 18px;
+
+  display: flex;
+  gap: 6px;
+}
+
+.quick-view__image-controls button {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(250, 249, 246, 0.36);
+
+  border-radius:
+    var(--radius-full);
+
+  background:
+    rgba(30, 25, 21, 0.34);
+
+  color:
+    var(--color-white);
+
+  backdrop-filter:
+    blur(8px);
+
+  -webkit-backdrop-filter:
+    blur(8px);
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.quick-view__image-controls button:hover {
+  background:
+    var(--color-white);
+
+  color:
+    var(--color-dark);
+}
+
+/* ========================================
+   Counter
+   ======================================== */
+
+.quick-view__counter {
+  position: absolute;
+
+  left: 20px;
+  bottom: 24px;
+
+  color:
+    rgba(250, 249, 246, 0.7);
+
+  font-family:
+    var(--font-mono);
+
+  font-size:
+    0.53rem;
+
+  line-height: 1;
+
+  letter-spacing: 0.04em;
+}
+
+/* ========================================
+   Thumbnails
+   ======================================== */
+
+.quick-view__thumbnails {
+  flex: 0 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 8px;
+
+  padding: 8px;
+
+  background:
+    var(--color-surface);
+}
+
+.quick-view__thumbnail {
+  aspect-ratio:
+    0.82;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    transparent;
+
+  opacity:
+    0.6;
+
+  background:
+    var(--color-bg);
+
+  transition:
+    opacity 250ms ease,
+    border-color 250ms ease;
+}
+
+.quick-view__thumbnail img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 500ms
+      var(--transition-smooth);
+}
+
+.quick-view__thumbnail:hover {
+  opacity: 0.85;
+}
+
+.quick-view__thumbnail:hover img {
+  transform:
+    scale(1.04);
+}
+
+.quick-view__thumbnail--active {
+  opacity: 1;
+
+  border-color:
+    var(--color-dark);
+}
+
+/* ========================================
+   Info
+   ======================================== */
+
+.quick-view__info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+
+  padding:
+    48px
+    clamp(
+      30px,
+      5vw,
+      72px
+    );
+
+  background:
+    var(--color-bg);
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    var(--color-border-dark)
+    transparent;
+}
+
+.quick-view__info::-webkit-scrollbar {
+  width: 5px;
+}
+
+.quick-view__info::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quick-view__info::-webkit-scrollbar-thumb {
+  background:
+    var(--color-border-dark);
+}
+
+/* ========================================
+   Top
+   ======================================== */
+
+.quick-view__eyebrow-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 18px;
+}
+
+.quick-view__eyebrow-row .label {
+  color:
+    var(--color-muted);
+}
+
+/* ========================================
+   Favorite
+   ======================================== */
+
+.quick-view__favorite {
+  flex: 0 0 auto;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  border-radius:
+    var(--radius-full);
+
+  color:
+    var(--color-dark);
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 300ms
+      var(--transition-smooth);
+}
+
+.quick-view__favorite:hover,
+.quick-view__favorite--active {
+  background:
+    var(--color-dark);
+
+  border-color:
+    var(--color-dark);
+
+  color:
+    var(--color-white);
+}
+
+.quick-view__favorite:active {
+  transform:
+    scale(0.92);
+}
+
+/* ========================================
+   Name
+   ======================================== */
+
+.quick-view__name {
+  margin-top:
+    var(--space-5);
+
+  max-width:
+    620px;
+
+  color:
+    var(--color-dark);
+
+  font-family:
+    var(--font-display);
+
+  font-size:
+    clamp(
+      3rem,
+      5vw,
+      5.5rem
+    );
+
+  font-weight:
+    400;
+
+  line-height:
+    0.86;
+
+  letter-spacing:
+    -0.04em;
+}
+
+/* ========================================
+   Pricing
+   ======================================== */
+
+.quick-view__pricing {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    9px;
+
+  margin-top:
+    var(--space-6);
+}
+
+.quick-view__price,
+.quick-view__old-price {
+  font-size:
+    0.8rem;
+
+  font-weight:
+    500;
+}
+
+.quick-view__price {
+  color:
+    var(--color-dark);
+}
+
+.quick-view__old-price {
+  color:
+    var(--color-muted);
+
+  text-decoration:
+    line-through;
+}
+
+/* ========================================
+   Description
+   ======================================== */
+
+.quick-view__description {
+  max-width:
+    470px;
+
+  margin-top:
+    var(--space-7);
+
+  color:
+    var(--color-text-soft);
+
+  font-size:
+    0.76rem;
+
+  line-height:
+    1.7;
+}
+
+/* ========================================
+   Options
+   ======================================== */
+
+.quick-view__option {
+  margin-top:
+    var(--space-8);
+}
+
+.quick-view__option-header {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    15px;
+
+  margin-bottom:
+    12px;
+
+  color:
+    var(--color-dark);
+
+  font-size:
+    0.61rem;
+
+  font-weight:
+    500;
+
+  letter-spacing:
+    0.08em;
+
+  text-transform:
+    uppercase;
+}
+
+.quick-view__option-header strong {
+  color:
+    var(--color-muted);
+
+  font-weight:
+    400;
+}
+
+.quick-view__option-header a {
+  color:
+    var(--color-muted);
+
+  font-size:
+    0.55rem;
+
+  font-weight:
+    400;
+
+  letter-spacing:
+    0.06em;
+
+  text-decoration:
+    underline;
+
+  text-underline-offset:
+    4px;
+}
+
+/* ========================================
+   Sizes
+   ======================================== */
+
+.quick-view__sizes {
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    6px;
+}
+
+.quick-view__size {
+  min-width:
+    44px;
+
+  min-height:
+    40px;
+
+  padding-inline:
+    10px;
+
+  border:
+    1px solid
+    var(--color-border);
+
+  color:
+    var(--color-muted);
+
+  font-size:
+    0.64rem;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.quick-view__size:hover,
+.quick-view__size--active {
+  border-color:
+    var(--color-dark);
+
+  background:
+    var(--color-dark);
+
+  color:
+    var(--color-white);
+}
+
+/* ========================================
+   Colors
+   ======================================== */
+
+.quick-view__colors {
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    9px;
+}
+
+.quick-view__color {
+  width:
+    34px;
+
+  height:
+    34px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    1px solid
+    transparent;
+
+  border-radius:
+    var(--radius-full);
+
+  transition:
+    border-color 250ms ease;
+}
+
+.quick-view__color--active {
+  border-color:
+    var(--color-dark);
+}
+
+.quick-view__swatch {
+  width:
+    22px;
+
+  height:
+    22px;
+
+  border:
+    1px solid
+    rgba(30, 25, 21, 0.16);
+
+  border-radius:
+    var(--radius-full);
+}
+
+/* ========================================
+   Purchase
+   ======================================== */
+
+.quick-view__purchase {
+  display:
+    grid;
+
+  grid-template-columns:
+    auto
+    1fr;
+
+  gap:
+    8px;
+
+  margin-top:
+    var(--space-9);
+}
+
+.quick-view__quantity {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  border:
+    1px solid
+    var(--color-border);
+}
+
+.quick-view__quantity button {
+  width:
+    43px;
+
+  height:
+    52px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  color:
+    var(--color-muted);
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.quick-view__quantity button:hover {
+  background:
+    var(--color-surface);
+
+  color:
+    var(--color-dark);
+}
+
+.quick-view__quantity span {
+  width:
+    35px;
+
+  text-align:
+    center;
+
+  font-family:
+    var(--font-mono);
+
+  font-size:
+    0.58rem;
+}
+
+.quick-view__add {
+  min-height:
+    52px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    10px;
+
+  padding-inline:
+    18px;
+
+  background:
+    var(--color-dark);
+
+  color:
+    var(--color-white);
+
+  font-size:
+    0.62rem;
+
+  font-weight:
+    500;
+
+  letter-spacing:
+    0.1em;
+
+  text-transform:
+    uppercase;
+
+  transition:
+    opacity 250ms ease,
+    background-color 250ms ease;
+}
+
+.quick-view__add:hover {
+  opacity:
+    0.84;
+}
+
+.quick-view__add--added {
+  background:
+    var(--color-accent-dark);
+}
+
+/* ========================================
+   Stock
+   ======================================== */
+
+.quick-view__stock {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    8px;
+
+  margin-top:
+    11px;
+
+  color:
+    var(--color-muted);
+
+  font-family:
+    var(--font-mono);
+
+  font-size:
+    0.51rem;
+
+  line-height:
+    1;
+
+  letter-spacing:
+    0.03em;
+
+  text-transform:
+    uppercase;
+}
+
+.quick-view__stock-dot {
+  width:
+    6px;
+
+  height:
+    6px;
+
+  border-radius:
+    var(--radius-full);
+
+  background:
+    var(--color-border-dark);
+}
+
+.quick-view__stock-dot--available {
+  background:
+    #66734f;
+}
+
+/* ========================================
+   Details Link
+   ======================================== */
+
+.quick-view__details {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap:
+    9px;
+
+  align-self:
+    flex-start;
+
+  margin-top:
+    auto;
+
+  padding-top:
+    var(--space-10);
+
+  padding-bottom:
+    7px;
+
+  border-bottom:
+    1px solid
+    var(--color-border-dark);
+
+  color:
+    var(--color-dark);
+
+  font-size:
+    0.63rem;
+
+  font-weight:
+    500;
+
+  letter-spacing:
+    0.1em;
+
+  text-transform:
+    uppercase;
+
+  transition:
+    gap 350ms
+      var(--transition-smooth),
+    border-color 250ms ease;
+}
+
+.quick-view__details:hover {
+  gap:
+    13px;
+
+  border-color:
+    var(--color-dark);
+}
+
+/* ========================================
+   Tablet
+   ======================================== */
+
+@media (max-width: 1000px) {
+  .quick-view {
+    padding:
+      20px;
+  }
+
+  .quick-view__layout {
+    grid-template-columns:
+      1fr;
+
+    max-height:
+      calc(
+        100svh - 40px
+      );
+
+    overflow-y:
+      auto;
+  }
+
+  .quick-view__gallery {
+    min-height:
+      420px;
+  }
+
+  .quick-view__main-image {
+    min-height:
+      420px;
+  }
+
+  .quick-view__info {
+    overflow:
+      visible;
+
+    padding:
+      30px;
+  }
+
+  .quick-view__details {
+    margin-top:
+      var(--space-8);
+  }
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 600px) {
+  .quick-view {
+    align-items:
+      flex-end;
+
+    padding:
+      0;
+  }
+
+  .quick-view__panel {
+    width:
+      100%;
+
+    max-height:
+      94svh;
+
+    box-shadow:
+      0 -20px 70px
+      rgba(17, 16, 14, 0.2);
+
+    transform:
+      translateY(30px);
+  }
+
+  .quick-view--open
+    .quick-view__panel {
+    transform:
+      translateY(0);
+  }
+
+  .quick-view__close {
+    top:
+      12px;
+
+    right:
+      12px;
+  }
+
+  .quick-view__layout {
+    display:
+      flex;
+
+    flex-direction:
+      column;
+
+    max-height:
+      94svh;
+  }
+
+  .quick-view__gallery {
+    flex:
+      0 0 auto;
+  }
+
+  .quick-view__main-image {
+    height:
+      57svh;
+
+    min-height:
+      330px;
+
+    max-height:
+      520px;
+  }
+
+  .quick-view__thumbnails {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+
+    gap:
+      5px;
+
+    padding:
+      5px;
+  }
+
+  .quick-view__info {
+    padding:
+      26px
+      20px
+      30px;
+  }
+
+  .quick-view__name {
+    font-size:
+      clamp(
+        2.8rem,
+        14vw,
+        5rem
+      );
+  }
+
+  .quick-view__description {
+    font-size:
+      0.73rem;
+  }
+
+  .quick-view__purchase {
+    margin-top:
+      var(--space-8);
+  }
+
+  .quick-view__quantity button {
+    width:
+      37px;
+
+    height:
+      50px;
+  }
+
+  .quick-view__quantity span {
+    width:
+      30px;
+  }
+}
+
+/* ========================================
+   Small Mobile
+   ======================================== */
+
+@media (max-width: 380px) {
+  .quick-view__main-image {
+    height:
+      52svh;
+  }
+
+  .quick-view__info {
+    padding:
+      22px
+      16px
+      25px;
+  }
+
+  .quick-view__add {
+    font-size:
+      0.57rem;
+
+    padding-inline:
+      10px;
+  }
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-view__backdrop,
+  .quick-view,
+  .quick-view__panel,
+  .quick-view__close,
+  .quick-view__favorite,
+  .quick-view__add,
+  .quick-view__details,
+  .quick-view__thumbnail img,
+  .quick-view__size {
+    transition:
+      none;
+  }
+
+  .quick-view__main-image > img {
+    animation:
+      none;
+  }
+}
