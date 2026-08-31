@@ -6,14 +6,16 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext(null);
 
 const CART_STORAGE_KEY = "nezer-cart";
 
-function getInitialCart() {
+function getInitialCart(userId) {
+  if (!userId) return [];
   try {
-    const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+    const storedCart = localStorage.getItem(`${CART_STORAGE_KEY}-${userId}`);
 
     if (!storedCart) {
       return [];
@@ -29,19 +31,25 @@ function getInitialCart() {
 }
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(getInitialCart);
+  const { user } = useAuth();
+  const [cartItems, setCartItems] = useState([]);
 
   useEffect(() => {
+    setCartItems(getInitialCart(user?.id));
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (!user?.id) return;
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+      localStorage.setItem(`${CART_STORAGE_KEY}-${user.id}`, JSON.stringify(cartItems));
     } catch (error) {
       console.error("Unable to save cart:", error);
     }
-  }, [cartItems]);
+  }, [cartItems, user?.id]);
 
   const addToCart = useCallback((product, quantity = 1, options = {}) => {
-    if (!product?.id) {
-      return;
+    if (!product?.id || !user) {
+      return false;
     }
 
     const selectedSize = options.size ?? null;
@@ -84,7 +92,8 @@ export function CartProvider({ children }) {
           : item
       );
     });
-  }, []);
+    return true;
+  }, [user]);
 
   const removeFromCart = useCallback((cartItemId) => {
     setCartItems((currentItems) =>

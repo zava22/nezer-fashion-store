@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
+import { useAuth } from "../../context/AuthContext";
 
 import QuickViewModal from "../QuickViewModal/QuickViewModal";
 
@@ -23,6 +24,7 @@ function ProductCard({ product }) {
     useState(false);
 
   const { addToCart } = useCart();
+  const { isAuthenticated, openAuthPrompt } = useAuth();
 
   const {
     isFavorite,
@@ -74,6 +76,10 @@ function ProductCard({ product }) {
     event.preventDefault();
     event.stopPropagation();
 
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
     addToCart(product);
   };
 

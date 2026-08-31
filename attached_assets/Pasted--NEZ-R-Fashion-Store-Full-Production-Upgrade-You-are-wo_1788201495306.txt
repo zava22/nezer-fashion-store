@@ -1,0 +1,1039 @@
+# NEZÉR Fashion Store — Full Production Upgrade
+
+You are working on my existing **NEZÉR fashion store** project.
+
+GitHub repository:
+`zava22/nezer-fashion-store`
+
+The frontend already exists. Your task is to **upgrade the existing project without breaking the current design or functionality**, build the required backend integrations, fix authentication, improve the UI/UX, and make the entire application work as one complete system.
+
+Do NOT create a fake/demo implementation. Everything that involves users, products, orders, authentication, admin data, and contacts must work with the real backend and MongoDB.
+
+---
+
+# 1. CORE REQUIREMENT
+
+Turn the current NEZÉR frontend into a complete working fashion e-commerce application with:
+
+* Frontend
+* Backend
+* MongoDB
+* Authentication
+* Email verification
+* User accounts
+* Persistent sessions
+* Cart protection
+* Product management through Admin Panel
+* New Arrivals from backend
+* Best Sellers from backend
+* One-time order system
+* Telegram checkout
+* Phone + Telegram contact information
+* Russian and Uzbek language switching
+* Responsive modern UI
+
+Do not use mock data where real backend data should be used.
+
+---
+
+# 2. DATABASE — MONGODB ONLY
+
+Use **MongoDB Atlas** as the only persistent database.
+
+All important user/application data must be stored in MongoDB.
+
+Do NOT use:
+
+* Firebase
+* Supabase
+* PostgreSQL
+* MySQL
+* local JSON database
+* browser localStorage as the primary database
+
+MongoDB must be the source of truth.
+
+Use environment variables for sensitive values.
+
+Example:
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+EMAIL_USER=
+EMAIL_PASSWORD=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+```
+
+NEVER expose secrets in frontend code.
+
+---
+
+# 3. USER REGISTRATION / ACCOUNT CREATION
+
+Create a proper **Create Account / Sign Up page**.
+
+The registration form must contain:
+
+* First name / full name
+* Email
+* Password
+* Confirm password
+* Phone number
+* Telegram username
+
+Telegram username should be entered by the user during registration.
+
+Example:
+
+```text
+Telegram username:
+@muhammad
+```
+
+The backend must save the user's Telegram username.
+
+Validate all fields.
+
+Password must be securely hashed before being stored in MongoDB.
+
+Never store plain-text passwords.
+
+---
+
+# 4. EMAIL VERIFICATION
+
+When a user creates an account:
+
+1. User enters email.
+2. Backend generates a random **6-digit verification code**.
+3. Code is sent to the user's email.
+4. User is redirected to an email verification screen.
+5. User enters the 6-digit code.
+6. Backend verifies the code.
+7. Account becomes verified.
+8. User can then use the account normally.
+
+Verification code requirements:
+
+* Exactly 6 digits
+* Temporary expiration
+* Cannot be reused
+* Backend validates the code
+* User should receive a clear error for incorrect/expired codes
+* Add a "Resend code" button with a reasonable cooldown
+
+Store verification state in MongoDB.
+
+Example user fields:
+
+```js
+{
+  email,
+  passwordHash,
+  phone,
+  telegramUsername,
+  isEmailVerified,
+  verificationCode,
+  verificationCodeExpires
+}
+```
+
+After successful verification, invalidate/remove the verification code.
+
+---
+
+# 5. AUTHENTICATION
+
+Fix and completely rebuild authentication if the current implementation is unreliable.
+
+Use secure authentication.
+
+Recommended:
+
+* JWT authentication
+* HTTP-only cookie for session/token where appropriate
+* Password hashing with bcrypt/bcryptjs
+* Protected backend routes
+* Authentication middleware
+* Proper logout endpoint
+
+The frontend must know whether the user is currently authenticated.
+
+On page refresh:
+
+* User must remain logged in
+* Do NOT randomly log the user out
+* Restore the authenticated session from the backend
+
+The authentication state must survive browser refresh.
+
+---
+
+# 6. LOCAL STORAGE
+
+Use localStorage only for client-side persistence that is appropriate.
+
+For authentication/session persistence, use the secure authentication mechanism implemented by the backend.
+
+Do not use localStorage as the main user database.
+
+The user should remain logged in after:
+
+* Refresh
+* Navigating between pages
+* Closing/reopening the browser when the session is still valid
+
+If you store lightweight user information client-side, keep it synchronized with MongoDB.
+
+---
+
+# 7. ACCOUNT PAGE
+
+Create a complete **Account / Profile page**.
+
+The page should display:
+
+* Name
+* Email
+* Phone number
+* Telegram username
+* Email verification status
+* Order history
+
+Add:
+
+* Edit profile
+* Logout
+* View previous orders
+
+Make it visually consistent with NEZÉR.
+
+---
+
+# 8. CART AUTHENTICATION REQUIREMENT
+
+IMPORTANT:
+
+### Users WITHOUT an account must NOT be able to add products to the cart.
+
+When an unauthenticated user clicks:
+
+```text
+Add to Cart
+```
+
+do not add the product.
+
+Instead show a beautiful modal/dialog:
+
+```text
+Please create an account or log in to add products to your cart.
+```
+
+Buttons:
+
+```text
+Create Account
+Log In
+```
+
+The protection must exist both:
+
+### Frontend
+
+Prevent unauthenticated users from adding products.
+
+### Backend
+
+Never trust the frontend.
+
+Backend cart/order endpoints must verify authentication.
+
+A user must be authenticated before cart/order operations are accepted.
+
+---
+
+# 9. ONE-TIME ORDER SYSTEM
+
+Implement a proper order system.
+
+A user should be able to place an order.
+
+After an order is successfully created:
+
+* Save it in MongoDB
+* Generate a unique order ID
+* Save customer information
+* Save all ordered products
+* Save product names
+* Save product images
+* Save sizes
+* Save quantities
+* Save prices
+* Save total price
+* Save phone
+* Save Telegram username
+* Save order status
+* Save creation date
+
+Example:
+
+```js
+{
+  orderNumber,
+  userId,
+  customerName,
+  email,
+  phone,
+  telegramUsername,
+  items: [
+    {
+      productId,
+      name,
+      image,
+      size,
+      quantity,
+      price
+    }
+  ],
+  totalPrice,
+  status: "pending",
+  createdAt
+}
+```
+
+---
+
+# 10. IMPORTANT — PRODUCTS MUST NOT BE STORED IN FRONTEND
+
+Do not hardcode the real store products inside React.
+
+MongoDB must be the source for store products.
+
+When the website loads:
+
+```text
+Frontend → Backend API → MongoDB → Products
+```
+
+Use the API to retrieve products.
+
+---
+
+# 11. NEW ARRIVALS
+
+The homepage currently has a **New Arrivals** section.
+
+Change it so that:
+
+### New Arrivals = products created through the Admin Panel.
+
+Only products from MongoDB should appear there.
+
+Do NOT manually write products inside the frontend.
+
+Add a field such as:
+
+```js
+isNewArrival: true
+```
+
+or use the creation date.
+
+The Admin Panel should be able to control whether a product appears in New Arrivals.
+
+Example product:
+
+```js
+{
+  name,
+  description,
+  price,
+  image,
+  images,
+  sizes,
+  category,
+  isNewArrival,
+  isBestSeller,
+  stock
+}
+```
+
+---
+
+# 12. BEST SELLERS
+
+The homepage also has a **Best Sellers** section.
+
+This must also be backend-driven.
+
+Only products stored in MongoDB and marked/identified as best sellers should appear.
+
+The Admin Panel should be able to:
+
+* Mark product as Best Seller
+* Remove Best Seller status
+
+Do NOT use hardcoded best seller products.
+
+---
+
+# 13. ADMIN PANEL
+
+Improve the existing Admin Panel or create it if necessary.
+
+Admin Panel must have:
+
+### Dashboard
+
+Show:
+
+* Total users
+* Total products
+* Total orders
+* Pending orders
+* Revenue/order statistics if available
+
+### Products
+
+Admin can:
+
+* Add product
+* Edit product
+* Delete product
+* Upload/change image
+* Set price
+* Set sizes
+* Set stock
+* Set category
+* Mark as New Arrival
+* Mark as Best Seller
+
+### Orders
+
+Admin can:
+
+* View orders
+* View customer information
+* View ordered products
+* View total price
+* View phone number
+* View Telegram username
+* Change order status
+
+Statuses:
+
+```text
+Pending
+Confirmed
+Processing
+Shipped
+Completed
+Cancelled
+```
+
+### Users
+
+Admin can see:
+
+* Name
+* Email
+* Phone
+* Telegram username
+* Email verification status
+* Registration date
+
+---
+
+# 14. TELEGRAM CHECKOUT
+
+When the user confirms an order, send order information to the Telegram bot.
+
+The Telegram message must contain:
+
+```text
+🛍 NEZÉR NEW ORDER
+
+Order: #NEZER-12345
+
+👤 Customer:
+Name: Muhammad
+Phone: +998 XX XXX XX XX
+Telegram: @username
+Email: example@email.com
+
+🛒 Products:
+
+1. Product Name
+Size: M
+Quantity: 1
+Price: $XX
+
+2. Product Name
+Size: L
+Quantity: 2
+Price: $XX
+
+💰 Total: $XXX
+
+📅 Date: ...
+```
+
+The customer's:
+
+* Phone number
+* Telegram username
+
+must come from the user's MongoDB account information.
+
+Do NOT ask the user to enter the phone number and Telegram username again during checkout unless necessary.
+
+---
+
+# 15. TELEGRAM BOT SECURITY
+
+Do NOT expose:
+
+```text
+TELEGRAM_BOT_TOKEN
+```
+
+in React/frontend code.
+
+Telegram integration must be handled through the backend.
+
+Flow:
+
+```text
+Frontend
+   ↓
+Backend API
+   ↓
+MongoDB
+   ↓
+Telegram Bot API
+```
+
+---
+
+# 16. ORDER CREATION SECURITY
+
+Do not allow the frontend to simply send arbitrary prices.
+
+The backend must validate products and prices using MongoDB.
+
+For example:
+
+Frontend sends:
+
+```js
+productId
+quantity
+size
+```
+
+Backend gets the real product price from MongoDB.
+
+Then backend calculates:
+
+```text
+total = realDatabasePrice × quantity
+```
+
+This prevents users from manipulating prices from the browser.
+
+---
+
+# 17. LANGUAGE SWITCHER
+
+Change the language system.
+
+ONLY TWO LANGUAGES:
+
+### Russian
+
+```text
+RU
+Русский
+```
+
+### Uzbek
+
+```text
+UZ
+O'zbekcha
+```
+
+Do NOT include English.
+
+Add a language selector in the navbar.
+
+Example:
+
+```text
+RU ▼
+```
+
+or
+
+```text
+🇷🇺 Русский
+🇺🇿 O'zbekcha
+```
+
+All major UI text must support both languages:
+
+* Navbar
+* Buttons
+* Product cards
+* Cart
+* Checkout
+* Authentication
+* Account
+* Admin interface where appropriate
+* Error messages
+* Success messages
+* Empty states
+
+Persist the selected language so refreshing the page does not reset it.
+
+---
+
+# 18. DESIGN / UI IMPROVEMENT
+
+Improve the existing NEZÉR design substantially.
+
+Keep the NEZÉR fashion identity but make the website look more premium and modern.
+
+Focus on:
+
+* Luxury fashion aesthetic
+* Clean spacing
+* Better typography
+* Smooth animations
+* Better product cards
+* Better navbar
+* Better buttons
+* Better forms
+* Better checkout
+* Better modals
+* Better account page
+* Better admin dashboard
+* Mobile responsiveness
+
+Avoid unnecessary flashy effects.
+
+Use subtle premium animations:
+
+* Fade
+* Slide
+* Hover transitions
+* Smooth page transitions
+* Image hover effects
+
+The site should feel like a professional modern fashion brand.
+
+---
+
+# 19. PRODUCT CARD
+
+Improve product cards.
+
+Each product card should have:
+
+* Product image
+* Name
+* Price
+* Optional badges:
+
+  * NEW
+  * BEST SELLER
+  * SOLD OUT
+* Favorite button if already implemented
+* Add to Cart button
+
+Make hover states polished.
+
+---
+
+# 20. PRODUCT PAGE
+
+Improve product details page.
+
+Show:
+
+* Large product image
+* Additional images
+* Product name
+* Price
+* Description
+* Sizes
+* Stock
+* New Arrival badge
+* Best Seller badge
+* Add to Cart
+
+If user is not logged in and presses Add to Cart:
+
+Show login/register modal instead of adding the product.
+
+---
+
+# 21. RESPONSIVE DESIGN
+
+Everything must work correctly on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+Pay special attention to:
+
+* Navbar
+* Cart
+* Product grids
+* Forms
+* Admin dashboard
+* Account page
+* Checkout
+
+---
+
+# 22. BACKEND API STRUCTURE
+
+Create a clean backend structure.
+
+Example:
+
+```text
+server/
+  controllers/
+  models/
+  routes/
+  middleware/
+  services/
+  utils/
+  config/
+  server.js
+```
+
+Suggested models:
+
+```text
+User
+Product
+Order
+```
+
+Suggested routes:
+
+```text
+POST   /api/auth/register
+POST   /api/auth/verify-email
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
+
+GET    /api/products
+GET    /api/products/:id
+POST   /api/products
+PUT    /api/products/:id
+DELETE /api/products/:id
+
+POST   /api/orders
+GET    /api/orders
+GET    /api/orders/:id
+
+GET    /api/users
+GET    /api/users/:id
+```
+
+Admin routes must be protected.
+
+---
+
+# 23. ADMIN AUTHORIZATION
+
+Do not allow normal users to access admin endpoints.
+
+Use roles:
+
+```js
+role: "user"
+```
+
+or
+
+```js
+role: "admin"
+```
+
+Backend must verify admin role.
+
+Never rely only on hiding an Admin button in the frontend.
+
+---
+
+# 24. ERROR HANDLING
+
+Implement proper error handling.
+
+Backend should return clean responses such as:
+
+```json
+{
+  "success": false,
+  "message": "Email already exists"
+}
+```
+
+Frontend should display user-friendly messages.
+
+Handle:
+
+* Invalid email
+* Wrong verification code
+* Expired verification code
+* Wrong password
+* Existing account
+* Missing Telegram username
+* Missing phone number
+* Network errors
+* Product out of stock
+* Unauthorized access
+* Admin authorization errors
+* Failed Telegram request
+* Failed MongoDB request
+
+---
+
+# 25. LOADING STATES
+
+Add professional loading states.
+
+Examples:
+
+* Authentication loading
+* Product loading
+* Admin loading
+* Order submission loading
+* Email verification loading
+
+Use skeletons/spinners where appropriate.
+
+Prevent duplicate order submissions by disabling the button while submitting.
+
+---
+
+# 26. EMPTY STATES
+
+Create good empty states for:
+
+* Empty cart
+* No orders
+* No products
+* No New Arrivals
+* No Best Sellers
+* No admin users
+* No admin orders
+
+---
+
+# 27. DO NOT BREAK EXISTING FEATURES
+
+Before changing code:
+
+1. Inspect the existing project.
+2. Understand the current architecture.
+3. Reuse working components where possible.
+4. Do not unnecessarily rewrite the entire application.
+5. Preserve the NEZÉR branding.
+6. Preserve working frontend functionality unless it needs fixing.
+
+---
+
+# 28. CODE QUALITY
+
+Write production-quality code.
+
+Requirements:
+
+* Clean components
+* Reusable components
+* Proper API service layer
+* Proper error handling
+* Secure backend
+* Environment variables
+* No hardcoded secrets
+* No duplicated logic
+* No unnecessary dependencies
+* Clear naming
+* Maintainable structure
+
+---
+
+# 29. IMPORTANT DEVELOPMENT RULE
+
+Do NOT just tell me what code I should write.
+
+Actually modify/create the necessary files in the project.
+
+When something already exists:
+
+* inspect it
+* improve it
+* integrate with the backend
+
+Do not create duplicate authentication systems, duplicate APIs, or conflicting state-management systems.
+
+---
+
+# 30. FINAL TESTING CHECKLIST
+
+Before considering the project finished, verify the complete flow:
+
+### Registration
+
+```text
+Create Account
+↓
+Enter name
+Enter email
+Enter password
+Enter phone
+Enter Telegram username
+↓
+6-digit email code
+↓
+Verify
+↓
+Account created
+↓
+User saved in MongoDB
+```
+
+### Login
+
+```text
+Login
+↓
+Authenticated
+↓
+Refresh page
+↓
+Still authenticated
+```
+
+### Cart
+
+```text
+Not logged in
+↓
+Add to Cart
+↓
+Blocked
+↓
+Login/Register prompt
+```
+
+Authenticated:
+
+```text
+Login
+↓
+Add to Cart
+↓
+Works
+```
+
+### New Arrivals
+
+```text
+Admin creates product
+↓
+Product saved to MongoDB
+↓
+Marked New Arrival
+↓
+Appears on homepage
+```
+
+### Best Sellers
+
+```text
+Admin marks product Best Seller
+↓
+MongoDB updated
+↓
+Product appears in Best Sellers
+```
+
+### Order
+
+```text
+User adds products
+↓
+Checkout
+↓
+Backend validates products/prices
+↓
+Order saved to MongoDB
+↓
+Telegram message sent
+↓
+Order visible in Admin Panel
+```
+
+### User information
+
+Telegram message must use:
+
+```text
+MongoDB user.phone
+MongoDB user.telegramUsername
+```
+
+not arbitrary frontend values.
+
+---
+
+# 31. IMPORTANT FINAL REQUIREMENT
+
+At the end, make sure the entire application is actually connected:
+
+```text
+React Frontend
+      ↓
+Backend API
+      ↓
+MongoDB Atlas
+      ↓
+Telegram Bot
+      ↓
+Admin Panel
+```
+
+No fake data.
+
+No hardcoded products.
+
+No fake authentication.
+
+No mock orders.
+
+No client-only admin security.
+
+Everything important must be backed by MongoDB and real backend APIs.
+
+After implementation, provide:
+
+1. Files created/modified
+2. Environment variables required
+3. MongoDB collections/models used
+4. How to start frontend
+5. How to start backend
+6. Any remaining configuration needed
+7. A final test checklist confirming each feature works

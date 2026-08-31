@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -12,18 +12,24 @@ import Footer from "../../components/Footer/Footer";
 
 import categories from "../../data/categories";
 
-import {
-  getBestSellers,
-  getNewArrivals,
-} from "../../data/products";
+import { getProducts } from "../../services/api";
 
 import useReveal from "../../hooks/useReveal";
 
 import "./Home.css";
 
 function Home() {
-  const newArrivals = getNewArrivals();
-  const bestSellers = getBestSellers();
+  const [newArrivals, setNewArrivals] = useState([]);
+  const [bestSellers, setBestSellers] = useState([]);
+
+  useEffect(() => {
+    Promise.all([getProducts("?newArrival=true"), getProducts("?bestSeller=true")])
+      .then(([arrivals, sellers]) => {
+        setNewArrivals(arrivals);
+        setBestSellers(sellers);
+      })
+      .catch((error) => console.error("Unable to load homepage products", error));
+  }, []);
 
   const womenCategory = categories.find(
     (category) => category.slug === "women"

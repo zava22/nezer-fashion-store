@@ -7,6 +7,12 @@ const productSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
     price: {
       type: Number,
       required: true,
@@ -17,7 +23,11 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      required: true,
+      default: "",
+    },
+    images: {
+      type: [String],
+      default: [],
     },
     category: {
       type: String,
@@ -26,6 +36,35 @@ const productSchema = new mongoose.Schema(
     sizes: {
       type: [String],
       default: ["S", "M", "L", "XL"],
+    },
+    colors: {
+      type: [String],
+      default: [],
+    },
+    subcategory: {
+      type: String,
+      default: "",
+    },
+    stock: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    currency: {
+      type: String,
+      default: "$",
+    },
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+    isNewArrival: {
+      type: Boolean,
+      default: false,
+    },
+    isBestSeller: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

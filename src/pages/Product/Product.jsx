@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,16 +14,32 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductSlider from "../../components/ProductSlider/ProductSlider";
 
-import { getProductBySlug, getProductsByCategory } from "../../data/products";
+import { fetchProduct, getProducts, normalizeProduct } from "../../services/api";
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
+import { useAuth } from "../../context/AuthContext";
 
 import "./Product.css";
 
 function Product() {
   const { slug } = useParams();
 
-  const product = getProductBySlug(slug);
+  const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchProduct(slug), getProducts()])
+      .then(([result, allProducts]) => {
+        if (!active) return;
+        const normalized = normalizeProduct(result);
+        setProduct(normalized);
+        setRelatedProducts(allProducts.filter((item) => item.id !== normalized?.id && item.category === normalized?.category).slice(0, 6));
+      })
+      .catch(() => setProduct(null))
+      .finally(() => active && setIsLoading(false));
+    return () => { active = false; };
+  }, [slug]);
 
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -39,15 +55,11 @@ function Product() {
   const [openInfo, setOpenInfo] = useState("details");
   const [addedToBag, setAddedToBag] = useState(false);
 
-  const relatedProducts = useMemo(() => {
-    if (!product) {
-      return [];
-    }
+  const { isAuthenticated, openAuthPrompt } = useAuth();
 
-    return getProductsByCategory(product.category)
-      .filter((item) => item.id !== product.id)
-      .slice(0, 6);
-  }, [product]);
+  if (isLoading) {
+    return <div className="product-page product-page--not-found"><Header /><main className="product-not-found"><div className="container"><span className="label">NEZÉR</span><h1 className="display-md">Loading piece.</h1></div></main></div>;
+  }
 
   if (!product) {
     return (
@@ -106,6 +118,10 @@ function Product() {
   };
 
   const handleAddToBag = () => {
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
     addToCart(product, quantity, {
       size: selectedSize,
       color: selectedColor,

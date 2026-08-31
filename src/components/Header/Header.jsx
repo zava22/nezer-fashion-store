@@ -14,6 +14,7 @@ import {
 } from "react-router-dom";
 
 import { useCart } from "../../hooks/useCart";
+import { useLanguage } from "../../context/LanguageContext";
 
 import CartDrawer from "../CartDrawer/CartDrawer";
 import MobileMenu from "../MobileMenu/MobileMenu";
@@ -59,6 +60,7 @@ function Header() {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const { totalQuantity } = useCart();
+  const { language, setLanguage } = useLanguage();
 
   const isOverlayPage = overlayRoutes.some(
     (route) => {
@@ -284,6 +286,14 @@ function Header() {
               ======================================== */}
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="language-toggle"
+              onClick={() => setLanguage(language === "ru" ? "uz" : "ru")}
+              aria-label="Change language"
+            >
+              {language.toUpperCase()}
+            </button>
             {/* Search */}
 
             <button

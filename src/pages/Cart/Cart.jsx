@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,12 +7,14 @@ import {
   ShoppingBag,
   Trash2,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 
 import { useCart } from "../../hooks/useCart";
+import { useAuth } from "../../context/AuthContext";
+import { createOrder } from "../../services/api";
 
 import "./Cart.css";
 
@@ -25,6 +28,9 @@ function Cart() {
     subtotal,
     totalQuantity,
   } = useCart();
+  const { user, isLoading, isAuthenticated } = useAuth();
+  const [checkoutState, setCheckoutState] = useState("idle");
+  const [checkoutMessage, setCheckoutMessage] = useState("");
 
   const formatPrice = (price, currency = "$") => {
     return `${currency}${Number(price).toLocaleString()}`;
@@ -32,6 +38,27 @@ function Cart() {
 
   const shipping = 0;
   const total = subtotal + shipping;
+
+  if (!isLoading && !isAuthenticated) return <Navigate to="/auth" replace />;
+
+  const handleCheckout = async () => {
+    setCheckoutState("loading");
+    setCheckoutMessage("");
+    try {
+      const result = await createOrder(cartItems.map((item) => ({
+        productId: item.productId,
+        quantity: item.quantity,
+        size: item.size,
+        color: item.color,
+      })));
+      clearCart();
+      setCheckoutState("success");
+      setCheckoutMessage(`Order #${result.order.orderNumber} has been sent to NEZÉR.`);
+    } catch (error) {
+      setCheckoutState("error");
+      setCheckoutMessage(error.message);
+    }
+  };
 
   return (
     <div className="cart-page">
@@ -284,11 +311,13 @@ function Cart() {
                     </strong>
                   </div>
 
-                  <button
+              <button
                     type="button"
                     className="cart-summary__checkout"
+                onClick={handleCheckout}
+                disabled={checkoutState === "loading"}
                   >
-                    <span>Continue to checkout</span>
+                <span>{checkoutState === "loading" ? "Sending order..." : "Confirm order via Telegram"}</span>
 
                     <ArrowRight
                       size={17}
@@ -296,10 +325,10 @@ function Cart() {
                     />
                   </button>
 
-                  <p className="cart-summary__note">
-                    Checkout and payment will be connected to
-                    the NEZÉR backend and Telegram order system.
-                  </p>
+                   {checkoutMessage && <p className={`cart-summary__note cart-summary__note--${checkoutState}`}>{checkoutMessage}</p>}
+                   <p className="cart-summary__note">
+                     Your profile phone and Telegram username will be shared securely with the NEZÉR order team.
+                   </p>
 
                   <div className="cart-summary__trust">
                     <span>Secure checkout</span>

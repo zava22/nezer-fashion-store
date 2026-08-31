@@ -1,4 +1,6 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, Link, useNavigate } from "react-router-dom";
+import { X } from "lucide-react";
+import { useAuth } from "./context/AuthContext";
 
 import Home from "./pages/Home/Home";
 import Shop from "./pages/Shop/Shop";
@@ -103,9 +105,34 @@ function NotFound() {
   );
 }
 
+function AuthPrompt() {
+  const navigate = useNavigate();
+  const { authPromptOpen, closeAuthPrompt } = useAuth();
+  if (!authPromptOpen) return null;
+  const go = (path) => {
+    closeAuthPrompt();
+    navigate(path);
+  };
+  return (
+    <div className="auth-prompt-backdrop" role="presentation" onClick={closeAuthPrompt}>
+      <div className="auth-prompt" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title" onClick={(event) => event.stopPropagation()}>
+        <button type="button" className="auth-prompt__close" onClick={closeAuthPrompt} aria-label="Close"><X size={18} /></button>
+        <span className="label">NEZÉR / Private wardrobe</span>
+        <h2 id="auth-prompt-title">Create an account to add pieces to your bag.</h2>
+        <p>Your bag is reserved for registered NEZÉR clients. Sign in or create an account to continue.</p>
+        <div className="auth-prompt__actions">
+          <button type="button" onClick={() => go("/auth?mode=register")}>Create account</button>
+          <button type="button" onClick={() => go("/auth")}>Log in</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       <Route path="/" element={<Home />} />
 
       <Route path="/shop" element={<Shop />} />
@@ -145,7 +172,9 @@ function App() {
       <Route path="/auth" element={<Auth />} />
 
       <Route path="*" element={<NotFound />} />
-    </Routes>
+      </Routes>
+      <AuthPrompt />
+    </>
   );
 }
 

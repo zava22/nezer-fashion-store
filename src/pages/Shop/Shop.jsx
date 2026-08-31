@@ -6,12 +6,11 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import categories from "../../data/categories";
+import { getProducts } from "../../services/api";
 
 import "./Shop.css";
 
 // ⚠️ UPDATE THIS URL to match your Express server domain & port
-const API_BASE_URL = "http://localhost:5000/api/products";
-
 const sortOptions = [
   { value: "featured", label: "Featured" },
   { value: "newest", label: "Newest" },
@@ -43,28 +42,13 @@ function Shop() {
       setError(null);
 
       try {
-        const endpoint =
-          selectedCategory === "all"
-            ? API_BASE_URL
-            : `${API_BASE_URL}?category=${encodeURIComponent(selectedCategory)}`;
-
-        const response = await fetch(endpoint);
-
-        if (!response.ok) {
-          throw new Error(`Server error: ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        // Ensure returned payload is an array before setting state
-        if (Array.isArray(data)) {
-          setProducts(data);
-        } else {
-          setProducts([]);
-        }
+        const query = selectedCategory === "all"
+          ? ""
+          : `?category=${encodeURIComponent(selectedCategory)}`;
+        setProducts(await getProducts(query));
       } catch (err) {
         console.error("Error fetching MongoDB products:", err);
-        setError("Could not load products. Make sure your Express backend is running and CORS is enabled.");
+        setError(err.message || "Could not load products.");
       } finally {
         setIsLoading(false);
       }
@@ -105,7 +89,7 @@ function Shop() {
         case "newest":
           return Number(b.newArrival) - Number(a.newArrival);
         case "price-low":
-          return Number(a.price) - Number(a.price);
+          return Number(a.price) - Number(b.price);
         case "price-high":
           return Number(b.price) - Number(a.price);
         case "name":

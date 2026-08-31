@@ -1,298 +1,74 @@
-import { useState } from "react";
-import {
-  ArrowRight,
-  Heart,
-  LockKeyhole,
-  ShoppingBag,
-  UserRound,
-} from "lucide-react";
-import { Link } from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import { ArrowRight, Check, LoaderCircle, LogOut, Save, ShoppingBag } from "lucide-react";
+import { Link, Navigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import { useCart } from "../../hooks/useCart";
-import { useFavorites } from "../../hooks/useFavorites";
-
+import { useAuth } from "../../context/AuthContext";
+import { fetchOrders } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 import "./Account.css";
 
-const accountLinks = [
-  {
-    id: "orders",
-    icon: ShoppingBag,
-    title: "Orders",
-    description: "Track your purchases and order history.",
-  },
-  {
-    id: "favorites",
-    icon: Heart,
-    title: "Favorites",
-    description: "Return to pieces you've saved.",
-    path: "/favorites",
-  },
-  {
-    id: "profile",
-    icon: UserRound,
-    title: "Profile",
-    description: "Your personal information and preferences.",
-  },
-];
-
 function Account() {
-  const [isSignedIn, setIsSignedIn] = useState(false);
+  const { user, isLoading, logout, update } = useAuth();
+  const { t } = useLanguage();
+  const [orders, setOrders] = useState([]);
+  const [form, setForm] = useState({});
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const { totalQuantity } = useCart();
-  const { favoriteCount } = useFavorites();
+  useEffect(() => {
+    if (!user) return;
+    setForm({ name: user.name, phone: user.phone, telegramUsername: user.telegramUsername });
+    fetchOrders().then((result) => setOrders(result.orders || [])).catch(() => {});
+  }, [user]);
 
-  const handleSubmit = (event) => {
+  if (isLoading) return <div className="account-page"><Header /><main className="account-dashboard"><div className="container"><p>Loading account...</p></div></main></div>;
+  if (!user) return <Navigate to="/auth" replace />;
+
+  const saveProfile = async (event) => {
     event.preventDefault();
-
-    setIsSignedIn(true);
+    setSaving(true);
+    setMessage("");
+    try {
+      await update(form);
+      setMessage("Profile saved.");
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
-
-  if (!isSignedIn) {
-    return (
-      <div className="account-page">
-        <Header />
-
-        <main>
-          <section className="account-login">
-            <div className="container">
-              <div className="account-login__inner">
-                <span className="label">NEZÉR / Account</span>
-
-                <h1 className="display-md">
-                  Welcome
-                  <br />
-                  back.
-                </h1>
-
-                <p className="account-login__intro">
-                  Sign in to access your orders, saved pieces and
-                  personal preferences.
-                </p>
-
-                <form
-                  className="account-login__form"
-                  onSubmit={handleSubmit}
-                >
-                  <div className="account-field">
-                    <label htmlFor="account-email">
-                      Email address
-                    </label>
-
-                    <input
-                      id="account-email"
-                      name="email"
-                      type="email"
-                      placeholder="Your email"
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
-
-                  <div className="account-field">
-                    <label htmlFor="account-password">
-                      Password
-                    </label>
-
-                    <input
-                      id="account-password"
-                      name="password"
-                      type="password"
-                      placeholder="Your password"
-                      autoComplete="current-password"
-                      required
-                    />
-                  </div>
-
-                  <div className="account-login__options">
-                    <label className="account-remember">
-                      <input type="checkbox" />
-                      <span>Remember me</span>
-                    </label>
-
-                    <button
-                      type="button"
-                      className="account-forgot"
-                    >
-                      Forgot password?
-                    </button>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="account-submit"
-                  >
-                    <span>Sign in</span>
-
-                    <ArrowRight
-                      size={17}
-                      strokeWidth={1.25}
-                    />
-                  </button>
-                </form>
-
-                <div className="account-login__divider">
-                  <span />
-                  <span>or</span>
-                  <span />
-                </div>
-
-                <button
-                  type="button"
-                  className="account-guest"
-                  onClick={() => setIsSignedIn(true)}
-                >
-                  Continue as guest
-                </button>
-
-                <p className="account-login__note">
-                  Account authentication will be connected to
-                  the NEZÉR backend later.
-                </p>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-    );
-  }
 
   return (
     <div className="account-page">
       <Header />
-
-      <main>
-        <section className="account-dashboard">
-          <div className="container-wide">
-            <div className="account-dashboard__top">
-              <div>
-                <span className="label">Your space</span>
-
-                <h1 className="display-md">
-                  Welcome
-                  <br />
-                  to NEZÉR.
-                </h1>
-              </div>
-
-              <button
-                type="button"
-                className="account-signout"
-                onClick={() => setIsSignedIn(false)}
-              >
-                Sign out
-              </button>
-            </div>
-
-            <div className="account-dashboard__grid">
-              {accountLinks.map((item) => {
-                const Icon = item.icon;
-
-                const content = (
-                  <>
-                    <div className="account-card__top">
-                      <div className="account-card__icon">
-                        <Icon
-                          size={20}
-                          strokeWidth={1.25}
-                        />
-                      </div>
-
-                      {item.id === "orders" && (
-                        <span className="account-card__value">
-                          {totalQuantity}
-                        </span>
-                      )}
-
-                      {item.id === "favorites" && (
-                        <span className="account-card__value">
-                          {favoriteCount}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="account-card__content">
-                      <h2>{item.title}</h2>
-
-                      <p>{item.description}</p>
-                    </div>
-
-                    <ArrowRight
-                      className="account-card__arrow"
-                      size={17}
-                      strokeWidth={1.25}
-                    />
-                  </>
-                );
-
-                return item.path ? (
-                  <Link
-                    key={item.id}
-                    to={item.path}
-                    className="account-card"
-                  >
-                    {content}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className="account-card"
-                  >
-                    {content}
-                  </button>
-                );
-              })}
-            </div>
+      <main className="account-dashboard">
+        <div className="container-wide">
+          <div className="account-dashboard__heading">
+            <div><span className="label">NEZÉR / Account</span><h1 className="display-md">Hello, {user.name.split(" ")[0]}.</h1><p>Manage your profile and keep track of every considered piece.</p></div>
+            <button type="button" className="account-logout" onClick={logout}><LogOut size={15} /> {t.signOut}</button>
           </div>
-        </section>
-
-        <section className="account-security">
-          <div className="container-wide">
-            <div className="account-security__inner">
-              <div className="account-security__icon">
-                <LockKeyhole
-                  size={21}
-                  strokeWidth={1.25}
-                />
-              </div>
-
-              <div>
-                <span className="label">Privacy</span>
-
-                <h2 className="heading-sm">
-                  Your account,
-                  <br />
-                  kept private.
-                </h2>
-
-                <p>
-                  Authentication, customer information and order
-                  history will be handled securely by the future
-                  NEZÉR backend.
-                </p>
-              </div>
-            </div>
+          <div className="account-dashboard__grid">
+            <section className="account-panel">
+              <div className="account-panel__header"><span className="label">Profile</span><span className="account-verified">{user.isEmailVerified && <Check size={13} />} Email verified</span></div>
+              <form className="account-profile-form" onSubmit={saveProfile}>
+                <label>{t.email}<input value={user.email} readOnly /></label>
+                <label>Name<input value={form.name || ""} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+                <label>{t.phone}<input type="tel" value={form.phone || ""} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
+                <label>{t.telegram}<input value={form.telegramUsername || ""} onChange={(event) => setForm({ ...form, telegramUsername: event.target.value })} required /></label>
+                <button type="submit" className="account-submit" disabled={saving}>{saving ? <LoaderCircle className="auth-spinner" size={16} /> : <><Save size={15} /> Save profile</>}</button>
+                {message && <small className="account-feedback">{message}</small>}
+              </form>
+            </section>
+            <section className="account-panel">
+              <div className="account-panel__header"><span className="label">Order history</span><span>{orders.length} order{orders.length === 1 ? "" : "s"}</span></div>
+              {!orders.length ? <div className="account-empty"><ShoppingBag size={24} /><p>Your order history is waiting for its first chapter.</p><Link to="/shop">Explore collection <ArrowRight size={15} /></Link></div> : (
+                <div className="account-orders">{orders.map((order) => <article className="account-order" key={order._id}><div><strong>#{order.orderNumber}</strong><span>{new Date(order.createdAt).toLocaleDateString()}</span></div><div><span className={`order-status order-status--${order.status}`}>{order.status}</span><strong>${order.totalPrice.toFixed(2)}</strong></div><small>{order.items.length} piece{order.items.length === 1 ? "" : "s"}</small></article>)}</div>
+              )}
+            </section>
           </div>
-        </section>
-
-        <section className="account-bottom">
-          <div className="container">
-            <Link to="/shop">
-              <span>Continue exploring NEZÉR</span>
-
-              <ArrowRight
-                size={16}
-                strokeWidth={1.25}
-              />
-            </Link>
-          </div>
-        </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );

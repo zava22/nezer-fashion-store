@@ -212,6 +212,71 @@ html::-webkit-scrollbar-thumb:hover {
   outline-offset: 4px;
 }
 
+.auth-prompt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 16, 14, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.auth-prompt {
+  position: relative;
+  width: min(100%, 460px);
+  padding: clamp(28px, 6vw, 52px);
+  background: var(--color-bg);
+  box-shadow: 0 30px 80px rgba(17, 16, 14, 0.2);
+}
+
+.auth-prompt__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px;
+}
+
+.auth-prompt h2 {
+  margin-top: 18px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.auth-prompt p {
+  margin-top: 18px;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.auth-prompt__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.auth-prompt__actions button {
+  min-height: 48px;
+  border: 1px solid var(--color-dark);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.auth-prompt__actions button:first-child {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.language-toggle {
+  padding: 7px 4px;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
 /* ========================================
    Container
    ======================================== */
