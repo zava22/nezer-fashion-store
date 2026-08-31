@@ -28,22 +28,21 @@ function formatTelegramMessage(order) {
 }
 
 async function sendOrderToTelegram(order) {
-  const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    throw new Error("Telegram is not configured. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.");
+  const { TELEGRAM_CHAT_ID } = process.env;
+  if (!TELEGRAM_CHAT_ID) {
+    throw new Error("Telegram is not configured. Set TELEGRAM_CHAT_ID.");
   }
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: formatTelegramMessage(order),
-      }),
-    }
-  );
+  const { ReplitConnectors } = await import("@replit/connectors-sdk");
+  const connectors = new ReplitConnectors();
+  const response = await connectors.proxy("telegram", "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: TELEGRAM_CHAT_ID,
+      text: formatTelegramMessage(order),
+    }),
+  });
 
   if (!response.ok) {
     const detail = await response.text();

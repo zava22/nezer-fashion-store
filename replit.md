@@ -16,8 +16,7 @@ Set these as Replit Secrets or environment variables; never place them in fronte
 - `JWT_SECRET` — a long random value used to sign session cookies.
 - `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASSWORD` — SMTP credentials for verification email delivery.
 - `EMAIL_FROM` — optional sender address; defaults to `EMAIL_USER`.
-- `TELEGRAM_BOT_TOKEN` — Telegram bot token, server-only.
-- `TELEGRAM_CHAT_ID` — destination chat/channel ID, server-only.
+- `TELEGRAM_CHAT_ID` — destination chat/channel ID for the connected Telegram bot.
 - `FRONTEND_URL` — optional when using a separate frontend origin.
 
 `SESSION_SECRET` may remain configured for the workspace, but the application currently signs its own JWT session cookie with `JWT_SECRET`.
