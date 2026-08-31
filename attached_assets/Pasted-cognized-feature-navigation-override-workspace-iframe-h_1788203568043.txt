@@ -1,0 +1,25 @@
+cognized feature: 'navigation-override'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Unrecognized feature: 'oversized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Unrecognized feature: 'publickey-credentials'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Unrecognized feature: 'speaker-selection'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Unrecognized feature: 'unoptimized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Unrecognized feature: 'unsized-media'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Allow attribute will take precedence over 'allowfullscreen'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar111%3A:32 Allow attribute will take precedence over 'allowpaymentrequest'.
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/auth/me:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/products?newArrival=true:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/products?bestSeller=true:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+injected.js:37 Unable to load homepage products Error: Something went wrong
+    at request (api.js:11:19)
+    at async getProducts (api.js:53:20)
+    at async Promise.all (index 0)
+(anonymous) @ injected.js:37
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/auth/me:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/products?newArrival=true:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+injected.js:37 Unable to load homepage products Error: Something went wrong
+    at request (api.js:11:19)
+    at async getProducts (api.js:53:20)
+    at async Promise.all (index 0)
+(anonymous) @ injected.js:37
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/products?bestSeller=true:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+2b3e6122-ccc2-4d71-a310-5de7ca271da8-00-1miij93c565t2.sisko.replit.dev/api/auth/register:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
