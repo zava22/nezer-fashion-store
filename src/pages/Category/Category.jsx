@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, SlidersHorizontal } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
@@ -11,9 +11,7 @@ import categories, {
   getCategoryBySlug,
 } from "../../data/categories";
 
-import {
-  getProductsByCategory,
-} from "../../data/products";
+import { getProducts } from "../../services/api";
 
 import "./Category.css";
 
@@ -22,12 +20,21 @@ function Category() {
 
   const category = getCategoryBySlug(categorySlug);
 
-  const categoryProducts = useMemo(() => {
-    if (!category) {
-      return [];
-    }
+  const [categoryProducts, setCategoryProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-    return getProductsByCategory(category.slug);
+  useEffect(() => {
+    if (!category) {
+      setIsLoading(false);
+      return undefined;
+    }
+    let active = true;
+    setIsLoading(true);
+    getProducts(`?category=${encodeURIComponent(category.slug)}`)
+      .then((items) => active && setCategoryProducts(items))
+      .catch(() => active && setCategoryProducts([]))
+      .finally(() => active && setIsLoading(false));
+    return () => { active = false; };
   }, [category]);
 
   const subcategories = useMemo(() => {
@@ -311,7 +318,9 @@ function Category() {
 
         <section className="category-products">
           <div className="container-wide">
-            {filteredProducts.length > 0 ? (
+            {isLoading ? (
+              <div className="category-products__empty"><span className="label">Loading collection...</span></div>
+            ) : filteredProducts.length > 0 ? (
               <div className="category-products__grid">
                 {filteredProducts.map((product) => (
                   <ProductCard

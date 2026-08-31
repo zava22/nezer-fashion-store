@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import products from "../../data/products";
+import { getProducts } from "../../services/api";
 
 import "./SearchModal.css";
 
@@ -15,6 +15,8 @@ const SUGGESTIONS = [
 
 function SearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState("");
+  const [products, setProducts] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -49,30 +51,23 @@ function SearchModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
-  const results = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    if (!normalizedQuery) {
-      return [];
+  useEffect(() => {
+    if (!isOpen || !query.trim()) {
+      setProducts([]);
+      return;
     }
+    let active = true;
+    setIsSearching(true);
+    getProducts()
+      .then((items) => active && setProducts(items))
+      .catch(() => active && setProducts([]))
+      .finally(() => active && setIsSearching(false));
+    return () => { active = false; };
+  }, [isOpen, query]);
 
-    return products
-      .filter((product) => {
-        const searchableText = [
-          product.name,
-          product.category,
-          product.subcategory,
-          product.description,
-          ...(product.colors || []),
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-
-        return searchableText.includes(normalizedQuery);
-      })
-      .slice(0, 6);
-  }, [query]);
+  const results = products
+    .filter((product) => [product.name, product.category, product.subcategory, product.description, ...(product.colors || [])].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+    .slice(0, 6);
 
   const handleSuggestion = (suggestion) => {
     setQuery(suggestion);
@@ -173,6 +168,8 @@ function SearchModal({ isOpen, onClose }) {
                   ))}
                 </div>
               </div>
+            ) : isSearching ? (
+              <div className="search-modal__empty"><span className="label">Searching collection...</span></div>
             ) : results.length > 0 ? (
               <div className="search-modal__results">
                 {results.map((product) => (
