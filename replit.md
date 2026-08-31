@@ -13,9 +13,8 @@ The project uses the existing React/Vite frontend and Express/Mongoose backend.
 Set these as Replit Secrets or environment variables; never place them in frontend files:
 
 - `MONGODB_URI` — MongoDB Atlas connection string.
-- `JWT_SECRET` — a long random value used to sign session cookies.
-- `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASSWORD` — SMTP credentials for verification email delivery.
-- `EMAIL_FROM` — optional sender address; defaults to `EMAIL_USER`.
+- `JWT_SECRET` — an optional long random value used to sign session cookies; the configured `SESSION_SECRET` is used when this is omitted.
+- `EMAIL_FROM` — a verified Resend sender address for verification email delivery.
 - `TELEGRAM_CHAT_ID` — destination chat/channel ID for the connected Telegram bot.
 - `FRONTEND_URL` — optional when using a separate frontend origin.
 

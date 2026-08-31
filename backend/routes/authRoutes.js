@@ -6,7 +6,7 @@ const { requireAuth } = require("../middleware/auth");
 const { sendVerificationCode } = require("../services/mailer");
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET || process.env.SESSION_SECRET;
 const COOKIE_NAME = "nezer_session";
 const CODE_TTL_MS = 15 * 60 * 1000;
 

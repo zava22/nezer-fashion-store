@@ -17,6 +17,10 @@ const productSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    oldPrice: {
+      type: Number,
+      default: null,
+    },
     description: {
       type: String,
       default: "",

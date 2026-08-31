@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, LoaderCircle } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import "./Auth.css";
 
 export default function Auth() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user, login, register, verify, resendCode } = useAuth();
   const { t } = useLanguage();
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(searchParams.get("mode") === "register" ? "register" : "login");
   const [emailForVerification, setEmailForVerification] = useState("");
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "", phone: "", telegramUsername: "" });
   const [code, setCode] = useState("");
@@ -17,10 +18,10 @@ export default function Auth() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  if (user) {
-    navigate("/account", { replace: true });
-    return null;
-  }
+  useEffect(() => {
+    if (user) navigate("/account", { replace: true });
+  }, [user, navigate]);
+  if (user) return null;
 
   const setField = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
   const submit = async (event) => {
