@@ -13,12 +13,14 @@ import Footer from "../../components/Footer/Footer";
 import categories from "../../data/categories";
 
 import { getProducts } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 import useReveal from "../../hooks/useReveal";
 
 import "./Home.css";
 
 function Home() {
+  const { t } = useLanguage();
   const [newArrivals, setNewArrivals] = useState([]);
   const [bestSellers, setBestSellers] = useState([]);
 
@@ -31,21 +33,28 @@ function Home() {
       .catch((error) => console.error("Unable to load homepage products", error));
   }, []);
 
-  const womenCategory = categories.find(
+  const localizeCategory = (category) => category && ({
+    ...category,
+    name: t(`categories.${category.slug}`),
+    eyebrow: `${String(category.id).padStart(2, "0")} / ${t(`categories.${category.slug}`)}`,
+    description: t(`categories.${category.slug}Description`),
+  });
+
+  const womenCategory = localizeCategory(categories.find(
     (category) => category.slug === "women"
-  );
+  ));
 
-  const menCategory = categories.find(
+  const menCategory = localizeCategory(categories.find(
     (category) => category.slug === "men"
-  );
+  ));
 
-  const outerwearCategory = categories.find(
+  const outerwearCategory = localizeCategory(categories.find(
     (category) => category.slug === "outerwear"
-  );
+  ));
 
-  const accessoriesCategory = categories.find(
+  const accessoriesCategory = localizeCategory(categories.find(
     (category) => category.slug === "accessories"
-  );
+  ));
 
   /* ========================================
      Reveal Refs
@@ -106,10 +115,10 @@ function Home() {
           <div className="container-wide">
             <div className="reveal reveal--up">
               <SectionHeader
-                eyebrow="Explore"
-                title="Shop by category"
-                description="Considered pieces, refined silhouettes and timeless layers designed to move with you."
-                linkLabel="View all"
+                eyebrow={t("home.explore")}
+                title={t("home.shopByCategory")}
+                description={t("home.categoryDescription")}
+                linkLabel={t("home.viewAll")}
                 linkPath="/shop"
               />
             </div>
@@ -205,10 +214,10 @@ function Home() {
           <div className="container-wide">
             <div className="reveal reveal--up">
               <SectionHeader
-                eyebrow="The latest"
-                title="New arrivals"
-                description="A considered selection of pieces from the latest NEZÉR collection."
-                linkLabel="Shop new arrivals"
+                eyebrow={t("home.latest")}
+                title={t("home.newArrivals")}
+                description={t("home.newArrivalsDescription")}
+                linkLabel={t("home.shopNewArrivals")}
                 linkPath="/shop"
               />
             </div>
@@ -239,28 +248,25 @@ function Home() {
 
           <div className="home-editorial__content container-wide">
             <div className="home-editorial__copy">
-              <span className="home-editorial__eyebrow label reveal reveal--up">
-                Editorial / 01
+                <span className="home-editorial__eyebrow label reveal reveal--up">
+                 {t("hero.slides.threeEyebrow")}
               </span>
 
               <h2 className="home-editorial__title reveal reveal--up reveal-delay-1">
-                The language
+                 {t("hero.slides.threeTitle")}
                 <br />
                 of <em>form.</em>
               </h2>
 
               <p className="home-editorial__description reveal reveal--up reveal-delay-2">
-                Between architecture and movement, an
-                exploration of silhouette, texture and the
-                quiet details that define contemporary
-                dressing.
+                {t("hero.slides.threeSubtitle")}
               </p>
 
               <Link
                 to="/about"
                 className="home-editorial__link reveal reveal--up reveal-delay-3"
               >
-                <span>Read editorial</span>
+                 <span>{t("home.readEditorial")}</span>
 
                 <ArrowRight
                   size={16}
@@ -282,10 +288,10 @@ function Home() {
           <div className="container-wide">
             <div className="reveal reveal--up">
               <SectionHeader
-                eyebrow="The considered edit"
-                title="Best sellers"
-                description="The pieces that continue to define the NEZÉR wardrobe."
-                linkLabel="Shop best sellers"
+                eyebrow={t("home.consideredEdit")}
+                title={t("home.bestSellers")}
+                description={t("home.bestSellersDescription")}
+                linkLabel={t("home.shopBestSellers")}
                 linkPath="/shop"
               />
             </div>
@@ -309,23 +315,18 @@ function Home() {
           <div className="container">
             <div className="home-statement__inner">
               <span className="home-statement__eyebrow label reveal reveal--up">
-                The NEZÉR perspective
+                 {t("home.perspective")}
               </span>
 
               <blockquote className="home-statement__quote reveal reveal--up reveal-delay-1">
-                NEZÉR IS A STUDY OF
-                <br />
-                FORM, CULTURE,
-                <br />
-                <em>AND EVERYDAY ELEGANCE.</em>
+                {t("home.statement")}
               </blockquote>
 
               <div className="home-statement__bottom reveal reveal--up reveal-delay-2">
                 <span className="home-statement__line" />
 
                 <p>
-                  Created around the idea that style doesn't
-                  need to be loud to be remembered.
+                   {t("home.statementDescription")}
                 </p>
               </div>
             </div>
@@ -344,20 +345,17 @@ function Home() {
             <div className="home-newsletter__inner">
               <div className="home-newsletter__heading reveal reveal--up">
                 <span className="label">
-                  Stay informed
+                   {t("home.stayInformed")}
                 </span>
 
                 <h2 className="heading-lg">
-                  Join the NEZÉR
-                  <br />
-                  journal.
+                   {t("home.joinJournal")}
                 </h2>
               </div>
 
               <div className="home-newsletter__form-wrapper reveal reveal--up reveal-delay-2">
                 <p className="home-newsletter__description">
-                  Collections, editorials and stories —
-                  delivered occasionally.
+                   {t("home.newsletterDescription")}
                 </p>
 
                 <form
@@ -370,19 +368,19 @@ function Home() {
                     htmlFor="newsletter-email"
                     className="sr-only"
                   >
-                    Email address
+                   {t("common.email")}
                   </label>
 
                   <input
                     id="newsletter-email"
                     type="email"
-                    placeholder="Your email address"
+                   placeholder={t("home.emailPlaceholder")}
                     autoComplete="email"
                     required
                   />
 
                   <button type="submit">
-                    <span>Subscribe</span>
+                     <span>{t("home.subscribe")}</span>
 
                     <ArrowRight
                       size={16}
@@ -392,8 +390,7 @@ function Home() {
                 </form>
 
                 <span className="home-newsletter__note">
-                  By subscribing, you agree to receive NEZÉR
-                  updates.
+                   {t("home.subscriptionNote")}
                 </span>
               </div>
             </div>

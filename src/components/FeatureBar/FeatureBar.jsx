@@ -1,4 +1,5 @@
 import { ArrowRight, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./FeatureBar.css";
 
@@ -6,26 +7,27 @@ const features = [
   {
     id: "delivery",
     icon: Truck,
-    title: "Careful Delivery",
-    description: "Thoughtfully packed and delivered to your door.",
+    titleKey: "features.delivery",
+    descriptionKey: "features.deliveryDescription",
   },
   {
     id: "returns",
     icon: RotateCcw,
-    title: "Easy Returns",
-    description: "Simple returns within our flexible return window.",
+    titleKey: "features.returns",
+    descriptionKey: "features.returnsDescription",
   },
   {
     id: "quality",
     icon: ShieldCheck,
-    title: "Curated Quality",
-    description: "Every piece is selected with attention to detail.",
+    titleKey: "features.quality",
+    descriptionKey: "features.qualityDescription",
   },
 ];
 
 function FeatureBar() {
+  const { t } = useLanguage();
   return (
-    <section className="feature-bar" aria-label="NEZÉR services">
+    <section className="feature-bar" aria-label={t("features.services")}>
       <div className="feature-bar__inner container-wide">
         {features.map((feature, index) => {
           const Icon = feature.icon;
@@ -37,10 +39,10 @@ function FeatureBar() {
               </div>
 
               <div className="feature-bar__content">
-                <span className="feature-bar__title">{feature.title}</span>
+                <span className="feature-bar__title">{t(feature.titleKey)}</span>
 
                 <p className="feature-bar__description">
-                  {feature.description}
+                  {t(feature.descriptionKey)}
                 </p>
               </div>
 
@@ -52,7 +54,7 @@ function FeatureBar() {
         })}
 
         <a href="#collections" className="feature-bar__link">
-          <span>Explore</span>
+          <span>{t("actions.explore")}</span>
           <ArrowRight size={16} strokeWidth={1.25} />
         </a>
       </div>

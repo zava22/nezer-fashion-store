@@ -18,6 +18,7 @@ import { fetchProduct, getProducts, normalizeProduct } from "../../services/api"
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Product.css";
 
@@ -57,9 +58,10 @@ function Product() {
   const [cartError, setCartError] = useState("");
 
   const { isAuthenticated, openAuthPrompt } = useAuth();
+  const { t } = useLanguage();
 
   if (isLoading) {
-    return <div className="product-page product-page--not-found"><Header /><main className="product-not-found"><div className="container"><span className="label">NEZÉR</span><h1 className="display-md">Loading piece.</h1></div></main></div>;
+    return <div className="product-page product-page--not-found"><Header /><main className="product-not-found"><div className="container"><span className="label">NEZÉR</span><h1 className="display-md">{t("product.loading")}</h1></div></main></div>;
   }
 
   if (!product) {
@@ -71,16 +73,15 @@ function Product() {
           <div className="container">
             <span className="label">404</span>
 
-            <h1 className="display-md">Product not found.</h1>
+             <h1 className="display-md">{t("product.notFound")}</h1>
 
             <p className="body-md">
-              This piece may have moved on, or the link may be
-              incorrect.
+               {t("product.moved")}
             </p>
 
             <Link to="/shop" className="product-not-found__link">
               <ArrowLeft size={16} strokeWidth={1.25} />
-              Back to collection
+               {t("actions.backToCollection")}
             </Link>
           </div>
         </main>
@@ -124,7 +125,7 @@ function Product() {
       return;
     }
     if (stock <= 0) {
-      setCartError("This piece is currently unavailable.");
+      setCartError(t("product.thisUnavailable"));
       return;
     }
     setCartError("");
@@ -132,7 +133,7 @@ function Product() {
       size: selectedSize,
       color: selectedColor,
     }).then((added) => {
-      if (!added) setCartError("This piece is no longer available.");
+       if (!added) setCartError(t("product.noLongerAvailable"));
       else setAddedToBag(true);
     });
 
@@ -172,7 +173,7 @@ function Product() {
               <Link to="/">NEZÉR</Link>
               <span>/</span>
 
-              <Link to="/shop">Shop</Link>
+               <Link to="/shop">{t("actions.shop")}</Link>
               <span>/</span>
 
               <Link
@@ -204,7 +205,7 @@ function Product() {
                       <button
                         type="button"
                         onClick={handlePreviousImage}
-                        aria-label="Previous product image"
+                         aria-label={t("product.previousImage")}
                       >
                         <ArrowLeft
                           size={18}
@@ -215,7 +216,7 @@ function Product() {
                       <button
                         type="button"
                         onClick={handleNextImage}
-                        aria-label="Next product image"
+                         aria-label={t("product.nextImage")}
                       >
                         <ArrowRight
                           size={18}
@@ -247,7 +248,7 @@ function Product() {
                             : ""
                         }`}
                         onClick={() => setSelectedImage(index)}
-                        aria-label={`View product image ${index + 1}`}
+                       aria-label={t("product.nextImage")}
                         aria-pressed={selectedImage === index}
                       >
                         <img
@@ -277,8 +278,8 @@ function Product() {
                     onClick={handleFavorite}
                     aria-label={
                       favorite
-                        ? "Remove from favorites"
-                        : "Add to favorites"
+                         ? t("product.removeFromFavorites")
+                         : t("product.addToFavorites")
                     }
                     aria-pressed={favorite}
                   >
@@ -313,13 +314,13 @@ function Product() {
                 {sizes.length > 0 && (
                   <div className="product-option">
                     <div className="product-option__header">
-                      <span>Size</span>
+                       <span>{t("common.size")}</span>
 
                       <Link
                         to="/about"
                         className="product-option__guide"
                       >
-                        Size guide
+                         {t("actions.sizeGuide")}
                       </Link>
                     </div>
 
@@ -347,7 +348,7 @@ function Product() {
                   <div className="product-option">
                     <div className="product-option__header">
                       <span>
-                        Color
+                         {t("common.color")}
                         <strong>
                           {" "}
                           / {selectedColor}
@@ -368,7 +369,7 @@ function Product() {
                           onClick={() =>
                             setSelectedColor(color)
                           }
-                          aria-label={`Select ${color}`}
+                           aria-label={t("product.select", { value: color })}
                           aria-pressed={selectedColor === color}
                         >
                           <span
@@ -410,7 +411,7 @@ function Product() {
                     <button
                       type="button"
                       onClick={handleQuantityDecrease}
-                      aria-label="Decrease quantity"
+                       aria-label={`${t("common.size")}: -`}
                     >
                       <Minus size={14} strokeWidth={1.4} />
                     </button>
@@ -420,7 +421,7 @@ function Product() {
                     <button
                       type="button"
                       onClick={handleQuantityIncrease}
-                      aria-label="Increase quantity"
+                       aria-label={`${t("common.size")}: +`}
                     >
                       <Plus size={14} strokeWidth={1.4} />
                     </button>
@@ -437,10 +438,10 @@ function Product() {
                   >
                     <span>
                       {stock <= 0
-                        ? "Out of stock"
-                        : addedToBag
-                        ? "Added to bag"
-                        : "Add to bag"}
+                         ? t("common.outOfStock")
+                         : addedToBag
+                         ? t("common.addedToBag")
+                         : t("actions.addToBag")}
                     </span>
 
                     <ShoppingBag
@@ -462,7 +463,7 @@ function Product() {
 
                   {stock > 0
                     ? `${stock} pieces available`
-                    : "Currently unavailable"}
+                     : t("common.currentUnavailable")}
                 </div>
 
                 <div className="product-accordions">
@@ -479,7 +480,7 @@ function Product() {
                       }
                       aria-expanded={openInfo === "details"}
                     >
-                      <span>Details</span>
+                       <span>{t("product.details")}</span>
                       <ChevronDown
                         size={17}
                         strokeWidth={1.25}
@@ -499,15 +500,11 @@ function Product() {
                       }`}
                     >
                       <p>
-                        Designed with a focus on clean lines,
-                        balanced proportions and everyday
-                        versatility.
+                        {t("product.detailsFirst")}
                       </p>
 
                       <p>
-                        The piece is part of the NEZÉR seasonal
-                        collection and is designed to work
-                        across multiple layers.
+                         {t("product.detailsSecond")}
                       </p>
                     </div>
                   </div>
@@ -525,7 +522,7 @@ function Product() {
                       }
                       aria-expanded={openInfo === "delivery"}
                     >
-                      <span>Delivery & returns</span>
+                       <span>{t("product.deliveryReturns")}</span>
                       <ChevronDown
                         size={17}
                         strokeWidth={1.25}
@@ -545,10 +542,7 @@ function Product() {
                       }`}
                     >
                       <p>
-                        Carefully packed and prepared for
-                        delivery. Return information will be
-                        finalized when the backend and checkout
-                        system are connected.
+                         {t("product.deliveryText")}
                       </p>
                     </div>
                   </div>
@@ -566,7 +560,7 @@ function Product() {
                       }
                       aria-expanded={openInfo === "composition"}
                     >
-                      <span>Composition & care</span>
+                       <span>{t("product.compositionCare")}</span>
                       <ChevronDown
                         size={17}
                         strokeWidth={1.25}
@@ -586,9 +580,7 @@ function Product() {
                       }`}
                     >
                       <p>
-                        Final material composition and care
-                        instructions will be supplied with the
-                        production catalog.
+                         {t("product.careText")}
                       </p>
                     </div>
                   </div>
@@ -604,13 +596,11 @@ function Product() {
               <div className="product-related__heading">
                 <div>
                   <span className="label">
-                    You may also like
+                     {t("product.youMayLike")}
                   </span>
 
                   <h2 className="heading-lg">
-                    Complete the
-                    <br />
-                    selection.
+                     {t("product.completeSelection")}
                   </h2>
                 </div>
               </div>
@@ -624,16 +614,15 @@ function Product() {
           <div className="container">
             <div className="product-editorial__inner">
               <span className="label">
-                The NEZÉR perspective
+                 {t("shop.perspective")}
               </span>
 
               <p>
-                Every piece is considered as part of a larger
-                wardrobe — made to layer, repeat and remain.
+                 {t("product.editorial")}
               </p>
 
               <Link to="/about">
-                Explore our perspective
+                 {t("product.explorePerspective")}
                 <ArrowRight
                   size={16}
                   strokeWidth={1.25}

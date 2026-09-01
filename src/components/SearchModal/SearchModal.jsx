@@ -3,14 +3,15 @@ import { ArrowRight, Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { getProducts } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./SearchModal.css";
 
 const SUGGESTIONS = [
-  "New Arrivals",
-  "Outerwear",
-  "Knitwear",
-  "Accessories",
+  "newArrivals",
+  "outerwear",
+  "knitwear",
+  "accessories",
 ];
 
 function SearchModal({ isOpen, onClose }) {
@@ -18,6 +19,7 @@ function SearchModal({ isOpen, onClose }) {
   const [products, setProducts] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const inputRef = useRef(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) {
@@ -102,7 +104,7 @@ function SearchModal({ isOpen, onClose }) {
               type="button"
               className="search-modal__close"
               onClick={handleClose}
-              aria-label="Close search"
+            aria-label={t("actions.close")}
             >
               <X size={21} strokeWidth={1.3} />
             </button>
@@ -110,12 +112,12 @@ function SearchModal({ isOpen, onClose }) {
 
           <div className="search-modal__content container">
             <div className="search-modal__label-row">
-              <span className="label">Search</span>
+               <span className="label">{t("search.title")}</span>
 
               {query && (
                 <span className="search-modal__result-count">
                   {results.length}{" "}
-                  {results.length === 1 ? "result" : "results"}
+                  {results.length === 1 ? t("common.result") : t("common.results")}
                 </span>
               )}
             </div>
@@ -131,8 +133,8 @@ function SearchModal({ isOpen, onClose }) {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search products, collections..."
-                aria-label="Search products and collections"
+                placeholder={t("search.placeholder")}
+                aria-label={t("search.placeholder")}
                 autoComplete="off"
               />
 
@@ -141,7 +143,7 @@ function SearchModal({ isOpen, onClose }) {
                   type="button"
                   className="search-modal__clear"
                   onClick={() => setQuery("")}
-                  aria-label="Clear search"
+                   aria-label={t("actions.clear")}
                 >
                   <X size={17} strokeWidth={1.3} />
                 </button>
@@ -151,7 +153,7 @@ function SearchModal({ isOpen, onClose }) {
             {!query ? (
               <div className="search-modal__suggested">
                 <span className="label">
-                  Suggested searches
+                   {t("search.suggested")}
                 </span>
 
                 <div className="search-modal__tags">
@@ -160,16 +162,16 @@ function SearchModal({ isOpen, onClose }) {
                       type="button"
                       key={suggestion}
                       onClick={() =>
-                        handleSuggestion(suggestion)
+                        handleSuggestion(t(`search.suggestions.${suggestion}`))
                       }
                     >
-                      {suggestion}
+                      {t(`search.suggestions.${suggestion}`)}
                     </button>
                   ))}
                 </div>
               </div>
             ) : isSearching ? (
-              <div className="search-modal__empty"><span className="label">Searching collection...</span></div>
+              <div className="search-modal__empty"><span className="label">{t("search.searching")}</span></div>
             ) : results.length > 0 ? (
               <div className="search-modal__results">
                 {results.map((product) => (
@@ -217,7 +219,7 @@ function SearchModal({ isOpen, onClose }) {
                   className="search-modal__all-results"
                   onClick={handleClose}
                 >
-                  <span>View all products</span>
+                  <span>{t("search.viewAll")}</span>
                   <ArrowRight
                     size={16}
                     strokeWidth={1.25}
@@ -227,18 +229,17 @@ function SearchModal({ isOpen, onClose }) {
             ) : (
               <div className="search-modal__empty">
                 <span className="label">
-                  No results
+                   {t("search.noResults")}
                 </span>
 
                 <h2>
-                  Nothing matched
+                  {t("search.nothingMatched", { query })}
                   <br />
                   “{query}”.
                 </h2>
 
                 <p>
-                  Try a different product name, category or
-                  material.
+                  {t("search.tryDifferent")}
                 </p>
               </div>
             )}

@@ -9,12 +9,14 @@ import { Autoplay, EffectFade, Keyboard, A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import slides from "../../data/slider";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "./HeroSlider.css";
 
 function HeroSlider() {
+  const { t } = useLanguage();
   const swiperRef = useRef(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -111,18 +113,23 @@ function HeroSlider() {
         className="hero-slider__swiper"
       >
         {slides.map((slide, index) => {
-          const {
+           const {
             id,
             image,
             mobileImage,
-            eyebrow,
-            title,
+             eyebrow: sourceEyebrow,
+             title: sourceTitle,
             subtitle,
-            buttonLabel,
+             buttonLabel: sourceButtonLabel,
             buttonPath,
             align = "left",
             theme = "light",
-          } = slide;
+           } = slide;
+           const slideKey = id === 1 ? "one" : id === 2 ? "two" : "three";
+           const eyebrow = t(`hero.slides.${slideKey}Eyebrow`) || sourceEyebrow;
+           const title = t(`hero.slides.${slideKey}Title`) || sourceTitle;
+           const localizedSubtitle = t(`hero.slides.${slideKey}Subtitle`);
+           const buttonLabel = t(`hero.slides.${slideKey}Button`) || sourceButtonLabel;
 
           return (
             <SwiperSlide key={id || index}>
@@ -164,7 +171,7 @@ function HeroSlider() {
 
                     {subtitle && (
                       <p className="hero-slide__subtitle">
-                        {subtitle}
+                       {localizedSubtitle || subtitle}
                       </p>
                     )}
 
@@ -223,7 +230,7 @@ function HeroSlider() {
             type="button"
             className="hero-slider__arrow"
             onClick={goToPrevious}
-            aria-label="Previous featured slide"
+             aria-label={t("hero.previous")}
           >
             <ArrowLeft
               size={18}
@@ -244,9 +251,7 @@ function HeroSlider() {
                 onClick={() =>
                   goToSlide(index)
                 }
-                aria-label={`Go to slide ${
-                  index + 1
-                }`}
+                 aria-label={t("hero.goTo", { number: index + 1 })}
                 aria-current={
                   activeIndex === index
                     ? "true"
@@ -262,7 +267,7 @@ function HeroSlider() {
             type="button"
             className="hero-slider__arrow"
             onClick={goToNext}
-            aria-label="Next featured slide"
+             aria-label={t("hero.next")}
           >
             <ArrowRight
               size={18}

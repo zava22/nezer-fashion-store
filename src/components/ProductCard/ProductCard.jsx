@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 import QuickViewModal from "../QuickViewModal/QuickViewModal";
 
@@ -26,6 +27,7 @@ function ProductCard({ product }) {
 
   const { addToCart } = useCart();
   const { isAuthenticated, openAuthPrompt } = useAuth();
+  const { t } = useLanguage();
 
   const {
     isFavorite,
@@ -89,7 +91,7 @@ function ProductCard({ product }) {
     if (Number(stock) <= 0) return;
     setCartError("");
     addToCart(product).then((added) => {
-      if (!added) setCartError("Unavailable");
+       if (!added) setCartError(t("common.unavailable"));
     });
   };
 
@@ -134,7 +136,7 @@ function ProductCard({ product }) {
               >
                 <span>{name}</span>
                 <small>
-                  Image unavailable
+                   {t("common.unavailable")}
                 </small>
               </div>
             )}
@@ -158,13 +160,13 @@ function ProductCard({ product }) {
             <div className="product-card__badges">
               {newArrival && (
                 <span className="product-card__badge">
-                  New
+                   {t("actions.new")}
                 </span>
               )}
 
               {bestseller && (
                 <span className="product-card__badge">
-                  Bestseller
+                   {t("actions.bestseller")}
                 </span>
               )}
             </div>
@@ -179,8 +181,8 @@ function ProductCard({ product }) {
               onClick={handleFavorite}
               aria-label={
                 productIsFavorite
-                  ? `Remove ${name} from favorites`
-                  : `Add ${name} to favorites`
+                 ? `${t("product.removeFromFavorites")}: ${name}`
+                 : `${t("product.addToFavorites")}: ${name}`
               }
               aria-pressed={
                 productIsFavorite
@@ -205,7 +207,7 @@ function ProductCard({ product }) {
                   handleQuickView
                 }
               >
-                Quick view
+                 {t("actions.viewFullProduct")}
               </button>
 
               <button
@@ -217,8 +219,8 @@ function ProductCard({ product }) {
                 disabled={Number(stock) <= 0}
                 aria-label={
                   Number(stock) > 0
-                    ? `Add ${name} to bag`
-                    : `${name} is out of stock`
+                     ? `${t("actions.addToBag")}: ${name}`
+                     : `${name}: ${t("common.outOfStock")}`
                 }
               >
                 <ShoppingBag
@@ -227,7 +229,7 @@ function ProductCard({ product }) {
                 />
 
                 <span>
-                  {Number(stock) > 0 ? "Add to bag" : "Out of stock"}
+                   {Number(stock) > 0 ? t("actions.addToBag") : t("common.outOfStock")}
                 </span>
               </button>
             </div>

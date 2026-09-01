@@ -15,8 +15,8 @@ Set these as Replit Secrets or environment variables; never place them in fronte
 - `MONGODB_URI` — MongoDB Atlas connection string.
 - `JWT_SECRET` — an optional long random value used to sign session cookies; the configured `SESSION_SECRET` is used when this is omitted.
 - `OTP_HASH_SECRET` — an optional long random value used to hash verification codes; `JWT_SECRET`/`SESSION_SECRET` is used when this is omitted.
-- `EMAIL_FROM` — a verified Resend sender address for verification email delivery.
-- `RESEND_API_KEY` — the Resend API key used to send verification emails.
+- `EMAIL_USER` — the Gmail address used as the SMTP sender.
+- `EMAIL_APP_PASSWORD` — a Gmail App Password used for SMTP authentication.
 - `TELEGRAM_BOT_TOKEN` — the Telegram bot token used to send order notifications.
 - `TELEGRAM_CHAT_ID` — destination chat/channel ID for the connected Telegram bot.
 - `TELEGRAM_ADMIN_USERNAME` — optional administrator username used by the order flow.
@@ -38,7 +38,7 @@ MongoDB Atlas is the only source of truth for users, products, carts, favorites,
 
 ## Main flows
 
-- Registration sends a cryptographically random six-digit email verification code. Only its HMAC hash is stored in MongoDB, it expires after 10 minutes, and verification attempts/resends are rate limited.
+- Registration sends a cryptographically random six-digit email verification code through Gmail SMTP. Only its HMAC hash is stored in MongoDB, it expires after 10 minutes, and verification attempts/new-code requests are rate limited.
 - Login restores from `/api/auth/me` after refresh; no auth token is stored in localStorage.
 - Carts and favorites are available only to authenticated users and are stored in MongoDB; localStorage is not used for persistent account data.
 - Checkout posts product IDs, sizes, colors, and quantities. The server validates stock/prices, saves the order, decrements inventory, and sends the order to Telegram.

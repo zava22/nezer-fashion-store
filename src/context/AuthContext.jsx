@@ -4,7 +4,7 @@ import {
   loginUser,
   logoutUser,
   registerUser,
-  resendVerificationCode,
+  sendVerificationCode,
   updateProfile,
   verifyEmail,
 } from "../services/api";
@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
     setUser(result.user);
     return result;
   }, []);
-  const resendCode = useCallback((data) => resendVerificationCode(data), []);
+  const sendCode = useCallback((data) => sendVerificationCode(data), []);
   const update = useCallback(async (data) => {
     const result = await updateProfile(data);
     setUser(result.user);
@@ -65,7 +65,7 @@ export function AuthProvider({ children }) {
       login,
       register,
       verify,
-      resendCode,
+      sendCode,
       update,
       logout,
       refreshUser,
@@ -73,7 +73,7 @@ export function AuthProvider({ children }) {
       closeAuthPrompt: () => setAuthPromptOpen(false),
       authPromptOpen,
     }),
-    [user, isLoading, login, register, verify, resendCode, update, logout, refreshUser, authPromptOpen]
+    [user, isLoading, login, register, verify, sendCode, update, logout, refreshUser, authPromptOpen]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

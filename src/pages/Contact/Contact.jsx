@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Contact.css";
 
@@ -36,6 +37,7 @@ const contactDetails = [
 
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const { t } = useLanguage();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -59,7 +61,7 @@ function Contact() {
         <section className="contact-hero">
           <div className="container-wide">
             <div className="contact-hero__top">
-              <span className="label">Get in touch</span>
+              <span className="label">{t("contact.getInTouch")}</span>
 
               <span className="contact-hero__number">
                 01 / CONTACT
@@ -68,14 +70,11 @@ function Contact() {
 
             <div className="contact-hero__content">
               <h1 className="display-lg">
-                Let's start
-                <br />
-                a conversation.
+                {t("contact.startConversation")}
               </h1>
 
               <p className="body-md">
-                Questions about a piece, an order, a collaboration,
-                or simply NEZÉR itself — we'd love to hear from you.
+                {t("contact.heroDescription")}
               </p>
             </div>
           </div>
@@ -88,13 +87,10 @@ function Contact() {
         <section className="contact-details">
           <div className="container-wide">
             <div className="contact-details__intro">
-              <span className="label">Connect</span>
+              <span className="label">{t("contact.connect")}</span>
 
               <p>
-                Reach us directly through the channels below.
-                Our customer support and order communications
-                will later be connected to the NEZÉR Telegram
-                system.
+                {t("contact.connectDescription")}
               </p>
             </div>
 
@@ -148,7 +144,7 @@ function Contact() {
 
                 <div className="contact-detail__content">
                   <span className="contact-detail__label">
-                    Based in
+                    {t("contact.basedIn")}
                   </span>
 
                   <span className="contact-detail__value">
@@ -167,12 +163,10 @@ function Contact() {
         <section className="contact-form-section">
           <div className="container-wide">
             <div className="contact-form-section__heading">
-              <span className="label">Write to us</span>
+              <span className="label">{t("contact.writeToUs")}</span>
 
               <h2 className="heading-lg">
-                Tell us
-                <br />
-                what's on your mind.
+                {t("contact.tellUs")}
               </h2>
             </div>
 
@@ -185,14 +179,14 @@ function Contact() {
               <div className="contact-form__row">
                 <div className="contact-form__field">
                   <label htmlFor="contact-name">
-                    Your name
+                    {t("contact.yourName")}
                   </label>
 
                   <input
                     id="contact-name"
                     name="name"
                     type="text"
-                    placeholder="Name"
+                    placeholder={t("common.name")}
                     autoComplete="name"
                     required
                   />
@@ -200,14 +194,14 @@ function Contact() {
 
                 <div className="contact-form__field">
                   <label htmlFor="contact-email">
-                    Email address
+                    {t("common.email")}
                   </label>
 
                   <input
                     id="contact-email"
                     name="email"
                     type="email"
-                    placeholder="Email"
+                    placeholder={t("common.email")}
                     autoComplete="email"
                     required
                   />
@@ -216,43 +210,42 @@ function Contact() {
 
               <div className="contact-form__field">
                 <label htmlFor="contact-subject">
-                  Subject
+                  {t("contact.subject")}
                 </label>
 
                 <input
                   id="contact-subject"
                   name="subject"
                   type="text"
-                  placeholder="What can we help with?"
+                  placeholder={t("contact.helpWith")}
                   required
                 />
               </div>
 
               <div className="contact-form__field">
                 <label htmlFor="contact-message">
-                  Message
+                  {t("contact.message")}
                 </label>
 
                 <textarea
                   id="contact-message"
                   name="message"
                   rows="7"
-                  placeholder="Write your message..."
+                  placeholder={t("contact.writeMessage")}
                   required
                 />
               </div>
 
               <div className="contact-form__bottom">
                 <p>
-                  This form is currently in frontend mode. It
-                  will be connected to the NEZÉR backend later.
+                  {t("contact.frontendNote")}
                 </p>
 
                 <button type="submit">
                   <span>
-                    {submitted
-                      ? "Message sent"
-                      : "Send message"}
+                     {submitted
+                       ? t("contact.messageSent")
+                       : t("contact.sendMessage")}
                   </span>
 
                   <ArrowRight
@@ -272,12 +265,10 @@ function Contact() {
         <section className="contact-help">
           <div className="container-wide">
             <div className="contact-help__header">
-              <span className="label">Need help?</span>
+               <span className="label">{t("contact.needHelp")}</span>
 
               <h2 className="heading-lg">
-                A few things
-                <br />
-                you might be wondering.
+                 {t("contact.questions")}
               </h2>
             </div>
 
@@ -286,7 +277,7 @@ function Contact() {
                 to="/shop"
                 className="contact-help__item"
               >
-                <span>Where can I browse the collection?</span>
+                 <span>{t("contact.browse")}</span>
 
                 <ArrowRight
                   size={17}
@@ -298,7 +289,7 @@ function Contact() {
                 to="/about"
                 className="contact-help__item"
               >
-                <span>Where did NEZÉR begin?</span>
+                 <span>{t("contact.begin")}</span>
 
                 <ArrowRight
                   size={17}
@@ -310,7 +301,7 @@ function Contact() {
                 to="/cart"
                 className="contact-help__item"
               >
-                <span>How does ordering work?</span>
+                 <span>{t("contact.ordering")}</span>
 
                 <ArrowRight
                   size={17}
@@ -330,12 +321,11 @@ function Contact() {
             <span className="label">NEZÉR / 2026</span>
 
             <p>
-              Good design creates an invitation to
-              communicate.
+               {t("contact.design")}
             </p>
 
             <Link to="/shop">
-              <span>Return to collection</span>
+               <span>{t("contact.return")}</span>
 
               <ArrowRight
                 size={16}

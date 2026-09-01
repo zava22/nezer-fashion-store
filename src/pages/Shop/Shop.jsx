@@ -7,19 +7,21 @@ import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import categories from "../../data/categories";
 import { getProducts } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Shop.css";
 
 // ⚠️ UPDATE THIS URL to match your Express server domain & port
 const sortOptions = [
-  { value: "featured", label: "Featured" },
-  { value: "newest", label: "Newest" },
-  { value: "price-low", label: "Price: Low to high" },
-  { value: "price-high", label: "Price: High to low" },
-  { value: "name", label: "Name" },
+  { value: "featured", labelKey: "featured" },
+  { value: "newest", labelKey: "newest" },
+  { value: "price-low", labelKey: "priceLow" },
+  { value: "price-high", labelKey: "priceHigh" },
+  { value: "name", labelKey: "nameSort" },
 ];
 
 function Shop() {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Async API State
@@ -147,8 +149,8 @@ function Shop() {
 
   const selectedCategoryName =
     selectedCategory === "all"
-      ? "All"
-      : categories.find((c) => c.slug === selectedCategory)?.name ||
+      ? t("common.all")
+      : t(`categories.${selectedCategory}`) ||
         selectedCategory;
 
   return (
@@ -162,22 +164,19 @@ function Shop() {
         <section className="shop-hero">
           <div className="container-wide">
             <div className="shop-hero__eyebrow">
-              <span className="label">The collection</span>
+               <span className="label">{t("shop.collection")}</span>
               <span className="shop-hero__line" />
               <span className="shop-hero__number">
-                {String(products.length).padStart(2, "0")} pieces
+                 {String(products.length).padStart(2, "0")} {t("common.pieces")}
               </span>
             </div>
 
             <div className="shop-hero__content">
               <h1 className="display-lg">
-                The
-                <br />
-                collection.
+                 {t("shop.title")}
               </h1>
               <p className="body-md">
-                A considered wardrobe of modern essentials, tailored layers and
-                quiet finishing pieces.
+                 {t("shop.description")}
               </p>
             </div>
           </div>
@@ -199,7 +198,7 @@ function Shop() {
                   }`}
                   onClick={() => handleCategoryChange("all")}
                 >
-                  All
+                   {t("common.all")}
                 </button>
 
                 {categories.map((category) => (
@@ -213,7 +212,7 @@ function Shop() {
                     }`}
                     onClick={() => handleCategoryChange(category.slug)}
                   >
-                    {category.name}
+                         {t(`categories.${category.slug}`)}
                   </button>
                 ))}
               </div>
@@ -223,7 +222,7 @@ function Shop() {
                   className="shop-toolbar__sort"
                   htmlFor="desktop-shop-sort"
                 >
-                  <span>Sort</span>
+                   <span>{t("shop.sort")}</span>
 
                   <select
                     id="desktop-shop-sort"
@@ -232,7 +231,7 @@ function Shop() {
                   >
                     {sortOptions.map((option) => (
                       <option key={option.value} value={option.value}>
-                        {option.label}
+                         {t(`shop.${option.labelKey}`)}
                       </option>
                     ))}
                   </select>
@@ -246,7 +245,7 @@ function Shop() {
                   onClick={() => setIsFilterOpen(true)}
                 >
                   <SlidersHorizontal size={15} strokeWidth={1.25} />
-                  Filters
+                   {t("actions.filters")}
                 </button>
               </div>
             </div>
@@ -259,7 +258,7 @@ function Shop() {
                 onClick={() => setIsFilterOpen(true)}
               >
                 <SlidersHorizontal size={15} strokeWidth={1.25} />
-                Filters
+                 {t("actions.filters")}
               </button>
 
               <label
@@ -294,7 +293,7 @@ function Shop() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  aria-label="Clear filters"
+                   aria-label={t("shop.clearFilters")}
                 >
                   <X size={13} strokeWidth={1.4} />
                 </button>
@@ -318,7 +317,7 @@ function Shop() {
                 {selectedCategoryName}
                 {" / "}
                 {selectedSubcategory === "all"
-                  ? "All types"
+                   ? t("common.allTypes")
                   : selectedSubcategory}
               </span>
             </div>
@@ -330,7 +329,7 @@ function Shop() {
               >
                 <Loader className="spinner" size={30} />
                 <p style={{ marginTop: "1rem" }} className="body-sm">
-                  Loading collection...
+                   {t("common.loading")}
                 </p>
               </div>
             ) : error ? (
@@ -345,7 +344,7 @@ function Shop() {
                   className="shop-products__clear"
                   style={{ marginTop: "1rem" }}
                 >
-                  Retry
+                   {t("actions.retry")}
                 </button>
               </div>
             ) : filteredProducts.length > 0 ? (
@@ -356,14 +355,12 @@ function Shop() {
               </div>
             ) : (
               <div className="shop-products__empty">
-                <span className="label">Nothing found</span>
+                 <span className="label">{t("shop.nothingFound")}</span>
                 <h2 className="heading-md">
-                  No pieces match
-                  <br />
-                  your selection.
+                   {t("shop.noMatch")}
                 </h2>
                 <p className="body-sm">
-                  Try another category or clear current filters.
+                   {t("shop.tryAnother")}
                 </p>
 
                 <button
@@ -371,7 +368,7 @@ function Shop() {
                   onClick={clearFilters}
                   className="shop-products__clear"
                 >
-                  Clear filters
+                   {t("shop.clearFilters")}
                 </button>
               </div>
             )}
@@ -383,15 +380,15 @@ function Shop() {
             ======================================== */}
         <section className="shop-cta">
           <div className="container">
-            <span className="label">The NEZÉR perspective</span>
+             <span className="label">{t("shop.perspective")}</span>
             <h2 className="heading-lg">
-              Less noise.
-              <br />
-              More intention.
+               {t("shop.lessNoise")}
+               <br />
+               {t("shop.moreIntention")}
             </h2>
 
             <Link to="/about" className="shop-cta__link">
-              <span>Discover NEZÉR</span>
+               <span>{t("shop.discover")}</span>
               <ChevronDown size={15} strokeWidth={1.25} />
             </Link>
           </div>
@@ -414,18 +411,18 @@ function Shop() {
           isFilterOpen ? "shop-filter-drawer--open" : ""
         }`}
         aria-hidden={!isFilterOpen}
-        aria-label="Shop filters"
+         aria-label={t("actions.filters")}
       >
         <div className="shop-filter-drawer__header">
           <div>
-            <span className="label">Refine</span>
-            <h2>Filters</h2>
+             <span className="label">{t("shop.refine")}</span>
+             <h2>{t("actions.filters")}</h2>
           </div>
 
           <button
             type="button"
             onClick={() => setIsFilterOpen(false)}
-            aria-label="Close filters"
+             aria-label={t("actions.close")}
           >
             <X size={21} strokeWidth={1.3} />
           </button>
@@ -434,14 +431,14 @@ function Shop() {
         <div className="shop-filter-drawer__body">
           {/* Category */}
           <div className="shop-filter-group">
-            <span className="shop-filter-group__title">Category</span>
+             <span className="shop-filter-group__title">{t("common.category")}</span>
             <div className="shop-filter-group__options">
               <button
                 type="button"
                 className={selectedCategory === "all" ? "shop-filter-option--active" : ""}
                 onClick={() => handleCategoryChange("all")}
               >
-                All
+                 {t("common.all")}
               </button>
 
               {categories.map((category) => (
@@ -451,7 +448,7 @@ function Shop() {
                   className={selectedCategory === category.slug ? "shop-filter-option--active" : ""}
                   onClick={() => handleCategoryChange(category.slug)}
                 >
-                  {category.name}
+                   {t(`categories.${category.slug}`)}
                 </button>
               ))}
             </div>
@@ -460,14 +457,14 @@ function Shop() {
           {/* Product Type */}
           {subcategories.length > 0 && (
             <div className="shop-filter-group">
-              <span className="shop-filter-group__title">Type</span>
+               <span className="shop-filter-group__title">{t("common.type")}</span>
               <div className="shop-filter-group__options">
                 <button
                   type="button"
                   className={selectedSubcategory === "all" ? "shop-filter-option--active" : ""}
                   onClick={() => handleSubcategoryChange("all")}
                 >
-                  All
+                   {t("common.all")}
                 </button>
 
                 {subcategories.map((subcategory) => (
@@ -492,7 +489,7 @@ function Shop() {
             className="shop-filter-drawer__clear"
             onClick={clearFilters}
           >
-            Clear filters
+             {t("shop.clearFilters")}
           </button>
 
           <button
@@ -500,8 +497,8 @@ function Shop() {
             className="shop-filter-drawer__apply"
             onClick={() => setIsFilterOpen(false)}
           >
-            Show {filteredProducts.length}{" "}
-            {filteredProducts.length === 1 ? "piece" : "pieces"}
+             {t("actions.viewAll")} {filteredProducts.length}{" "}
+             {filteredProducts.length === 1 ? t("common.piece") : t("common.pieces")}
           </button>
         </div>
       </aside>

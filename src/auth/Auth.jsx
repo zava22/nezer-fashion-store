@@ -8,7 +8,7 @@ import "./Auth.css";
 export default function Auth() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { user, login, register, verify, resendCode } = useAuth();
+  const { user, login, register, verify, sendCode } = useAuth();
   const { t } = useLanguage();
   const [mode, setMode] = useState(searchParams.get("mode") === "register" ? "register" : "login");
   const [emailForVerification, setEmailForVerification] = useState("");
@@ -53,59 +53,59 @@ export default function Auth() {
     }
   };
 
-  const resend = async () => {
+  const sendNewCode = async () => {
     setLoading(true);
     setError("");
     try {
-      const result = await resendCode({ email: emailForVerification });
+      const result = await sendCode({ email: emailForVerification });
       setMessage(result.message);
-    } catch (resendError) {
-      setError(resendError.message);
+    } catch (sendCodeError) {
+      setError(sendCodeError.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const title = mode === "verify" ? "Verify your email." : mode === "login" ? "Welcome back." : "Create your account.";
+  const title = mode === "verify" ? t("auth.verifyTitle") : mode === "login" ? t("auth.welcome") : t("auth.createTitle");
   return (
     <div className="auth-container">
       <Link className="auth-brand" to="/">NEZÉR<span>.</span></Link>
       <div className="auth-card">
-        <span className="label">NEZÉR / {mode === "verify" ? "Verification" : "Account"}</span>
+        <span className="label">NEZÉR / {mode === "verify" ? t("auth.verification") : t("auth.account")}</span>
         <h1 className="auth-title">{title}</h1>
         <p className="auth-intro">
-          {mode === "verify" ? `Enter the 6-digit code sent to ${emailForVerification}.` : "A considered wardrobe begins with your private NEZÉR account."}
+          {mode === "verify" ? t("auth.verifyIntro", { email: emailForVerification }) : t("auth.intro")}
         </p>
         {error && <div className="auth-message auth-message--error" role="alert">{error}</div>}
         {message && <div className="auth-message auth-message--success"><Check size={16} />{message}</div>}
         <form className="auth-form" onSubmit={submit}>
           {mode === "register" && (
             <>
-              <input name="name" placeholder="Full name" value={form.name} onChange={setField} required />
-              <input name="phone" type="tel" placeholder={t.phone} value={form.phone} onChange={setField} required />
+              <input name="name" placeholder={t("auth.fullName")} value={form.name} onChange={setField} required />
+              <input name="phone" type="tel" placeholder={t("common.phone")} value={form.phone} onChange={setField} required />
               <input name="telegramUsername" placeholder="@telegram_username" value={form.telegramUsername} onChange={setField} required />
             </>
           )}
           {mode === "verify" ? (
-            <input name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" placeholder="000000" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} required />
+            <input name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" placeholder={t("auth.codePlaceholder")} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))} required />
           ) : (
             <>
-              <input name="email" type="email" placeholder={t.email} value={form.email} onChange={setField} required />
-              <input name="password" type="password" minLength="8" placeholder={t.password} value={form.password} onChange={setField} required />
-              {mode === "register" && <input name="confirmPassword" type="password" minLength="8" placeholder={t.confirmPassword} value={form.confirmPassword} onChange={setField} required />}
+              <input name="email" type="email" placeholder={t("common.email")} value={form.email} onChange={setField} required />
+              <input name="password" type="password" minLength="8" placeholder={t("common.password")} value={form.password} onChange={setField} required />
+              {mode === "register" && <input name="confirmPassword" type="password" minLength="8" placeholder={t("common.confirmPassword")} value={form.confirmPassword} onChange={setField} required />}
             </>
           )}
           <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? <LoaderCircle className="auth-spinner" size={17} /> : <><span>{mode === "verify" ? "Verify email" : mode === "login" ? t.logIn : t.createAccount}</span><ArrowRight size={17} /></>}
+            {loading ? <LoaderCircle className="auth-spinner" size={17} /> : <><span>{mode === "verify" ? t("auth.verifyEmail") : mode === "login" ? t("actions.logIn") : t("actions.createAccount")}</span><ArrowRight size={17} /></>}
           </button>
         </form>
         {mode === "verify" ? (
-          <button type="button" className="auth-link-button" onClick={resend} disabled={loading}>Resend code</button>
+          <button type="button" className="auth-link-button" onClick={sendNewCode} disabled={loading}>{t("auth.sendNewCode")}</button>
         ) : (
           <div className="auth-switch">
-            {mode === "login" ? "New to NEZÉR?" : "Already have an account?"}
+            {mode === "login" ? t("auth.newToNezer") : t("auth.alreadyAccount")}
             <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); setMessage(""); }}>
-              {mode === "login" ? t.createAccount : t.logIn}
+              {mode === "login" ? t("actions.createAccount") : t("actions.logIn")}
             </button>
           </div>
         )}

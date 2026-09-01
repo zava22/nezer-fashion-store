@@ -12,11 +12,13 @@ import categories, {
 } from "../../data/categories";
 
 import { getProducts } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Category.css";
 
 function Category() {
   const { category: categorySlug } = useParams();
+  const { t } = useLanguage();
 
   const category = getCategoryBySlug(categorySlug);
 
@@ -102,17 +104,14 @@ function Category() {
 
         <main className="category-not-found">
           <div className="container">
-            <span className="label">Collection unavailable</span>
+             <span className="label">{t("category.unavailable")}</span>
 
             <h1 className="display-md">
-              We couldn't find
-              <br />
-              this collection.
+               {t("category.notFound")}
             </h1>
 
             <p className="body-md">
-              The collection may have moved, or the address may
-              be incorrect.
+               {t("category.moved")}
             </p>
 
             <Link
@@ -123,7 +122,7 @@ function Category() {
                 size={16}
                 strokeWidth={1.25}
               />
-              Back to collection
+               {t("actions.backToCollection")}
             </Link>
           </div>
         </main>
@@ -136,6 +135,9 @@ function Category() {
   const clearFilter = () => {
     setSelectedType("all");
   };
+
+  const categoryName = t(`categories.${category.slug}`);
+  const categoryDescription = t(`categories.${category.slug}Description`);
 
   return (
     <div className="category-page">
@@ -159,7 +161,7 @@ function Category() {
           <div className="category-hero__content container-wide">
             <div className="category-hero__top">
               <span className="category-hero__eyebrow">
-                {category.eyebrow}
+                 {String(category.id).padStart(2, "0")} / {categoryName}
               </span>
 
               <Link
@@ -170,18 +172,18 @@ function Category() {
                   size={15}
                   strokeWidth={1.2}
                 />
-                All collections
+                 {t("category.allCollections")}
               </Link>
             </div>
 
             <div className="category-hero__bottom">
               <div className="category-hero__copy">
                 <h1 className="category-hero__title">
-                  {category.name}.
+                   {categoryName}.
                 </h1>
 
                 <p className="category-hero__description">
-                  {category.description}
+                   {categoryDescription}
                 </p>
               </div>
 
@@ -190,7 +192,7 @@ function Category() {
                   2,
                   "0"
                 )}{" "}
-                pieces
+                 {t("common.pieces")}
               </span>
             </div>
           </div>
@@ -204,12 +206,11 @@ function Category() {
           <div className="container-wide">
             <div className="category-intro__grid">
               <span className="label">
-                The {category.name} edit
+                 {t("category.edit", { name: categoryName })}
               </span>
 
               <p className="category-intro__text">
-                A curated selection of considered pieces
-                designed to work together, season after season.
+                 {t("category.intro")}
               </p>
             </div>
           </div>
@@ -232,7 +233,7 @@ function Category() {
                   }
                   onClick={() => setSelectedType("all")}
                 >
-                  All
+                   {t("common.all")}
                 </button>
 
                 {subcategories.map((subcategory) => (
@@ -257,15 +258,15 @@ function Category() {
                 <span className="category-toolbar__count">
                   {filteredProducts.length}{" "}
                   {filteredProducts.length === 1
-                    ? "piece"
-                    : "pieces"}
+                     ? t("common.piece")
+                     : t("common.pieces")}
                 </span>
 
                 <label
                   className="category-toolbar__sort"
                   htmlFor="category-sort"
                 >
-                  <span>Sort</span>
+                   <span>{t("shop.sort")}</span>
 
                   <select
                     id="category-sort"
@@ -275,23 +276,23 @@ function Category() {
                     }
                   >
                     <option value="featured">
-                      Featured
+                       {t("shop.featured")}
                     </option>
 
                     <option value="newest">
-                      Newest
+                       {t("shop.newest")}
                     </option>
 
                     <option value="price-low">
-                      Price: Low to high
+                       {t("shop.priceLow")}
                     </option>
 
                     <option value="price-high">
-                      Price: High to low
+                       {t("shop.priceHigh")}
                     </option>
 
                     <option value="name">
-                      Name
+                       {t("shop.nameSort")}
                     </option>
                   </select>
                 </label>
@@ -305,7 +306,7 @@ function Category() {
                     strokeWidth={1.25}
                   />
 
-                  Filter
+                   {t("actions.filters")}
                 </button>
               </div>
             </div>
@@ -319,7 +320,7 @@ function Category() {
         <section className="category-products">
           <div className="container-wide">
             {isLoading ? (
-              <div className="category-products__empty"><span className="label">Loading collection...</span></div>
+              <div className="category-products__empty"><span className="label">{t("common.loading")}</span></div>
             ) : filteredProducts.length > 0 ? (
               <div className="category-products__grid">
                 {filteredProducts.map((product) => (
@@ -332,13 +333,11 @@ function Category() {
             ) : (
               <div className="category-products__empty">
                 <span className="label">
-                  No pieces
+                   {t("category.noPieces")}
                 </span>
 
                 <h2 className="heading-md">
-                  Nothing matches
-                  <br />
-                  this selection.
+                   {t("category.noMatch")}
                 </h2>
 
                 <button
@@ -346,7 +345,7 @@ function Category() {
                   onClick={clearFilter}
                   className="category-products__clear"
                 >
-                  Reset selection
+                   {t("category.reset")}
                 </button>
               </div>
             )}
@@ -360,10 +359,10 @@ function Category() {
         <section className="category-other">
           <div className="container-wide">
             <SectionHeader
-              eyebrow="Continue exploring"
-              title="More from NEZÉR"
-              description="Move between collections and discover the pieces that complete the wardrobe."
-              linkLabel="View all"
+               eyebrow={t("category.continueExploring")}
+               title={t("category.moreFrom")}
+               description={t("category.moreDescription")}
+               linkLabel={t("actions.viewAll")}
               linkPath="/shop"
             />
 
@@ -383,7 +382,7 @@ function Category() {
                     </span>
 
                     <span className="category-other__name">
-                      {item.name}
+                       {t(`categories.${item.slug}`)}
                     </span>
 
                     <ArrowRight
@@ -403,13 +402,11 @@ function Category() {
         <section className="category-statement">
           <div className="container">
             <span className="label">
-              NEZÉR / Perspective
+               {t("category.perspective")}
             </span>
 
             <p>
-              Style begins with the pieces you return to —
-              the ones that become part of your everyday
-              language.
+               {t("category.statement")}
             </p>
           </div>
         </section>

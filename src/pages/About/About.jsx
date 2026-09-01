@@ -3,28 +3,30 @@ import { Link } from "react-router-dom";
 
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./About.css";
 
-const principles = [
+const principleKeys = [
   {
     number: "01",
-    title: "Form",
-    text: "Clean silhouettes, balanced proportions and a focus on how a piece moves with the person wearing it.",
+    title: "form",
+    text: "formText",
   },
   {
     number: "02",
-    title: "Material",
-    text: "Texture and fabrication are considered as carefully as shape, creating depth without unnecessary decoration.",
+    title: "material",
+    text: "materialText",
   },
   {
     number: "03",
-    title: "Permanence",
-    text: "We build around pieces that can be worn repeatedly, layered differently and remembered over time.",
+    title: "permanence",
+    text: "permanenceText",
   },
 ];
 
 function About() {
+  const { t } = useLanguage();
   return (
     <div className="about-page">
       <Header />
@@ -51,12 +53,12 @@ function About() {
             </div>
 
             <div className="about-hero__bottom">
-              <span className="label">About NEZÉR</span>
+               <span className="label">{t("about.aboutNezer")}</span>
 
               <h1 className="about-hero__title">
-                Beyond
+                 {t("about.beyond")}
                 <br />
-                <em>the obvious.</em>
+                 <em>{t("about.obvious")}</em>
               </h1>
             </div>
           </div>
@@ -70,29 +72,24 @@ function About() {
           <div className="container-wide">
             <div className="about-intro__grid">
               <div className="about-intro__label">
-                <span className="label">Our perspective</span>
+                 <span className="label">{t("about.perspective")}</span>
                 <span className="about-intro__line" />
               </div>
 
               <div className="about-intro__content">
                 <p className="about-intro__lead">
-                  NEZÉR is a contemporary fashion project built
-                  around the belief that elegance doesn't need to
-                  announce itself.
+                   {t("about.intro")}
                 </p>
 
                 <p className="about-intro__body">
-                  We explore the relationship between clothing,
-                  architecture, culture and everyday life —
-                  creating an environment where considered
-                  design can exist without noise.
+                   {t("about.body")}
                 </p>
 
                 <Link
                   to="/shop"
                   className="about-intro__link"
                 >
-                  <span>Explore the collection</span>
+                   <span>{t("actions.exploreCollection")}</span>
                   <ArrowRight
                     size={16}
                     strokeWidth={1.25}
@@ -111,7 +108,7 @@ function About() {
           <div className="container">
             <div className="about-statement__top">
               <span className="label">
-                A study in restraint
+                 {t("about.statementLabel")}
               </span>
 
               <span className="about-statement__index">
@@ -120,9 +117,7 @@ function About() {
             </div>
 
             <blockquote className="about-statement__quote">
-              "The strongest pieces are often the ones that
-              become part of your life without asking for
-              attention."
+               “{t("about.quote")}”
             </blockquote>
           </div>
         </section>
@@ -141,8 +136,8 @@ function About() {
               />
 
               <div className="about-image__caption">
-                <span>Editorial 01</span>
-                <span>Form / Movement / Texture</span>
+                 <span>{t("about.editorial")}</span>
+                 <span>{t("about.editorialCaption")}</span>
               </div>
             </div>
           </div>
@@ -157,25 +152,21 @@ function About() {
             <div className="about-principles__header">
               <div>
                 <span className="label">
-                  What shapes NEZÉR
+                  {t("about.shapes")}
                 </span>
 
                 <h2 className="heading-lg">
-                  Three simple
-                  <br />
-                  principles.
+                  {t("about.threePrinciples")}
                 </h2>
               </div>
 
               <p className="about-principles__intro">
-                Every decision begins with the same question:
-                does it add something meaningful to the
-                experience?
+                {t("about.principleIntro")}
               </p>
             </div>
 
             <div className="about-principles__grid">
-              {principles.map((principle) => (
+              {principleKeys.map((principle) => (
                 <article
                   key={principle.number}
                   className="about-principle"
@@ -184,9 +175,9 @@ function About() {
                     {principle.number}
                   </span>
 
-                  <h3>{principle.title}</h3>
+                  <h3>{t(`about.${principle.title}`)}</h3>
 
-                  <p>{principle.text}</p>
+                  <p>{t(`about.${principle.text}`)}</p>
 
                   <span className="about-principle__line" />
                 </article>
@@ -211,34 +202,28 @@ function About() {
 
             <div className="about-origin__content">
               <span className="label">
-                From Uzbekistan, outward
+                {t("about.fromUzbekistan")}
               </span>
 
               <h2 className="heading-lg">
-                Built locally.
+                {t("about.builtLocally")}
                 <br />
-                Designed globally.
+                {t("about.designedGlobally")}
               </h2>
 
               <p>
-                NEZÉR began as an independent idea in
-                Uzbekistan — a space for thoughtful fashion,
-                visual storytelling and a slower approach to
-                building a wardrobe.
+                {t("about.originFirst")}
               </p>
 
               <p>
-                The project continues to grow through
-                collections, editorials and collaborations that
-                connect local perspective with a broader visual
-                language.
+                {t("about.originSecond")}
               </p>
 
               <Link
                 to="/contact"
                 className="about-origin__link"
               >
-                <span>Get in touch</span>
+                <span>{t("about.getInTouch")}</span>
                 <ArrowUpRight
                   size={16}
                   strokeWidth={1.25}
@@ -254,25 +239,21 @@ function About() {
 
         <section className="about-journal">
           <div className="container">
-            <span className="label">The journal</span>
+            <span className="label">{t("about.journal")}</span>
 
             <h2 className="about-journal__title">
-              Fashion is more
-              <br />
-              than what we wear.
+              {t("about.journalTitle")}
             </h2>
 
             <p className="about-journal__text">
-              Explore stories about clothing, people,
-              architecture, culture and the quiet details
-              that surround everyday style.
+              {t("about.journalText")}
             </p>
 
             <Link
               to="/shop"
               className="about-journal__link"
             >
-              <span>Explore NEZÉR</span>
+              <span>{t("about.exploreNezer")}</span>
               <ArrowRight
                 size={16}
                 strokeWidth={1.25}

@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./QuickViewModal.css";
 
@@ -26,6 +27,7 @@ function QuickViewModal({
   const { isFavorite, toggleFavorite } =
     useFavorites();
   const { isAuthenticated, openAuthPrompt } = useAuth();
+  const { t } = useLanguage();
 
   const [activeImage, setActiveImage] = useState(0);
   const [selectedSize, setSelectedSize] =
@@ -205,7 +207,7 @@ function QuickViewModal({
       return;
     }
     if (stock <= 0) {
-      setCartError("This piece is currently unavailable.");
+       setCartError(t("product.thisUnavailable"));
       return;
     }
     setCartError("");
@@ -213,7 +215,7 @@ function QuickViewModal({
       size: selectedSize,
       color: selectedColor,
     }).then((added) => {
-      if (!added) setCartError("This piece is no longer available.");
+       if (!added) setCartError(t("product.noLongerAvailable"));
       else setAddedToBag(true);
     });
 
@@ -262,7 +264,7 @@ function QuickViewModal({
             type="button"
             className="quick-view__close"
             onClick={onClose}
-            aria-label="Close quick view"
+             aria-label={t("actions.close")}
           >
             <X
               size={21}
@@ -297,7 +299,7 @@ function QuickViewModal({
                       onClick={
                         previousImage
                       }
-                      aria-label="Previous image"
+                       aria-label={t("product.previousImage")}
                     >
                       <ChevronLeft
                         size={18}
@@ -310,7 +312,7 @@ function QuickViewModal({
                     <button
                       type="button"
                       onClick={nextImage}
-                      aria-label="Next image"
+                       aria-label={t("product.nextImage")}
                     >
                       <ChevronRight
                         size={18}
@@ -395,8 +397,8 @@ function QuickViewModal({
                   }
                   aria-label={
                     favorite
-                      ? "Remove from favorites"
-                      : "Add to favorites"
+                       ? t("product.removeFromFavorites")
+                       : t("product.addToFavorites")
                   }
                   aria-pressed={
                     favorite
@@ -445,7 +447,7 @@ function QuickViewModal({
               {sizes.length > 0 && (
                 <div className="quick-view__option">
                   <div className="quick-view__option-header">
-                    <span>Size</span>
+                     <span>{t("common.size")}</span>
 
                     <Link
                       to={`/product/${slug}`}
@@ -453,7 +455,7 @@ function QuickViewModal({
                         handleViewProduct
                       }
                     >
-                      Size guide
+                       {t("actions.sizeGuide")}
                     </Link>
                   </div>
 
@@ -488,7 +490,7 @@ function QuickViewModal({
               )}
 
               {/* ========================================
-                  Color
+                       {t("common.color")}
                   ======================================== */}
 
               {colors.length > 0 && (
@@ -586,7 +588,7 @@ function QuickViewModal({
                     onClick={
                       decreaseQuantity
                     }
-                    aria-label="Decrease quantity"
+                     aria-label={`${t("common.size")} -`}
                   >
                     <Minus
                       size={14}
@@ -605,7 +607,7 @@ function QuickViewModal({
                     onClick={
                       increaseQuantity
                     }
-                    aria-label="Increase quantity"
+                     aria-label={`${t("common.size")} +`}
                   >
                     <Plus
                       size={14}
@@ -630,10 +632,10 @@ function QuickViewModal({
                 >
                   <span>
                     {stock <= 0
-                      ? "Out of stock"
-                      : addedToBag
-                      ? "Added to bag"
-                      : "Add to bag"}
+                       ? t("common.outOfStock")
+                       : addedToBag
+                       ? t("common.addedToBag")
+                       : t("actions.addToBag")}
                   </span>
 
                   <ShoppingBag
@@ -657,7 +659,7 @@ function QuickViewModal({
 
                 {stock > 0
                   ? `${stock} pieces available`
-                  : "Currently unavailable"}
+                   : t("common.currentUnavailable")}
               </div>
 
               <Link
@@ -668,7 +670,7 @@ function QuickViewModal({
                 }
               >
                 <span>
-                  View full product
+                   {t("actions.viewFullProduct")}
                 </span>
 
                 <ArrowRight

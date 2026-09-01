@@ -2,6 +2,7 @@ import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { useCart } from "../../hooks/useCart";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./CartDrawer.css";
 
@@ -14,6 +15,7 @@ function CartDrawer({ isOpen, onClose }) {
     subtotal,
     totalQuantity,
   } = useCart();
+  const { t } = useLanguage();
 
   const formatPrice = (price, currency = "$") => {
     return `${currency}${Number(price).toLocaleString()}`;
@@ -34,16 +36,16 @@ function CartDrawer({ isOpen, onClose }) {
           isOpen ? "cart-drawer--open" : ""
         }`}
         aria-hidden={!isOpen}
-        aria-label="Shopping bag"
+         aria-label={t("cart.shoppingBag")}
       >
         <div className="cart-drawer__header">
           <div>
             <span className="cart-drawer__eyebrow label">
-              Your selection
+               {t("cart.selection")}
             </span>
 
             <h2 className="cart-drawer__title">
-              Shopping bag
+               {t("cart.shoppingBag")}
             </h2>
           </div>
 
@@ -51,7 +53,7 @@ function CartDrawer({ isOpen, onClose }) {
             type="button"
             className="cart-drawer__close"
             onClick={onClose}
-            aria-label="Close shopping bag"
+            aria-label={t("actions.close")}
           >
             <X size={21} strokeWidth={1.3} />
           </button>
@@ -63,11 +65,10 @@ function CartDrawer({ isOpen, onClose }) {
               <ShoppingBag size={24} strokeWidth={1.15} />
             </div>
 
-            <h3>Your bag is empty.</h3>
+             <h3>{t("cart.emptyTitle")}</h3>
 
             <p>
-              Discover the latest NEZÉR pieces and build your
-              selection.
+              {t("cart.emptyDescription")}
             </p>
 
             <Link
@@ -75,14 +76,14 @@ function CartDrawer({ isOpen, onClose }) {
               className="cart-drawer__empty-link"
               onClick={onClose}
             >
-              Explore collection
+              {t("actions.exploreCollection")}
             </Link>
           </div>
         ) : (
           <>
             <div className="cart-drawer__count">
               {totalQuantity}{" "}
-              {totalQuantity === 1 ? "item" : "items"}
+               {totalQuantity === 1 ? t("common.item") : t("common.items")}
             </div>
 
             <div className="cart-drawer__items">
@@ -120,7 +121,7 @@ function CartDrawer({ isOpen, onClose }) {
                         onClick={() =>
                           removeFromCart(item.id)
                         }
-                        aria-label={`Remove ${item.name}`}
+                         aria-label={`${t("actions.clear")} ${item.name}`}
                       >
                         <Trash2
                           size={15}
@@ -131,11 +132,11 @@ function CartDrawer({ isOpen, onClose }) {
 
                     <div className="cart-item__options">
                       {item.size && (
-                        <span>Size: {item.size}</span>
+                         <span>{t("common.size")}: {item.size}</span>
                       )}
 
                       {item.color && (
-                        <span>Color: {item.color}</span>
+                         <span>{t("common.color")}: {item.color}</span>
                       )}
                     </div>
 
@@ -185,13 +186,12 @@ function CartDrawer({ isOpen, onClose }) {
             <div className="cart-drawer__footer">
               <div className="cart-drawer__summary">
                 <div>
-                  <span>Subtotal</span>
+                   <span>{t("common.subtotal")}</span>
                   <strong>{formatPrice(subtotal)}</strong>
                 </div>
 
                 <p>
-                  Shipping and final taxes are calculated at
-                  checkout.
+                  {t("cart.shippingNote")}
                 </p>
               </div>
 
@@ -200,7 +200,7 @@ function CartDrawer({ isOpen, onClose }) {
                 className="cart-drawer__checkout"
                 onClick={onClose}
               >
-                <span>View bag & checkout</span>
+                 <span>{t("actions.bag")} & {t("actions.shop")}</span>
                 <ShoppingBag size={16} strokeWidth={1.3} />
               </Link>
 
@@ -209,7 +209,7 @@ function CartDrawer({ isOpen, onClose }) {
                 className="cart-drawer__continue"
                 onClick={onClose}
               >
-                Continue shopping
+                 {t("actions.continueShopping")}
               </button>
             </div>
           </>

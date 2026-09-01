@@ -1,38 +1,40 @@
 import { ArrowUpRight, Instagram, Send } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Footer.css";
 
 const footerColumns = [
   {
-    title: "Explore",
+    titleKey: "footer.explore",
     links: [
-      { label: "Women", path: "/category/women" },
-      { label: "Men", path: "/category/men" },
-      { label: "Collections", path: "/shop" },
-      { label: "Journal", path: "/about" },
+      { labelKey: "nav.women", path: "/category/women" },
+      { labelKey: "nav.men", path: "/category/men" },
+      { labelKey: "nav.collections", path: "/shop" },
+      { labelKey: "nav.journal", path: "/about" },
     ],
   },
   {
-    title: "Information",
+    titleKey: "footer.information",
     links: [
-      { label: "About NEZÉR", path: "/about" },
-      { label: "Contact", path: "/contact" },
-      { label: "Shipping", path: "/contact" },
-      { label: "Returns", path: "/contact" },
+      { labelKey: "footer.about", path: "/about" },
+      { labelKey: "footer.contact", path: "/contact" },
+      { labelKey: "footer.shipping", path: "/contact" },
+      { labelKey: "footer.returns", path: "/contact" },
     ],
   },
   {
-    title: "Account",
+    titleKey: "footer.account",
     links: [
-      { label: "Favorites", path: "/favorites" },
-      { label: "Shopping Bag", path: "/cart" },
-      { label: "Sign In", path: "/account" },
+      { labelKey: "actions.favorites", path: "/favorites" },
+      { labelKey: "footer.shoppingBag", path: "/cart" },
+      { labelKey: "footer.signIn", path: "/account" },
     ],
   },
 ];
 
 function Footer() {
+  const { t } = useLanguage();
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -49,34 +51,33 @@ function Footer() {
           </Link>
 
           <p className="site-footer__statement">
-            A contemporary study of fashion, form, culture and everyday
-            elegance.
+            {t("footer.statement")}
           </p>
 
           <Link to="/about" className="site-footer__brand-link">
-            Discover NEZÉR
+            {t("footer.discover")}
             <ArrowUpRight size={14} strokeWidth={1.5} />
           </Link>
         </div>
 
         <div className="site-footer__columns">
           {footerColumns.map((column) => (
-            <div className="site-footer__column" key={column.title}>
+           <div className="site-footer__column" key={column.titleKey}>
               <span className="site-footer__column-title label">
-                {column.title}
+                 {t(column.titleKey)}
               </span>
 
               <nav
                 className="site-footer__links"
-                aria-label={`${column.title} links`}
+                 aria-label={t(column.titleKey)}
               >
                 {column.links.map((link) => (
                   <Link
-                    key={link.label}
+                    key={link.labelKey}
                     to={link.path}
                     className="site-footer__link"
                   >
-                    {link.label}
+                    {t(link.labelKey)}
                   </Link>
                 ))}
               </nav>
@@ -85,7 +86,7 @@ function Footer() {
         </div>
 
         <div className="site-footer__social">
-          <span className="site-footer__column-title label">Follow</span>
+           <span className="site-footer__column-title label">{t("footer.follow")}</span>
 
           <div className="site-footer__social-links">
             <a
@@ -115,22 +116,22 @@ function Footer() {
 
       <div className="site-footer__bottom container-wide">
         <div className="site-footer__copyright">
-          © {new Date().getFullYear()} NEZÉR. All rights reserved.
+           © {new Date().getFullYear()} NEZÉR. {t("footer.rights")}
         </div>
 
         <div className="site-footer__credit">
-          <span>Designed in Uzbekistan</span>
+           <span>{t("footer.designed")}</span>
           <span className="site-footer__dot">•</span>
-          <span>Made for modern living</span>
+           <span>{t("footer.modernLiving")}</span>
         </div>
 
         <button
           type="button"
           className="site-footer__top"
           onClick={scrollToTop}
-          aria-label="Back to top"
+           aria-label={t("footer.backToTop")}
         >
-          Back to top
+           {t("footer.backToTop")}
           <ArrowUpRight size={14} strokeWidth={1.5} />
         </button>
       </div>

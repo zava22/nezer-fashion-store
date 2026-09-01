@@ -5,11 +5,13 @@ import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useFavorites } from "../../hooks/useFavorites";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Favorites.css";
 
 function Favorites() {
   const { favorites, clearFavorites } = useFavorites();
+  const { t } = useLanguage();
 
   return (
     <div className="favorites-page">
@@ -19,7 +21,7 @@ function Favorites() {
         <section className="favorites-hero">
           <div className="container-wide">
             <div className="favorites-hero__top">
-              <span className="label">Your selection</span>
+               <span className="label">{t("favorites.selection")}</span>
 
               {favorites.length > 0 && (
                 <button
@@ -27,23 +29,23 @@ function Favorites() {
                   className="favorites-hero__clear"
                   onClick={clearFavorites}
                 >
-                  Clear all
+                   {t("favorites.clearAll")}
                 </button>
               )}
             </div>
 
-            <div className="favorites-hero__content">
-              <h1 className="display-lg">Favorites.</h1>
+             <div className="favorites-hero__content">
+               <h1 className="display-lg">{t("favorites.title")}</h1>
 
               <p className="body-md">
-                Pieces you've chosen to keep close.
+                 {t("favorites.description")}
               </p>
             </div>
 
             <div className="favorites-hero__meta">
               <span>
                 {favorites.length}{" "}
-                {favorites.length === 1 ? "piece" : "pieces"}
+                 {favorites.length === 1 ? t("common.piece") : t("common.pieces")}
               </span>
 
               <Heart
@@ -65,19 +67,18 @@ function Favorites() {
               </div>
 
               <h2 className="heading-md">
-                Nothing saved yet.
+                 {t("favorites.emptyTitle")}
               </h2>
 
               <p className="body-sm">
-                Keep your favorite pieces here while you explore
-                the collection.
+                 {t("favorites.emptyDescription")}
               </p>
 
               <Link
                 to="/shop"
                 className="favorites-empty__link"
               >
-                <span>Explore collection</span>
+                 <span>{t("actions.exploreCollection")}</span>
                 <ArrowRight
                   size={16}
                   strokeWidth={1.25}
@@ -89,13 +90,13 @@ function Favorites() {
           <section className="favorites-products">
             <div className="container-wide">
               <div className="favorites-products__header">
-                <span className="label">Saved pieces</span>
+                 <span className="label">{t("favorites.savedPieces")}</span>
 
                 <Link
                   to="/shop"
                   className="favorites-products__shop"
                 >
-                  Continue exploring
+                   {t("favorites.continueExploring")}
                   <ArrowRight
                     size={15}
                     strokeWidth={1.25}
@@ -125,7 +126,7 @@ function Favorites() {
                 size={16}
                 strokeWidth={1.25}
               />
-              <span>Back to collection</span>
+               <span>{t("actions.backToCollection")}</span>
             </Link>
           </div>
         </section>

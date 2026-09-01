@@ -1,41 +1,38 @@
-async function sendVerificationCode({ email, name, code }) {
-  const from = process.env.EMAIL_FROM;
-  if (!from) {
-    throw new Error("Email is not configured. Set EMAIL_FROM to a verified Resend sender.");
+const nodemailer = require("nodemailer");
+
+let transporter;
+
+function getTransporter() {
+  const user = process.env.EMAIL_USER;
+  const password = process.env.EMAIL_APP_PASSWORD;
+
+  if (!user || !password) {
+    throw new Error("Email is not configured. Set EMAIL_USER and EMAIL_APP_PASSWORD.");
   }
 
-  const payload = {
-    from,
-    to: [email],
-    subject: "Your NEZÉR verification code",
-    text: `Hello ${name}, your NEZÉR verification code is ${code}. It expires in 15 minutes.`,
-    html: `<p>Hello ${name},</p><p>Your NEZÉR verification code is <strong>${code}</strong>.</p><p>This code expires in 15 minutes.</p>`,
-  };
-
-  let response;
-  if (process.env.RESEND_API_KEY) {
-    response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
+  if (!transporter) {
+    transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user,
+        pass: password,
       },
-      body: JSON.stringify(payload),
-    });
-  } else {
-    const { ReplitConnectors } = await import("@replit/connectors-sdk");
-    const connectors = new ReplitConnectors();
-    response = await connectors.proxy("resend", "/emails", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
     });
   }
 
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Email request failed: ${detail}`);
-  }
+  return { transporter, user };
+}
+
+async function sendVerificationCode({ email, name, code }) {
+  const { transporter: mailTransporter, user } = getTransporter();
+
+  await mailTransporter.sendMail({
+    from: user,
+    to: email,
+    subject: "Your NEZÉR verification code",
+    text: `Hello ${name}, your NEZÉR verification code is ${code}. It expires in 10 minutes.`,
+    html: `<p>Hello ${name},</p><p>Your NEZÉR verification code is <strong>${code}</strong>.</p><p>This code expires in 10 minutes.</p><p>If you did not create a NEZÉR account, you can ignore this email.</p>`,
+  });
 }
 
 module.exports = { sendVerificationCode };

@@ -1,6 +1,7 @@
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useAuth } from "./context/AuthContext";
+import { useLanguage } from "./context/LanguageContext";
 
 import Home from "./pages/Home/Home";
 import Shop from "./pages/Shop/Shop";
@@ -108,6 +109,7 @@ function NotFound() {
 function AuthPrompt() {
   const navigate = useNavigate();
   const { authPromptOpen, closeAuthPrompt } = useAuth();
+  const { t } = useLanguage();
   if (!authPromptOpen) return null;
   const go = (path) => {
     closeAuthPrompt();
@@ -116,13 +118,13 @@ function AuthPrompt() {
   return (
     <div className="auth-prompt-backdrop" role="presentation" onClick={closeAuthPrompt}>
       <div className="auth-prompt" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title" onClick={(event) => event.stopPropagation()}>
-        <button type="button" className="auth-prompt__close" onClick={closeAuthPrompt} aria-label="Close"><X size={18} /></button>
-        <span className="label">NEZÉR / Private wardrobe</span>
-        <h2 id="auth-prompt-title">Create an account to add pieces to your bag.</h2>
-        <p>Your bag is reserved for registered NEZÉR clients. Sign in or create an account to continue.</p>
+        <button type="button" className="auth-prompt__close" onClick={closeAuthPrompt} aria-label={t("actions.close")}><X size={18} /></button>
+        <span className="label">{t("auth.promptLabel")}</span>
+        <h2 id="auth-prompt-title">{t("auth.promptTitle")}</h2>
+        <p>{t("auth.promptDescription")}</p>
         <div className="auth-prompt__actions">
-          <button type="button" onClick={() => go("/auth?mode=register")}>Create account</button>
-          <button type="button" onClick={() => go("/auth")}>Log in</button>
+          <button type="button" onClick={() => go("/auth?mode=register")}>{t("actions.createAccount")}</button>
+          <button type="button" onClick={() => go("/auth")}>{t("actions.logIn")}</button>
         </div>
       </div>
     </div>

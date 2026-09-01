@@ -15,6 +15,7 @@ import Footer from "../../components/Footer/Footer";
 import { useCart } from "../../hooks/useCart";
 import { useAuth } from "../../context/AuthContext";
 import { createOrder } from "../../services/api";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./Cart.css";
 
@@ -29,6 +30,7 @@ function Cart() {
     totalQuantity,
   } = useCart();
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
   const [checkoutState, setCheckoutState] = useState("idle");
   const [checkoutMessage, setCheckoutMessage] = useState("");
 
@@ -53,7 +55,7 @@ function Cart() {
       })));
       clearCart();
       setCheckoutState("success");
-      setCheckoutMessage(`Order #${result.order.orderNumber} has been sent to NEZÉR.`);
+       setCheckoutMessage(t("cart.orderSent", { number: result.order.orderNumber }));
     } catch (error) {
       setCheckoutState("error");
       setCheckoutMessage(error.message);
@@ -68,7 +70,7 @@ function Cart() {
         <section className="cart-hero">
           <div className="container-wide">
             <div className="cart-hero__top">
-              <span className="label">Your selection</span>
+               <span className="label">{t("cart.selection")}</span>
 
               {cartItems.length > 0 && (
                 <button
@@ -76,22 +78,20 @@ function Cart() {
                   className="cart-hero__clear"
                   onClick={clearCart}
                 >
-                  Clear bag
+                   {t("cart.clearBag")}
                 </button>
               )}
             </div>
 
             <div className="cart-hero__content">
               <h1 className="display-lg">
-                Shopping
-                <br />
-                bag.
+                 {t("cart.shoppingBag")}
               </h1>
 
               <div className="cart-hero__summary">
                 <span>
                   {totalQuantity}{" "}
-                  {totalQuantity === 1 ? "piece" : "pieces"}
+                   {totalQuantity === 1 ? t("common.piece") : t("common.pieces")}
                 </span>
 
                 <ShoppingBag
@@ -113,22 +113,21 @@ function Cart() {
                 />
               </div>
 
-              <span className="label">Nothing selected</span>
+               <span className="label">{t("cart.nothingSelected")}</span>
 
               <h2 className="heading-md">
-                Your bag is empty.
+                 {t("cart.emptyTitle")}
               </h2>
 
               <p className="body-sm">
-                Explore the collection and add pieces that belong
-                in your wardrobe.
+                 {t("cart.emptyDescription")}
               </p>
 
               <Link
                 to="/shop"
                 className="cart-empty__link"
               >
-                <span>Explore collection</span>
+                 <span>{t("actions.exploreCollection")}</span>
                 <ArrowRight
                   size={16}
                   strokeWidth={1.25}
@@ -143,11 +142,11 @@ function Cart() {
                 <div className="cart-items-section">
                   <div className="cart-items-section__header">
                     <span className="label">
-                      Selected pieces
+                       {t("cart.selectedPieces")}
                     </span>
 
                     <span className="cart-items-section__count">
-                      {totalQuantity} items
+                       {totalQuantity} {t("common.items")}
                     </span>
                   </div>
 
@@ -192,7 +191,7 @@ function Cart() {
                               onClick={() =>
                                 removeFromCart(item.id)
                               }
-                              aria-label={`Remove ${item.name} from bag`}
+                               aria-label={`${t("actions.clear")} ${item.name}`}
                             >
                               <Trash2
                                 size={16}
@@ -204,13 +203,13 @@ function Cart() {
                           <div className="cart-page-item__options">
                             {item.size && (
                               <span>
-                                Size / {item.size}
+                                 {t("common.size")} / {item.size}
                               </span>
                             )}
 
                             {item.color && (
                               <span>
-                                Color / {item.color}
+                                 {t("common.color")} / {item.color}
                               </span>
                             )}
                           </div>
@@ -222,7 +221,7 @@ function Cart() {
                                 onClick={() =>
                                   decreaseQuantity(item.id)
                                 }
-                                aria-label={`Decrease ${item.name} quantity`}
+                                 aria-label={`${t("common.size")} - ${item.name}`}
                               >
                                 <Minus
                                   size={14}
@@ -237,7 +236,7 @@ function Cart() {
                                 onClick={() =>
                                   increaseQuantity(item.id)
                                 }
-                                aria-label={`Increase ${item.name} quantity`}
+                                 aria-label={`${t("common.size")} + ${item.name}`}
                               >
                                 <Plus
                                   size={14}
@@ -266,13 +265,13 @@ function Cart() {
                       size={15}
                       strokeWidth={1.25}
                     />
-                    Continue shopping
+                     {t("actions.continueShopping")}
                   </Link>
                 </div>
 
                 <aside className="cart-summary">
                   <div className="cart-summary__header">
-                    <span className="label">Summary</span>
+                     <span className="label">{t("common.total")}</span>
 
                     <span className="cart-summary__number">
                       #{String(totalQuantity).padStart(2, "0")}
@@ -282,7 +281,7 @@ function Cart() {
                   <div className="cart-summary__rows">
                     <div className="cart-summary__row">
                       <span>
-                        Subtotal
+                         {t("common.subtotal")}
                       </span>
 
                       <strong>
@@ -292,19 +291,19 @@ function Cart() {
 
                     <div className="cart-summary__row">
                       <span>
-                        Delivery
+                         {t("common.delivery")}
                       </span>
 
                       <strong>
                         {shipping === 0
-                          ? "Complimentary"
+                           ? t("common.complimentary")
                           : formatPrice(shipping)}
                       </strong>
                     </div>
                   </div>
 
                   <div className="cart-summary__total">
-                    <span>Total</span>
+                     <span>{t("common.total")}</span>
 
                     <strong>
                       {formatPrice(total)}
@@ -317,7 +316,7 @@ function Cart() {
                 onClick={handleCheckout}
                 disabled={checkoutState === "loading"}
                   >
-                <span>{checkoutState === "loading" ? "Sending order..." : "Confirm order via Telegram"}</span>
+                 <span>{checkoutState === "loading" ? t("cart.sendingOrder") : t("cart.confirmOrder")}</span>
 
                     <ArrowRight
                       size={17}
@@ -327,13 +326,13 @@ function Cart() {
 
                    {checkoutMessage && <p className={`cart-summary__note cart-summary__note--${checkoutState}`}>{checkoutMessage}</p>}
                    <p className="cart-summary__note">
-                     Your profile phone and Telegram username will be shared securely with the NEZÉR order team.
+                      {t("cart.orderNote")}
                    </p>
 
                   <div className="cart-summary__trust">
-                    <span>Secure checkout</span>
-                    <span>Easy returns</span>
-                    <span>Careful delivery</span>
+                     <span>{t("cart.secureCheckout")}</span>
+                     <span>{t("cart.easyReturns")}</span>
+                     <span>{t("cart.carefulDelivery")}</span>
                   </div>
                 </aside>
               </div>

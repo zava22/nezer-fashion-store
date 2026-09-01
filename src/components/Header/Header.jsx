@@ -24,23 +24,23 @@ import "./Header.css";
 
 const navigation = [
   {
-    label: "Women",
+    key: "women",
     path: "/category/women",
   },
   {
-    label: "Men",
+    key: "men",
     path: "/category/men",
   },
   {
-    label: "Collections",
+    key: "collections",
     path: "/shop",
   },
   {
-    label: "Journal",
+    key: "journal",
     path: "/about",
   },
   {
-    label: "About",
+    key: "about",
     path: "/about",
   },
 ];
@@ -60,7 +60,7 @@ function Header() {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const { totalQuantity } = useCart();
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
 
   const isOverlayPage = overlayRoutes.some(
     (route) => {
@@ -256,11 +256,11 @@ function Header() {
 
           <nav
             className="desktop-navigation"
-            aria-label="Main navigation"
+            aria-label={t("nav.collections")}
           >
             {navigation.map((item) => (
               <NavLink
-                key={`${item.label}-${item.path}`}
+                key={`${item.key}-${item.path}`}
                 to={item.path}
                 className={({ isActive }) =>
                   [
@@ -275,7 +275,7 @@ function Header() {
                 onClick={closeAllOverlays}
               >
                 <span className="desktop-navigation__text">
-                  {item.label}
+                  {t(`nav.${item.key}`)}
                 </span>
               </NavLink>
             ))}
@@ -290,7 +290,7 @@ function Header() {
               type="button"
               className="language-toggle"
               onClick={() => setLanguage(language === "ru" ? "uz" : "ru")}
-              aria-label="Change language"
+              aria-label={t("common.language")}
             >
               {language.toUpperCase()}
             </button>
@@ -303,7 +303,7 @@ function Header() {
                   ? "header-action--active"
                   : ""
               }`}
-              aria-label="Open search"
+              aria-label={t("actions.search")}
               aria-expanded={
                 isSearchOpen
               }
@@ -320,7 +320,7 @@ function Header() {
             <Link
               to="/favorites"
               className="header-action header-action--favorites"
-              aria-label="Favorites"
+              aria-label={t("actions.favorites")}
               onClick={closeAllOverlays}
             >
               <Heart
@@ -371,7 +371,7 @@ function Header() {
             <Link
               to="/account"
               className="header-action header-action--account"
-              aria-label="Account"
+              aria-label={t("actions.account")}
               onClick={closeAllOverlays}
             >
               <UserRound
@@ -394,8 +394,8 @@ function Header() {
                 .join(" ")}
               aria-label={
                 isMenuOpen
-                  ? "Close navigation"
-                  : "Open navigation"
+                  ? t("actions.close")
+                   : t("actions.explore")
               }
               aria-expanded={
                 isMenuOpen

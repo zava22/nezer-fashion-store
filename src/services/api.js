@@ -18,7 +18,7 @@ async function request(path, options = {}) {
 
 export const registerUser = (data) => request("/auth/register", { method: "POST", body: JSON.stringify(data) });
 export const verifyEmail = (data) => request("/auth/verify-email", { method: "POST", body: JSON.stringify(data) });
-export const resendVerificationCode = (data) => request("/auth/resend-code", { method: "POST", body: JSON.stringify(data) });
+export const sendVerificationCode = (data) => request("/auth/send-verification-code", { method: "POST", body: JSON.stringify(data) });
 export const loginUser = (data) => request("/auth/login", { method: "POST", body: JSON.stringify(data) });
 export const logoutUser = () => request("/auth/logout", { method: "POST" });
 export const getCurrentUser = () => request("/auth/me");

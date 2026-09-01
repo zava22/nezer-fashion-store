@@ -5,6 +5,7 @@ import { A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import ProductCard from "../ProductCard/ProductCard";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "swiper/css";
 import "./ProductSlider.css";
@@ -13,6 +14,7 @@ function ProductSlider({
   products = [],
   slidesPerView = 4,
 }) {
+  const { t } = useLanguage();
   const swiperRef = useRef(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -70,7 +72,7 @@ function ProductSlider({
     return (
       <div className="product-slider product-slider--empty">
         <p className="body-sm">
-          No products available.
+           {t("common.unavailable")}
         </p>
       </div>
     );
@@ -108,7 +110,7 @@ function ProductSlider({
             type="button"
             className="product-slider__control"
             onClick={handlePrevious}
-            aria-label="Previous products"
+             aria-label={t("product.previousImage")}
           >
             <ArrowLeft
               size={17}
@@ -120,7 +122,7 @@ function ProductSlider({
             type="button"
             className="product-slider__control"
             onClick={handleNext}
-            aria-label="Next products"
+             aria-label={t("product.nextImage")}
           >
             <ArrowRight
               size={17}
@@ -192,7 +194,7 @@ function ProductSlider({
           to="/shop"
           className="product-slider__view-all"
         >
-          <span>View all products</span>
+           <span>{t("actions.viewAll")}</span>
 
           <ArrowRight
             size={16}

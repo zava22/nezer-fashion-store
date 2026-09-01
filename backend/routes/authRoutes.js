@@ -11,7 +11,7 @@ const JWT_SECRET = process.env.JWT_SECRET || process.env.SESSION_SECRET;
 const OTP_HASH_SECRET = process.env.OTP_HASH_SECRET || JWT_SECRET;
 const COOKIE_NAME = "nezer_session";
 const CODE_TTL_MS = 10 * 60 * 1000;
-const RESEND_COOLDOWN_MS = 60 * 1000;
+const CODE_COOLDOWN_MS = 60 * 1000;
 const MAX_VERIFICATION_ATTEMPTS = 5;
 
 function publicUser(user) {
@@ -79,9 +79,9 @@ async function removeLegacyVerificationFields(user) {
   );
 }
 
-function resendTooSoon(user) {
+function codeSentTooSoon(user) {
   if (!user.lastVerificationSentAt) return 0;
-  const remaining = RESEND_COOLDOWN_MS - (Date.now() - user.lastVerificationSentAt.getTime());
+  const remaining = CODE_COOLDOWN_MS - (Date.now() - user.lastVerificationSentAt.getTime());
   return Math.max(0, remaining);
 }
 
@@ -120,7 +120,7 @@ router.post("/register", async (req, res) => {
       return res.status(409).json({ success: false, message: "An account with this email already exists" });
     }
     if (user) {
-      const remaining = resendTooSoon(user);
+      const remaining = codeSentTooSoon(user);
       if (remaining > 0) {
         return res.status(429).json({
           success: false,
@@ -203,14 +203,14 @@ router.post("/verify-email", async (req, res) => {
   }
 });
 
-router.post(["/resend-code", "/send-verification-code"], async (req, res) => {
+router.post("/send-verification-code", async (req, res) => {
   try {
     const email = normalizeEmail(req.body.email);
     const user = await findVerificationUser(email);
     if (!user || user.isEmailVerified) {
       return res.status(400).json({ success: false, message: "Verification request is invalid" });
     }
-    const remaining = resendTooSoon(user);
+    const remaining = codeSentTooSoon(user);
     if (remaining > 0) {
       return res.status(429).json({
         success: false,

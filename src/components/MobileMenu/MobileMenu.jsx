@@ -1,14 +1,15 @@
 import { Heart, Search, ShoppingBag, X } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 
 import "./MobileMenu.css";
 
 const navigation = [
-  { label: "Women", path: "/category/women" },
-  { label: "Men", path: "/category/men" },
-  { label: "Collections", path: "/shop" },
-  { label: "Journal", path: "/about" },
-  { label: "About", path: "/about" },
+  { key: "women", path: "/category/women" },
+  { key: "men", path: "/category/men" },
+  { key: "collections", path: "/shop" },
+  { key: "journal", path: "/about" },
+  { key: "about", path: "/about" },
 ];
 
 function MobileMenu({
@@ -18,6 +19,7 @@ function MobileMenu({
   onOpenCart,
   cartCount = 0,
 }) {
+  const { t } = useLanguage();
   return (
     <div
       className={`mobile-menu ${
@@ -27,13 +29,13 @@ function MobileMenu({
     >
       <div className="mobile-menu__content">
         <div className="mobile-menu__top">
-          <span className="label-wide">Explore NEZÉR</span>
+          <span className="label-wide">{t("actions.explore")} NEZÉR</span>
 
           <button
             type="button"
             className="mobile-menu__close"
             onClick={onClose}
-            aria-label="Close menu"
+             aria-label={t("actions.close")}
           >
             <X size={21} strokeWidth={1.5} />
           </button>
@@ -41,11 +43,11 @@ function MobileMenu({
 
         <nav
           className="mobile-menu__navigation"
-          aria-label="Mobile navigation"
+           aria-label={t("nav.collections")}
         >
           {navigation.map((item, index) => (
             <NavLink
-              key={item.label}
+               key={item.key}
               to={item.path}
               className={({ isActive }) =>
                 `mobile-menu__link ${
@@ -59,7 +61,7 @@ function MobileMenu({
               </span>
 
               <span className="mobile-menu__label">
-                {item.label}
+                {t(`nav.${item.key}`)}
               </span>
 
               <span className="mobile-menu__line" />
@@ -74,7 +76,7 @@ function MobileMenu({
             onClick={onOpenSearch}
           >
             <Search size={17} strokeWidth={1.4} />
-            <span>Search</span>
+             <span>{t("actions.search")}</span>
           </button>
 
           <Link
@@ -83,7 +85,7 @@ function MobileMenu({
             onClick={onClose}
           >
             <Heart size={17} strokeWidth={1.4} />
-            <span>Favorites</span>
+             <span>{t("actions.favorites")}</span>
           </Link>
 
           <button
@@ -93,7 +95,7 @@ function MobileMenu({
           >
             <ShoppingBag size={17} strokeWidth={1.4} />
 
-            <span>Bag</span>
+             <span>{t("actions.bag")}</span>
 
             {cartCount > 0 && (
               <span className="mobile-menu__count">

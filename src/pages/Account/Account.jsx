@@ -22,7 +22,7 @@ function Account() {
     fetchOrders().then((result) => setOrders(result.orders || [])).catch(() => {});
   }, [user]);
 
-  if (isLoading) return <div className="account-page"><Header /><main className="account-dashboard"><div className="container"><p>Loading account...</p></div></main></div>;
+  if (isLoading) return <div className="account-page"><Header /><main className="account-dashboard"><div className="container"><p>{t("account.loading")}</p></div></main></div>;
   if (!user) return <Navigate to="/auth" replace />;
 
   const saveProfile = async (event) => {
@@ -45,24 +45,24 @@ function Account() {
       <main className="account-dashboard">
         <div className="container-wide">
           <div className="account-dashboard__heading">
-            <div><span className="label">NEZÉR / Account</span><h1 className="display-md">Hello, {user.name.split(" ")[0]}.</h1><p>Manage your profile and keep track of every considered piece.</p></div>
-            <button type="button" className="account-logout" onClick={logout}><LogOut size={15} /> {t.signOut}</button>
+            <div><span className="label">{t("account.label")}</span><h1 className="display-md">{t("account.hello", { name: user.name.split(" ")[0] })}</h1><p>{t("account.description")}</p></div>
+            <button type="button" className="account-logout" onClick={logout}><LogOut size={15} /> {t("actions.signOut")}</button>
           </div>
           <div className="account-dashboard__grid">
             <section className="account-panel">
-              <div className="account-panel__header"><span className="label">Profile</span><span className="account-verified">{user.isEmailVerified && <Check size={13} />} Email verified</span></div>
+              <div className="account-panel__header"><span className="label">{t("account.profile")}</span><span className="account-verified">{user.isEmailVerified && <Check size={13} />} {t("account.verified")}</span></div>
               <form className="account-profile-form" onSubmit={saveProfile}>
-                <label>{t.email}<input value={user.email} readOnly /></label>
-                <label>Name<input value={form.name || ""} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
-                <label>{t.phone}<input type="tel" value={form.phone || ""} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
-                <label>{t.telegram}<input value={form.telegramUsername || ""} onChange={(event) => setForm({ ...form, telegramUsername: event.target.value })} required /></label>
-                <button type="submit" className="account-submit" disabled={saving}>{saving ? <LoaderCircle className="auth-spinner" size={16} /> : <><Save size={15} /> Save profile</>}</button>
-                {message && <small className="account-feedback">{message}</small>}
+                <label>{t("common.email")}<input value={user.email} readOnly /></label>
+                <label>{t("common.name")}<input value={form.name || ""} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+                <label>{t("common.phone")}<input type="tel" value={form.phone || ""} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
+                <label>{t("common.telegram")}<input value={form.telegramUsername || ""} onChange={(event) => setForm({ ...form, telegramUsername: event.target.value })} required /></label>
+                <button type="submit" className="account-submit" disabled={saving}>{saving ? <LoaderCircle className="auth-spinner" size={16} /> : <><Save size={15} /> {t("account.saveProfile")}</>}</button>
+                {message && <small className="account-feedback">{message === "Profile saved." ? t("account.saved") : message}</small>}
               </form>
             </section>
             <section className="account-panel">
-              <div className="account-panel__header"><span className="label">Order history</span><span>{orders.length} order{orders.length === 1 ? "" : "s"}</span></div>
-              {!orders.length ? <div className="account-empty"><ShoppingBag size={24} /><p>Your order history is waiting for its first chapter.</p><Link to="/shop">Explore collection <ArrowRight size={15} /></Link></div> : (
+              <div className="account-panel__header"><span className="label">{t("account.orderHistory")}</span><span>{orders.length} {orders.length === 1 ? t("account.order") : t("account.orders")}</span></div>
+              {!orders.length ? <div className="account-empty"><ShoppingBag size={24} /><p>{t("account.waiting")}</p><Link to="/shop">{t("actions.exploreCollection")} <ArrowRight size={15} /></Link></div> : (
                 <div className="account-orders">{orders.map((order) => {
                   const totalPrice = Number(order.totalPrice ?? order.total ?? 0);
                   const itemCount = Array.isArray(order.items) ? order.items.length : 0;
