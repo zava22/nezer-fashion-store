@@ -64,11 +64,10 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre("validate", function validatePassword(next) {
+userSchema.pre("validate", function validatePassword() {
   if (!this.passwordHash && !this.password) {
     this.invalidate("passwordHash", "A password hash is required");
   }
-  next();
 });
 
 module.exports = mongoose.model("User", userSchema);
