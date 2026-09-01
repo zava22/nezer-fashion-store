@@ -18,6 +18,7 @@ import AdminPanel from "./components/adminPanel/adminPanel";
 import Auth from "./auth/Auth";
 
 function NotFound() {
+  const { t } = useLanguage();
   return (
     <main
       style={{
@@ -62,9 +63,7 @@ function NotFound() {
             letterSpacing: "-0.05em",
           }}
         >
-          Lost in
-          <br />
-          space.
+          {t("notFound.title")}
         </h1>
 
         <p
@@ -77,8 +76,7 @@ function NotFound() {
             lineHeight: 1.7,
           }}
         >
-          The page you're looking for doesn't exist, or it may
-          have moved somewhere else.
+          {t("notFound.description")}
         </p>
 
         <Link
@@ -99,7 +97,7 @@ function NotFound() {
             textTransform: "uppercase",
           }}
         >
-          Return home
+          {t("notFound.returnHome")}
         </Link>
       </div>
     </main>

@@ -255,7 +255,7 @@ function Home() {
               <h2 className="home-editorial__title reveal reveal--up reveal-delay-1">
                  {t("hero.slides.threeTitle")}
                 <br />
-                of <em>form.</em>
+                 <em>{t("home.ofForm")}</em>
               </h2>
 
               <p className="home-editorial__description reveal reveal--up reveal-delay-2">

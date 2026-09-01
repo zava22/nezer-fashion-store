@@ -1,1 +1,2 @@
 - [MongoDB Atlas access](mongodb-atlas-access.md) — Replit runtime access must be allowed in Atlas Network Access before the backend can listen.
+- [Secret entry](secure-secret-entry.md) — Sensitive runtime values must be submitted through the secure secrets form; chat messages do not save them.
