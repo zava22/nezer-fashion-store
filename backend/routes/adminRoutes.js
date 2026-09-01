@@ -19,7 +19,9 @@ router.get("/stats", async (req, res) => {
 });
 
 router.get("/users", async (req, res) => {
-  const users = await User.find().select("-password -verificationCode -verificationCodeExpires").sort({ createdAt: -1 });
+  const users = await User.find()
+    .select("-password -passwordHash -verificationCode -verificationCodeExpires -verificationCodeHash -verificationCodeExpiresAt -verificationAttempts -lastVerificationSentAt")
+    .sort({ createdAt: -1 });
   return res.json({ success: true, users });
 });
 

@@ -69,6 +69,10 @@ function ProductCard({ product }) {
     event.preventDefault();
     event.stopPropagation();
 
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
     toggleFavorite(product);
   };
 

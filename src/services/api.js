@@ -32,6 +32,21 @@ export const deleteProduct = (id) => request(`/products/${id}`, { method: "DELET
 export const createOrder = (items) => request("/orders", { method: "POST", body: JSON.stringify({ items }) });
 export const fetchOrders = () => request("/orders");
 export const updateOrderStatus = (id, status) => request(`/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) });
+export const getCart = () => request("/cart");
+export const addCartItem = (data) => request("/cart/items", { method: "POST", body: JSON.stringify(data) });
+export const updateCartItem = (id, quantity) => request(`/cart/items/${id}`, { method: "PATCH", body: JSON.stringify({ quantity }) });
+export const removeCartItem = (id) => request(`/cart/items/${id}`, { method: "DELETE" });
+export const clearRemoteCart = () => request("/cart", { method: "DELETE" });
+export async function getFavorites() {
+  const result = await request("/favorites");
+  return {
+    ...result,
+    favorites: (result.favorites || []).map(normalizeProduct),
+  };
+}
+export const addFavorite = (productId) => request(`/favorites/${productId}`, { method: "POST" });
+export const removeFavorite = (productId) => request(`/favorites/${productId}`, { method: "DELETE" });
+export const clearRemoteFavorites = () => request("/favorites", { method: "DELETE" });
 export const fetchAdminStats = () => request("/admin/stats");
 export const fetchUsers = () => request("/admin/users");
 

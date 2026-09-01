@@ -14,9 +14,15 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
+    passwordHash: {
+      type: String,
+      select: false,
+    },
+    // Kept select:false for accounts created by the previous schema.
+    // New registrations always write passwordHash and remove this field.
     password: {
       type: String,
-      required: true,
+      select: false,
     },
     phone: {
       type: String,
@@ -32,11 +38,20 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    verificationCode: {
+    verificationCodeHash: {
       type: String,
       select: false,
     },
-    verificationCodeExpires: {
+    verificationCodeExpiresAt: {
+      type: Date,
+      select: false,
+    },
+    verificationAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
+    lastVerificationSentAt: {
       type: Date,
       select: false,
     },
@@ -48,5 +63,12 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+userSchema.pre("validate", function validatePassword(next) {
+  if (!this.passwordHash && !this.password) {
+    this.invalidate("passwordHash", "A password hash is required");
+  }
+  next();
+});
 
 module.exports = mongoose.model("User", userSchema);

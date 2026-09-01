@@ -135,6 +135,10 @@ function Product() {
   };
 
   const handleFavorite = () => {
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
     toggleFavorite(product);
   };
 

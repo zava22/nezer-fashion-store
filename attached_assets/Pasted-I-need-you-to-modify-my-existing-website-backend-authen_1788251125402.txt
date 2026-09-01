@@ -1,0 +1,269 @@
+I need you to modify my existing website/backend authentication system.
+
+## MAIN REQUIREMENT
+
+Completely remove the current Replit database/storage implementation from the project.
+
+**MongoDB Atlas must be the ONLY database used by my application.**
+
+Do NOT store application/user data in:
+
+* Replit Database
+* Replit KV
+* Replit storage/database
+* SQLite
+* PostgreSQL
+* Firebase
+* Supabase
+* Any other external database
+* Server memory as a permanent data store
+* localStorage for important persistent user data
+
+My database is **MongoDB Atlas** using Mongoose.
+
+The MongoDB connection must come from an environment variable such as:
+
+`MONGODB_URI`
+
+Never hardcode my MongoDB username, password, or connection string into the source code.
+
+---
+
+# EMAIL VERIFICATION
+
+I want email verification using a **6-digit OTP code**.
+
+When a user registers:
+
+1. User enters their email.
+2. Backend creates a cryptographically secure random 6-digit verification code.
+3. The verification code is sent to the user's Gmail/email.
+4. The code should expire after a short period, such as 5–10 minutes.
+5. User enters the 6-digit code on the website.
+6. Backend verifies the code.
+7. If correct, mark the user's email as verified.
+8. The verification state must be stored in MongoDB Atlas.
+
+Do NOT store verification codes permanently.
+
+Prefer storing a hashed OTP rather than the raw OTP.
+
+Add protection against:
+
+* Too many verification attempts
+* Requesting too many OTPs
+* Reusing an expired OTP
+* Reusing an already-used OTP
+
+---
+
+# MONGODB
+
+Create/use proper MongoDB/Mongoose models.
+
+For example, the User model can contain fields such as:
+
+* name
+* email
+* passwordHash
+* emailVerified
+* verificationCodeHash
+* verificationCodeExpiresAt
+* verificationAttempts
+* lastVerificationSentAt
+* createdAt
+* updatedAt
+
+Use appropriate indexes where useful.
+
+Do not duplicate users.
+
+Email addresses should be normalized consistently, for example lowercase + trimmed.
+
+---
+
+# REMOVE REPLIT DATABASE COMPLETELY
+
+First inspect the entire project and find EVERY place where Replit Database/storage is being used.
+
+Search for things such as:
+
+* Replit DB imports
+* Replit KV
+* Replit storage
+* database helper files
+* environment variables related to Replit DB
+* API endpoints using Replit storage
+* authentication data stored in Replit
+* users stored in Replit
+* verification codes stored in Replit
+* sessions stored in Replit
+
+Remove or replace those implementations.
+
+Do not simply leave the old Replit database code unused.
+
+If there are dependencies/packages that were only required for Replit Database, remove them from package.json as well.
+
+After the migration, there should be **one source of truth for persistent application data: MongoDB Atlas.**
+
+---
+
+# EXISTING DATA
+
+Before deleting anything, inspect the existing project carefully.
+
+Do NOT destroy existing functionality.
+
+Keep the current frontend design and user experience unless a change is required for the authentication flow.
+
+Preserve existing:
+
+* products
+* users
+* orders
+* cart functionality
+* admin functionality
+* authentication
+* API routes
+* Telegram order functionality
+* frontend pages
+* styling
+
+Only change the database/storage implementation where necessary.
+
+If the project already has MongoDB/Mongoose code, reuse and improve it instead of creating a second MongoDB connection.
+
+---
+
+# SECURITY
+
+Follow good security practices.
+
+Passwords must NEVER be stored as plain text.
+
+Use secure password hashing such as bcrypt/bcryptjs or the existing secure hashing system in the project.
+
+OTP generation must use a cryptographically secure random generator.
+
+Never expose:
+
+* MongoDB credentials
+* passwords
+* OTP hashes
+* sensitive environment variables
+
+to the frontend.
+
+The frontend should only receive safe information such as:
+
+`success: true`
+
+or
+
+`verified: true`
+
+Do not return the OTP itself through the API.
+
+---
+
+# ENVIRONMENT VARIABLES
+
+Use `.env` for secrets.
+
+For example:
+
+MONGODB_URI=your_mongodb_atlas_connection_string
+
+Also use environment variables for email provider credentials.
+
+Create/update `.env.example` with placeholder values, but NEVER put real secrets inside `.env.example`.
+
+Make sure `.env` is included in `.gitignore`.
+
+---
+
+# EMAIL SENDING
+
+I want a simple and inexpensive/free email solution for sending the 6-digit verification code.
+
+Do NOT use Replit's database for this.
+
+If the current email provider is Resend and there is a better suitable implementation already supported by the project, you may replace it, but do not introduce unnecessary paid services.
+
+The important distinction is:
+
+**Email provider = only responsible for sending the email.**
+
+**MongoDB Atlas = responsible for storing all persistent application data.**
+
+Do not confuse the email provider with the database.
+
+---
+
+# API
+
+Create or update clean backend endpoints similar to:
+
+POST /api/auth/register
+
+POST /api/auth/send-verification-code
+
+POST /api/auth/verify-email
+
+POST /api/auth/login
+
+Use the project's existing API structure if these routes already exist.
+
+Do not create duplicate authentication systems.
+
+---
+
+# IMPORTANT: DO NOT BREAK THE PROJECT
+
+Before changing code:
+
+1. Inspect the existing project structure.
+2. Identify frontend and backend.
+3. Identify the current database implementation.
+4. Identify every place where Replit Database/storage is used.
+5. Identify the existing MongoDB/Mongoose implementation.
+6. Identify the existing authentication system.
+7. Then make the migration.
+
+Do not blindly overwrite files.
+
+Keep existing functionality working.
+
+---
+
+# FINAL VERIFICATION
+
+After making the changes, verify that:
+
+* The application connects successfully to MongoDB Atlas.
+* Registration creates users in MongoDB Atlas.
+* Login reads users from MongoDB Atlas.
+* Email verification status is stored in MongoDB Atlas.
+* OTP-related temporary data is handled securely.
+* No user data is stored in Replit Database.
+* No authentication data is stored in Replit Database.
+* No verification data is stored in Replit Database.
+* No persistent application data is stored in localStorage.
+* No old Replit database imports remain.
+* No unnecessary Replit database dependencies remain.
+* `.env` contains secrets and is ignored by Git.
+* `.env.example` contains only placeholders.
+* Existing website functionality still works.
+
+At the end, give me:
+
+1. A list of files you changed.
+2. A list of files you created.
+3. A list of Replit database/storage code you removed.
+4. The MongoDB collections/models now being used.
+5. Required environment variables.
+6. Exact commands I need to run to install dependencies and start the project.
+7. Any remaining issues or configuration I need to do manually.
+
+**Do not just explain what I should do. Actually modify/write the necessary code in the project.**

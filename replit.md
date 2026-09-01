@@ -14,6 +14,7 @@ Set these as Replit Secrets or environment variables; never place them in fronte
 
 - `MONGODB_URI` — MongoDB Atlas connection string.
 - `JWT_SECRET` — an optional long random value used to sign session cookies; the configured `SESSION_SECRET` is used when this is omitted.
+- `OTP_HASH_SECRET` — an optional long random value used to hash verification codes; `JWT_SECRET`/`SESSION_SECRET` is used when this is omitted.
 - `EMAIL_FROM` — a verified Resend sender address for verification email delivery.
 - `TELEGRAM_CHAT_ID` — destination chat/channel ID for the connected Telegram bot.
 - `FRONTEND_URL` — optional when using a separate frontend origin.
@@ -22,18 +23,20 @@ Set these as Replit Secrets or environment variables; never place them in fronte
 
 ## Data and security
 
-MongoDB is the source of truth for users, products, and orders. Authenticated sessions use an HTTP-only `nezer_session` cookie. Product and order admin routes are protected by the backend role check. Order totals are recalculated from MongoDB product prices; the browser cannot set the price.
+MongoDB Atlas is the only source of truth for users, products, carts, favorites, and orders. Authenticated sessions use an HTTP-only `nezer_session` cookie. Product and order admin routes are protected by the backend role check. Order totals are recalculated from MongoDB product prices; the browser cannot set the price.
 
 ## Models
 
 - `User`: profile, phone, Telegram username, password hash, verification state, role.
 - `Product`: catalog details, images, sizes, stock, category, New Arrival and Best Seller flags.
 - `Order`: customer snapshot, validated line items, total, status, and Telegram delivery state.
+- `Cart`: account-owned product references, selected options, and quantities.
+- `Favorite`: account-owned product references.
 
 ## Main flows
 
-- Registration sends a six-digit email verification code with a 15-minute expiry.
+- Registration sends a cryptographically random six-digit email verification code. Only its HMAC hash is stored in MongoDB, it expires after 10 minutes, and verification attempts/resends are rate limited.
 - Login restores from `/api/auth/me` after refresh; no auth token is stored in localStorage.
-- Carts are available only to authenticated users and are namespaced per account for lightweight client persistence.
+- Carts and favorites are available only to authenticated users and are stored in MongoDB; localStorage is not used for persistent account data.
 - Checkout posts product IDs, sizes, colors, and quantities. The server validates stock/prices, saves the order, decrements inventory, and sends the order to Telegram.
 - The header language switcher supports Russian (`RU`) and Uzbek (`UZ`) and persists the selection.

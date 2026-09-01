@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
+import { useAuth } from "../../context/AuthContext";
 
 import "./QuickViewModal.css";
 
@@ -24,6 +25,7 @@ function QuickViewModal({
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } =
     useFavorites();
+  const { isAuthenticated, openAuthPrompt } = useAuth();
 
   const [activeImage, setActiveImage] = useState(0);
   const [selectedSize, setSelectedSize] =
@@ -210,6 +212,10 @@ function QuickViewModal({
   };
 
   const handleFavorite = () => {
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
     toggleFavorite(product);
   };
 
