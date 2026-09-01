@@ -35,6 +35,7 @@ function QuickViewModal({
   const [quantity, setQuantity] = useState(1);
   const [addedToBag, setAddedToBag] =
     useState(false);
+  const [cartError, setCartError] = useState("");
 
   useEffect(() => {
     if (!product) {
@@ -199,12 +200,22 @@ function QuickViewModal({
   };
 
   const handleAddToBag = () => {
+    if (!isAuthenticated) {
+      openAuthPrompt();
+      return;
+    }
+    if (stock <= 0) {
+      setCartError("This piece is currently unavailable.");
+      return;
+    }
+    setCartError("");
     addToCart(product, quantity, {
       size: selectedSize,
       color: selectedColor,
+    }).then((added) => {
+      if (!added) setCartError("This piece is no longer available.");
+      else setAddedToBag(true);
     });
-
-    setAddedToBag(true);
 
     window.setTimeout(() => {
       setAddedToBag(false);
@@ -615,9 +626,12 @@ function QuickViewModal({
                   onClick={
                     handleAddToBag
                   }
+                  disabled={stock <= 0}
                 >
                   <span>
-                    {addedToBag
+                    {stock <= 0
+                      ? "Out of stock"
+                      : addedToBag
                       ? "Added to bag"
                       : "Add to bag"}
                   </span>
@@ -629,6 +643,7 @@ function QuickViewModal({
                     }
                   />
                 </button>
+                {cartError && <p className="product-stock__error">{cartError}</p>}
               </div>
 
               <div className="quick-view__stock">

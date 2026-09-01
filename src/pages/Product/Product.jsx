@@ -54,6 +54,7 @@ function Product() {
   const [quantity, setQuantity] = useState(1);
   const [openInfo, setOpenInfo] = useState("details");
   const [addedToBag, setAddedToBag] = useState(false);
+  const [cartError, setCartError] = useState("");
 
   const { isAuthenticated, openAuthPrompt } = useAuth();
 
@@ -122,12 +123,18 @@ function Product() {
       openAuthPrompt();
       return;
     }
+    if (stock <= 0) {
+      setCartError("This piece is currently unavailable.");
+      return;
+    }
+    setCartError("");
     addToCart(product, quantity, {
       size: selectedSize,
       color: selectedColor,
+    }).then((added) => {
+      if (!added) setCartError("This piece is no longer available.");
+      else setAddedToBag(true);
     });
-
-    setAddedToBag(true);
 
     window.setTimeout(() => {
       setAddedToBag(false);
@@ -429,7 +436,9 @@ function Product() {
                     onClick={handleAddToBag}
                   >
                     <span>
-                      {addedToBag
+                      {stock <= 0
+                        ? "Out of stock"
+                        : addedToBag
                         ? "Added to bag"
                         : "Add to bag"}
                     </span>
@@ -440,6 +449,7 @@ function Product() {
                     />
                   </button>
                 </div>
+                {cartError && <p className="product-stock__error">{cartError}</p>}
 
                 <div className="product-stock">
                   <span

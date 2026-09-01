@@ -22,6 +22,7 @@ function ProductCard({ product }) {
 
   const [secondaryImageFailed, setSecondaryImageFailed] =
     useState(false);
+  const [cartError, setCartError] = useState("");
 
   const { addToCart } = useCart();
   const { isAuthenticated, openAuthPrompt } = useAuth();
@@ -45,6 +46,7 @@ function ProductCard({ product }) {
     images = [],
     newArrival = false,
     bestseller = false,
+    stock = 0,
   } = product;
 
   const primaryImage = images[0];
@@ -84,7 +86,11 @@ function ProductCard({ product }) {
       openAuthPrompt();
       return;
     }
-    addToCart(product);
+    if (Number(stock) <= 0) return;
+    setCartError("");
+    addToCart(product).then((added) => {
+      if (!added) setCartError("Unavailable");
+    });
   };
 
   const handleQuickView = (event) => {
@@ -208,7 +214,12 @@ function ProductCard({ product }) {
                 onClick={
                   handleAddToCart
                 }
-                aria-label={`Add ${name} to bag`}
+                disabled={Number(stock) <= 0}
+                aria-label={
+                  Number(stock) > 0
+                    ? `Add ${name} to bag`
+                    : `${name} is out of stock`
+                }
               >
                 <ShoppingBag
                   size={16}
@@ -216,10 +227,11 @@ function ProductCard({ product }) {
                 />
 
                 <span>
-                  Add to bag
+                  {Number(stock) > 0 ? "Add to bag" : "Out of stock"}
                 </span>
               </button>
             </div>
+            {cartError && <small className="product-card__cart-error">{cartError}</small>}
           </div>
 
           <div className="product-card__info">
