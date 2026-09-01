@@ -63,7 +63,23 @@ function Account() {
             <section className="account-panel">
               <div className="account-panel__header"><span className="label">Order history</span><span>{orders.length} order{orders.length === 1 ? "" : "s"}</span></div>
               {!orders.length ? <div className="account-empty"><ShoppingBag size={24} /><p>Your order history is waiting for its first chapter.</p><Link to="/shop">Explore collection <ArrowRight size={15} /></Link></div> : (
-                <div className="account-orders">{orders.map((order) => <article className="account-order" key={order._id}><div><strong>#{order.orderNumber}</strong><span>{new Date(order.createdAt).toLocaleDateString()}</span></div><div><span className={`order-status order-status--${order.status}`}>{order.status}</span><strong>${order.totalPrice.toFixed(2)}</strong></div><small>{order.items.length} piece{order.items.length === 1 ? "" : "s"}</small></article>)}</div>
+                <div className="account-orders">{orders.map((order) => {
+                  const totalPrice = Number(order.totalPrice ?? order.total ?? 0);
+                  const itemCount = Array.isArray(order.items) ? order.items.length : 0;
+                  return (
+                    <article className="account-order" key={order._id}>
+                      <div>
+                        <strong>#{order.orderNumber || order._id}</strong>
+                        <span>{new Date(order.createdAt).toLocaleDateString()}</span>
+                      </div>
+                      <div>
+                        <span className={`order-status order-status--${order.status || "pending"}`}>{order.status || "pending"}</span>
+                        <strong>${totalPrice.toFixed(2)}</strong>
+                      </div>
+                      <small>{itemCount} piece{itemCount === 1 ? "" : "s"}</small>
+                    </article>
+                  );
+                })}</div>
               )}
             </section>
           </div>
