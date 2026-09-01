@@ -28,21 +28,32 @@ function formatTelegramMessage(order) {
 }
 
 async function sendOrderToTelegram(order) {
-  const { TELEGRAM_CHAT_ID } = process.env;
+  const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
   if (!TELEGRAM_CHAT_ID) {
     throw new Error("Telegram is not configured. Set TELEGRAM_CHAT_ID.");
   }
 
-  const { ReplitConnectors } = await import("@replit/connectors-sdk");
-  const connectors = new ReplitConnectors();
-  const response = await connectors.proxy("telegram", "/sendMessage", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: TELEGRAM_CHAT_ID,
-      text: formatTelegramMessage(order),
-    }),
-  });
+  const payload = {
+    chat_id: TELEGRAM_CHAT_ID,
+    text: formatTelegramMessage(order),
+  };
+
+  let response;
+  if (TELEGRAM_BOT_TOKEN) {
+    response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } else {
+    const { ReplitConnectors } = await import("@replit/connectors-sdk");
+    const connectors = new ReplitConnectors();
+    response = await connectors.proxy("telegram", "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  }
 
   if (!response.ok) {
     const detail = await response.text();

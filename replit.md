@@ -16,7 +16,10 @@ Set these as Replit Secrets or environment variables; never place them in fronte
 - `JWT_SECRET` — an optional long random value used to sign session cookies; the configured `SESSION_SECRET` is used when this is omitted.
 - `OTP_HASH_SECRET` — an optional long random value used to hash verification codes; `JWT_SECRET`/`SESSION_SECRET` is used when this is omitted.
 - `EMAIL_FROM` — a verified Resend sender address for verification email delivery.
+- `RESEND_API_KEY` — the Resend API key used to send verification emails.
+- `TELEGRAM_BOT_TOKEN` — the Telegram bot token used to send order notifications.
 - `TELEGRAM_CHAT_ID` — destination chat/channel ID for the connected Telegram bot.
+- `TELEGRAM_ADMIN_USERNAME` — optional administrator username used by the order flow.
 - `FRONTEND_URL` — optional when using a separate frontend origin.
 
 `SESSION_SECRET` may remain configured for the workspace, but the application currently signs its own JWT session cookie with `JWT_SECRET`.

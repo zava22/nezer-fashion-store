@@ -37,10 +37,10 @@ externalPort = 80
 [[ports]]
 localPort = 5001
 externalPort = 3000
-exposeLocalhost = true
 
 [userenv]
 
 [userenv.shared]
-EMAIL_FROM = "muhammadsolih22222@gmail.com"
+EMAIL_FROM = "onboarding@resend.dev"
 TELEGRAM_CHAT_ID = "8369667495"
+TELEGRAM_ADMIN_USERNAME = "easywalker02"
